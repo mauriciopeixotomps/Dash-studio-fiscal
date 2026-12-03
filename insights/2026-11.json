@@ -1,50 +1,34 @@
 {
-  "atualizado_em": "03/12/2026 18:07",
+  "atualizado_em": "03/12/2026 18:20",
   "autor": "Claude, a partir dos dados do painel",
-  "analise": "Novembro não bate a meta: com 21 de 21 dias úteis passados (dados de 30/11, 20:02), há 2 franquias pagas (Raphaela Lopes Cerqueira, com Fred Garcia, e Rangel Pigatto, com Leonardo Ribeiro), R$ 88,3 mil de venda e R$ 68,3 mil de caixa realizados contra a meta de 15 contratos; os outros 3 contratos do mês são Partner, grátis. O placar do painel mostra R$ 33,3 mil de caixa porque o negócio do Rangel está ganho no CRM com caixa zerado, enquanto a previsão registra R$ 35,0 mil de caixa para ele. Mesmo que as 4 franquias ainda previstas para novembro fechem hoje, o mês termina com 6, e só 2 delas (Iule Miranda e Stanley Martins) estão consistentes, com R$ 23,0 mil ponderados, o equivalente a 0,6 franquia. A quebra está no meio do funil Inbound, não no volume de leads: o mês fecha com 1.353 leads contra média de 1.032 de agosto a outubro, mas com 58 qualificados contra 121, 36 CC1 realizadas contra 63 e 9 CC2 contra 18, com 1 SDR agendando 4,8% contra a meta de 30%.",
+  "analise": "Novembro fechou abaixo da meta: com 21 de 21 dias úteis (último dado do painel em 30/11, 20:02), foram 2 franquias pagas contra a meta de 15 (Raphaela Lopes Cerqueira, com Fred Garcia, R$ 53,3 mil, e Rangel Pigatto, com Leonardo Ribeiro, R$ 35,0 mil), somando R$ 88,3 mil de venda e R$ 68,3 mil de caixa; os outros 3 contratos do mês são Partner, grátis. O placar do painel mostra R$ 33,3 mil de caixa porque o negócio do Rangel está ganho no CRM com caixa zerado, enquanto a previsão registra R$ 35,0 mil de caixa para ele. As 4 franquias previstas para novembro (Iule Miranda, Stanley Martins, Sergio de Paula e Mariane dos Santos Souza) não têm desfecho registrado nos dados do painel e passam para dezembro. Contra a média de agosto a outubro, o mês ficou 70% abaixo em venda (R$ 88,3 mil contra R$ 297 mil) e 69% abaixo em caixa (R$ 68,3 mil contra R$ 219 mil). A quebra foi no meio do funil Inbound, não no volume: 1.353 leads contra média de 1.032, mas 58 qualificados contra 121, 36 CC1 realizadas contra 63 e 9 CC2 contra 18, com 1 SDR agendando 4,8% dos leads contra a meta de 30%.",
   "destaques": [
-    "Venda e caixa realizados: R$ 88,3 mil e R$ 68,3 mil (R$ 33,3 mil da Raphaela e R$ 35,0 mil do Rangel), contra média de R$ 297 mil em venda e R$ 219 mil em caixa de agosto a outubro.",
-    "Previsão do mês: 3 dos 5 negócios abertos para novembro têm pendência; 2 com data vencida (Mariane dos Santos Souza, prevista para 27/11, e o Partner Walney Mendes, desde 30/06), 1 sem probabilidade (Mariane) e 2 franquias sem valor (Mariane e Sergio de Paula).",
-    "Concentração: Iule Miranda (R$ 15,3 mil) responde por 67% dos R$ 23,0 mil ponderados consistentes do mês; o restante é Stanley Martins (R$ 7,7 mil, 33%).",
-    "Postergados para dezembro: Cristiane (70%), Guilherme Carvalho (50%) e Cyro Neto (30%), somando R$ 169,8 mil em venda e R$ 84,9 mil ponderados; Roseanne Thaisy está prevista para 13/01/2027 (R$ 44,8 mil, 5%).",
-    "No-show Inbound em 44,6%, abaixo de outubro (47,2%), setembro (50,8%) e agosto (55,2%).",
-    "Perdas Inbound: 724 leads por \"sem perfil\" (equivalente a 54% dos 1.353 leads do mês) e 478 por \"sem retorno\"."
+    "Fechamento: 2 franquias pagas de 15 da meta (13%), contra média de 4,7 franquias Inbound por mês de agosto a outubro.",
+    "Venda e caixa realizados: R$ 88,3 mil e R$ 68,3 mil (R$ 33,3 mil da Raphaela e R$ 35,0 mil do Rangel), contra média de R$ 297 mil e R$ 219 mil de agosto a outubro.",
+    "Inbound: 1.353 leads (média de 1.032), mas 58 qualificados (média de 121), 36 CC1 (média de 63), 18 FPQ (média de 23) e 9 CC2 (média de 18).",
+    "No-show Inbound em 44,6%, o menor dos últimos quatro meses (outubro 47,2%, setembro 50,8%, agosto 55,2%).",
+    "Saem de novembro sem desfecho 4 franquias (Iule Miranda, Stanley Martins, Sergio de Paula e Mariane dos Santos Souza), 2 delas sem valor no CRM (Sergio e Mariane).",
+    "Perdas Inbound: 724 leads por \"sem perfil\" (54% dos 1.353 leads do mês) e 478 por \"sem retorno\"."
   ],
   "acoes": [
     {
-      "acao": "Preencher no CRM o caixa do negócio ganho do Rangel Pigatto (R$ 35,0 mil na previsão, zerado no negócio), para o placar do painel refletir os R$ 68,3 mil de caixa",
+      "acao": "Preencher no CRM o caixa do negócio ganho do Rangel Pigatto (R$ 35,0 mil na previsão, zerado no negócio), para o placar de novembro refletir os R$ 68,3 mil de caixa",
       "responsavel": "Leonardo Ribeiro",
-      "prazo": "01/12"
+      "prazo": "04/12"
     },
     {
-      "acao": "Completar a previsão: probabilidade e valor da franquia da Mariane dos Santos Souza, valor da franquia do Sergio de Paula e nova data do Walney Mendes (vencida desde 30/06)",
+      "acao": "Registrar o desfecho das 4 franquias previstas para novembro (Iule Miranda, Stanley Martins, Sergio de Paula, Mariane dos Santos Souza): ganho, perdido ou nova data em dezembro, com valor e probabilidade",
       "responsavel": "Leonardo Ribeiro e Luciana Issler",
-      "prazo": "01/12"
+      "prazo": "04/12"
     },
     {
-      "acao": "Confirmar fechamento ou nova data da Mariane dos Santos Souza, prevista para 27/11 e ainda em aberto",
+      "acao": "Atualizar a data do Partner Walney Mendes, vencida desde 30/06, ou encerrar o negócio",
       "responsavel": "Leonardo Ribeiro",
-      "prazo": "01/12"
-    },
-    {
-      "acao": "Registrar o desfecho dos fechamentos previstos para 30/11 (Iule Miranda, Stanley Martins, Sergio de Paula) e reprogramar no CRM os que não fecharam",
-      "responsavel": "Luciana Issler e Leonardo Ribeiro",
-      "prazo": "01/12"
-    },
-    {
-      "acao": "Revisar a confirmação das reuniões da agenda do Fred Garcia: 20 no-shows para 19 CC1 realizadas no mês",
-      "responsavel": "Fred Garcia",
-      "prazo": "02/12"
-    },
-    {
-      "acao": "Outbound: gerar reuniões a partir da base higienizada (57 leads e 2 CC1 realizadas em novembro)",
-      "responsavel": "Time de expansão",
-      "prazo": "dezembro"
+      "prazo": "04/12"
     }
   ],
   "decisoes_yuri": [
-    "Capacidade de agendamento: repor SDR ou reduzir a meta. Com 1 SDR e 1.423 leads trabalhados no mês, a meta de 30% exigiria cerca de 430 agendamentos, contra 69 feitos.",
-    "Meta de dezembro: manter 15 contratos ou ajustar à média recente do Inbound (4,7 franquias pagas por mês de agosto a outubro), considerando os R$ 169,8 mil já postergados para dezembro (R$ 84,9 mil ponderados).",
-    "Mídia: rever a segmentação que gera \"sem perfil\" (724 perdas no mês) ou aceitar o volume atual e reforçar a qualificação."
+    "Capacidade de agendamento: repor SDR ou reduzir a meta. Em novembro, com 1 SDR e 1.423 leads trabalhados, a meta de 30% exigiria cerca de 430 agendamentos, contra 69 feitos.",
+    "Mídia: rever a segmentação que gera \"sem perfil\" (724 perdas em novembro, 54% dos leads Inbound) ou manter o volume e reforçar a qualificação."
   ]
 }
