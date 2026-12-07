@@ -1,12 +1,12 @@
 {
-  "atualizado_em": "07/12/2026 13:06",
+  "atualizado_em": "07/12/2026 18:06",
   "autor": "Claude, a partir dos dados do painel",
-  "analise": "Placar de dezembro com 5 de 23 dias úteis passados: 0 franquias pagas, R$ 0 de venda e R$ 0 de caixa de franquia; os 2 contratos fechados no mês são Partners, que são gratuitos. Pelo que está no painel, o mês não bate a meta de 15: a previsão soma 7 franquias, mas só 4 estão consistentes (R$ 264,5 mil de venda e R$ 160,7 mil ponderados, o equivalente a 2,3 franquias pela probabilidade), e mesmo com as 7 fechando faltariam 8. A quebra está no agendamento e na presença do Inbound: os leads seguem no ritmo de 1.334 no mês (média de setembro a novembro: 1.114), mas as CC1 realizadas projetam 23, metade da média de 46. O agendamento do SDR caiu para 3,0% (8 de 266 leads) e o no-show do Inbound subiu para 64,3%, contra 44,6% em novembro.",
+  "analise": "Placar de dezembro com 5 de 23 dias úteis passados: 0 franquias pagas, R$ 0 de venda e R$ 0 de caixa de franquia; os 2 contratos fechados no mês são Partners, que são gratuitos. Pelo que está no painel, o mês não bate a meta de 15: a previsão soma 7 franquias, mas só 4 estão consistentes (R$ 264,5 mil de venda e R$ 160,7 mil ponderados, o equivalente a 2,3 franquias pela probabilidade), e mesmo com as 7 fechando faltariam 8. A quebra está no agendamento e na presença do Inbound: os leads seguem no ritmo de 1.408 no mês (média de setembro a novembro: 1.114), mas as CC1 realizadas projetam 23, metade da média de 46. O agendamento do SDR caiu para 2,8% (8 de 282 leads) e o no-show do Inbound está em 64,3%, contra 44,6% em novembro.",
   "destaques": [
-    "Inbound: 290 leads em 5 dias úteis, ritmo de 1.334 no mês, 20% acima da média de 1.114 de setembro a novembro.",
-    "CC1 Inbound: 5 realizadas e 4 futuras; o ritmo projeta 23 no mês, contra média de 46 de setembro a novembro.",
+    "Inbound: 306 leads em 5 dias úteis, ritmo de 1.408 no mês, 26% acima da média de 1.114 de setembro a novembro.",
+    "CC1 Inbound: 5 realizadas e 5 futuras; o ritmo projeta 23 no mês, contra média de 46 de setembro a novembro.",
     "No-show Inbound em 64,3% (9 no-shows), contra 44,6% em novembro e 47,2% em outubro.",
-    "SDR: 8 agendamentos em 266 leads (3,0%), abaixo dos 4,9% de novembro e da meta de 30%.",
+    "SDR: 8 agendamentos em 282 leads (2,8%), abaixo dos 4,9% de novembro e da meta de 30%.",
     "Previsão: 3 negócios com data vencida (Mariane dos Santos Souza, Iule Miranda, Sergio de Paula), 2 franquias sem valor e 1 sem probabilidade.",
     "Concentração: Bruna Bresani (R$ 94,75 mil, 80%) e Guilherme Carvalho (R$ 93,25 mil, 50%) somam 76% dos R$ 160,7 mil ponderados consistentes."
   ],
@@ -22,19 +22,19 @@
       "prazo": "09/12"
     },
     {
-      "acao": "Confirmar presença das 10 CC1 futuras (4 Inbound, 3 Outbound, 2 Fenalaw, 1 Rebarba) na véspera de cada reunião, dado o no-show de 64,3% no Inbound",
+      "acao": "Confirmar presença das 13 CC1 futuras (5 Inbound, 5 Outbound, 2 Fenalaw, 1 Rebarba) na véspera de cada reunião, dado o no-show de 64,3% no Inbound e 71,4% no Outbound",
       "responsavel": "Jonatans Junior e closers",
       "prazo": "contínuo em dezembro"
     },
     {
-      "acao": "Outbound: levar à CC2 o lead com FPQ realizada e realizar as 3 CC1 agendadas (6 leads e 2 CC1 realizadas no mês)",
+      "acao": "Outbound: realizar a CC2 agendada do lead com FPQ realizada e as 5 CC1 futuras (8 leads e 2 CC1 realizadas no mês)",
       "responsavel": "Time de expansão",
       "prazo": "dezembro"
     }
   ],
   "decisoes_yuri": [
     "Meta de dezembro: manter 15 franquias ou ajustar à média recente (4,7 franquias pagas por mês de setembro a novembro), sabendo que a previsão consistente soma 4 negócios e 2,3 franquias ponderadas.",
-    "Capacidade de agendamento: repor SDR ou manter 1 SDR, que agendou 3,0% dos 266 leads do mês, com 1.334 leads projetados para dezembro.",
+    "Capacidade de agendamento: repor SDR ou manter 1 SDR, que agendou 2,8% dos 282 leads do mês, com 1.408 leads Inbound projetados para dezembro.",
     "Negócios Corporate: envolver a diretoria nas negociações de Bruna Bresani (11/12) e Guilherme Carvalho (10/12), que concentram 76% do ponderado consistente, ou deixar com a closer."
   ]
 }
