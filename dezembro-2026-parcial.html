@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dezembro 2026 (parcial)</title>
+<style>
+  :root { --bg:#1f1f1f; --card:#2a2622; --card-hi:#35302a; --border:#47403a; --text:#fdfdfd; --dim:#a49b8f; --accent:#d5ae77; --warn:#f97316; --purple:#a855f7; }
+  * { box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; margin:0; padding:24px 16px; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+  h1 { font-size:15px; margin:0 0 4px; color:var(--dim); text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+  .titulo { font-size:26px; font-weight:700; }
+  nav a { background:var(--card-hi); border:1px solid var(--border); color:var(--accent); font-size:13px; font-weight:600; padding:8px 12px; border-radius:8px; text-decoration:none; margin-left:6px; display:inline-block; margin-top:6px; }
+  .aviso { background:#3a2a14; border:1px solid #7a5a2a; color:#f3d9b1; border-radius:10px; padding:12px 14px; font-size:13.5px; line-height:1.5; margin-bottom:20px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:20px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+  .kpi-l { color:var(--dim); font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+  .kpi-v { font-size:28px; font-weight:700; margin:6px 0 2px; font-variant-numeric:tabular-nums; }
+  .kpi-v .de { font-size:16px; color:var(--dim); font-weight:500; }
+  .kpi-s { color:var(--dim); font-size:12px; }
+  section { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:16px; }
+  h2 { font-size:16px; margin:0 0 4px; color:var(--accent); }
+  .hint { color:var(--dim); font-size:12.5px; margin:0 0 12px; line-height:1.45; }
+  ul.leitura { margin:0; padding-left:18px; line-height:1.6; font-size:14.5px; }
+  .grid2 > section, section { min-width:0; }
+  .grid2 { display:grid; grid-template-columns:1.4fr 1fr; gap:16px; }
+  @media (max-width:820px) { .grid2 { grid-template-columns:1fr; } }
+  .tw { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th { text-align:left; color:var(--dim); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; border-bottom:1px solid var(--border); padding:8px 8px; white-space:nowrap; }
+  td { border-bottom:1px solid #3a342e; padding:8px 8px; vertical-align:top; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .dim { color:var(--dim); }
+  .warn { color:var(--warn); }
+  a { color:var(--text); text-decoration:none; border-bottom:1px dotted var(--dim); }
+  svg { width:100%; max-width:420px; height:auto; display:block; }
+  .bar { fill:#6b5a43; } .bar-dez { fill:var(--accent); }
+  .bl { fill:var(--text); font-size:12px; text-anchor:middle; font-weight:600; }
+  .bx { fill:var(--dim); font-size:12px; text-anchor:middle; }
+  footer { color:var(--dim); font-size:12px; line-height:1.6; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Studio Fiscal · Expansão</h1><div class="titulo">Dezembro 2026 <span class="dim" style="font-size:16px;font-weight:500">parcial</span></div></div>
+  <nav><a href="index.html">Painel (novembro) →</a><a href="resumo.html">Resumo executivo</a></nav>
+</header>
+<div class="aviso">Retrato tirado do Pipedrive em 07/12/2026 às 09:50 (horário de Brasília). Esta página não se atualiza sozinha: o robô que gera o painel não publica desde 30/11. Os números seguem as regras do painel, recalculadas a partir do CRM, e podem diferir em 1 a 3 unidades do que o robô mostraria.</div>
+
+<div class="kpis"><div class="kpi"><div class="kpi-l">Franquias pagas</div><div class="kpi-v">0<span class="de"> / 15</span></div><div class="kpi-s">meta de contratos (mesma de novembro)</div></div><div class="kpi"><div class="kpi-l">Venda realizada</div><div class="kpi-v">R$ 0</div><div class="kpi-s">só franquias</div></div><div class="kpi"><div class="kpi-l">Caixa realizado</div><div class="kpi-v">R$ 0</div><div class="kpi-s">entrada + taxa</div></div><div class="kpi"><div class="kpi-l">Partners (grátis)</div><div class="kpi-v">2</div><div class="kpi-s">não somam em contratos nem receita</div></div><div class="kpi"><div class="kpi-l">Dias úteis</div><div class="kpi-v">5<span class="de"> / 22</span></div><div class="kpi-s">hoje incluído; 25/12 fora</div></div></div>
+
+<section>
+  <h2>Leitura do mês</h2>
+  <ul class="leitura"><li>Placar em 5 de 22 dias úteis: 0 franquias pagas, R$ 0 de venda e R$ 0 de caixa. Os 2 ganhos do mês são Partners (grátis).</li><li>Previsão consistente para dezembro: 4 franquias, R$ 264,5 mil de venda e R$ 160,7 mil ponderados. Pela soma das probabilidades, o esperado é fechar cerca de 2,3 franquias, longe da meta de 15.</li><li>Concentração: Bruna de Holanda Bresani e Guilherme Carvalho respondem por 76% do ponderado.</li><li>Inbound: 5 CC1 realizadas até agora, ritmo de 22 no mês, contra 36 em novembro e média de 56 de agosto a novembro.</li><li>Leads não são o gargalo: 274 leads novos no Inbound de 1º a 6/12, contra 221 no mesmo período de novembro (24% a mais). As reuniões com data em dezembro (realizadas, no-show e a acontecer) somam 16, ritmo de 70 no mês, no nível de novembro (65). O que derruba as CC1 é o no-show: 8 de 13 (61,5%), contra 44,6% em novembro.</li><li>Higiene da previsão: 20 negócios abertos de proposta em diante (ou já com valor ou probabilidade) estão inconsistentes (4 com data vencida, 16 sem data, 13 sem probabilidade, 8 franquias sem valor).</li></ul>
+</section>
+
+<div class="grid2">
+<section>
+  <h2>Funil Inbound</h2>
+  <p class="hint">Contagens do mês (negócios únicos). Baixas em lote de atividades com mais de uma semana de atraso não contam. O ritmo projeta o realizado até hoje para 22 dias úteis. Novembro está calculado pela mesma regra; no painel do robô, novembro fechou com 36 CC1, 29 no-shows, 18 FPQ e 9 CC2.</p>
+  <div class="tw"><table>
+    <tr><th>Etapa</th><th class="n">Dez até hoje</th><th class="n">Ritmo dez</th><th class="n">Nov</th><th></th></tr>
+    <tr><td>CC1 realizada</td><td class="n">5</td><td class="n">22</td><td class="n dim">39</td><td class="dim">média ago–nov no painel: 56</td></tr><tr><td>No-show de CC1</td><td class="n">8</td><td class="n">35</td><td class="n dim">28</td><td class="dim"></td></tr><tr><td>FPQ recebida</td><td class="n">2</td><td class="n">9</td><td class="n dim">18</td><td class="dim"></td></tr><tr><td>CC2 realizada</td><td class="n">2</td><td class="n">9</td><td class="n dim">8</td><td class="dim"></td></tr><tr><td>CC3 realizada</td><td class="n">0</td><td class="n">0</td><td class="n dim">4</td><td class="dim"></td></tr><tr><td>Contrato enviado</td><td class="n">0</td><td class="n">0</td><td class="n dim">1</td><td class="dim"></td></tr>
+    <tr><td>CC1 a acontecer (no mês)</td><td class="n">3</td><td></td><td></td><td class="dim">já marcadas</td></tr>
+    <tr><td>% no-show</td><td class="n">61,5%</td><td></td><td class="n dim">41,8%</td><td></td></tr>
+    <tr><td>Leads novos (1º a 6/12)</td><td class="n">274</td><td></td><td class="n dim">221</td><td class="dim">mesmo período de novembro</td></tr>
+  </table></div>
+</section>
+<section>
+  <h2>CC1 realizadas no Inbound</h2>
+  <p class="hint">Agosto a novembro: painel do robô. Dez*: ritmo projetado a partir de 5 CC1 em 5 dias úteis.</p>
+  <svg viewBox="0 0 370 196" role="img" aria-label="CC1 realizadas no Inbound por mês"><rect class="bar" x="20" y="20" width="44" height="150" rx="3"/><text class="bl" x="42" y="14">86</text><text class="bx" x="42" y="188">Ago</text><rect class="bar" x="90" y="57" width="44" height="113" rx="3"/><text class="bl" x="112" y="51">65</text><text class="bx" x="112" y="188">Set</text><rect class="bar" x="160" y="104" width="44" height="66" rx="3"/><text class="bl" x="182" y="98">38</text><text class="bx" x="182" y="188">Out</text><rect class="bar" x="230" y="107" width="44" height="63" rx="3"/><text class="bl" x="252" y="101">36</text><text class="bx" x="252" y="188">Nov</text><rect class="bar-dez" x="300" y="132" width="44" height="38" rx="3"/><text class="bl" x="322" y="126">22</text><text class="bx" x="322" y="188">Dez*</text></svg>
+</section>
+</div>
+
+<section>
+  <h2>Previsão de dezembro (negócios consistentes)</h2>
+  <p class="hint">Negócios abertos em etapa avançada com valor, probabilidade e data de fechamento em dezembro, de acordo com o Pipedrive (não com a planilha de previsão). Total: 4 franquias, R$ 264.500 de venda e R$ 160.675 ponderados.</p>
+  <div class="tw"><table>
+    <tr><th>Negócio</th><th>Closer</th><th>Etapa</th><th class="n">Venda</th><th class="n">Prob.</th><th class="n">Ponderado</th><th>Fechamento</th></tr>
+    <tr><td><a href="https://grupostudioexp.pipedrive.com/deal/115965" target="_blank" rel="noopener">Bruna de Holanda Bresani (Corporate)</a></td><td>Luciana Issler</td><td>Negociação</td><td class="n">R$ 94.750</td><td class="n">80%</td><td class="n">R$ 75.800</td><td>11/12</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/127324" target="_blank" rel="noopener">Guilherme Carvalho</a></td><td>Luciana Issler</td><td>Negociação</td><td class="n">R$ 93.250</td><td class="n">50%</td><td class="n">R$ 46.625</td><td>10/12</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/41202" target="_blank" rel="noopener">Cristiane</a></td><td>Leonardo Ribeiro</td><td>Negociação</td><td class="n">R$ 38.250</td><td class="n">70%</td><td class="n">R$ 26.775</td><td>15/12</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/102413" target="_blank" rel="noopener">Cyro Neto</a></td><td>Fred Garcia</td><td>Proposta</td><td class="n">R$ 38.250</td><td class="n">30%</td><td class="n">R$ 11.475</td><td>10/12</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Negócios abertos que precisam de ajuste no CRM</h2>
+  <p class="hint">Proposta em diante, ou com valor ou probabilidade já preenchidos, sem dado suficiente para entrar na previsão. Partners ficam de fora. Não entram: 7 negócios de donos fora do time de closers da Fiscal (Agro e Fenalaw compartilhado).</p>
+  <div class="tw"><table>
+    <tr><th>Negócio</th><th>Canal</th><th>Closer</th><th>Etapa</th><th class="n">Venda</th><th class="n">Prob.</th><th>Fechamento</th><th>Problema</th></tr>
+    <tr><td><a href="https://grupostudioexp.pipedrive.com/deal/149275" target="_blank" rel="noopener">Graziela Toledo</a></td><td>Fenalaw</td><td>Luciana Issler</td><td>CC2 agendada</td><td class="n">R$ 38.250</td><td class="n">—</td><td>—</td><td class="warn">sem data, sem probabilidade</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/51921" target="_blank" rel="noopener">Marcela Mayara Nunes Pionorio</a></td><td>Inbound</td><td>Luciana Issler</td><td>CC2 agendada</td><td class="n">R$ 38.250</td><td class="n">80%</td><td>—</td><td class="warn">sem data</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/149273" target="_blank" rel="noopener">Iule Miranda</a></td><td>Inbound</td><td>Luciana Issler</td><td>Negociação</td><td class="n">R$ 38.250</td><td class="n">40%</td><td>—</td><td class="warn">sem data</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/110310" target="_blank" rel="noopener">Roseanne Thaisy</a></td><td>Inbound</td><td>Leonardo Ribeiro</td><td>Negociação</td><td class="n">R$ 0</td><td class="n">5%</td><td>—</td><td class="warn">sem data, franquia sem valor</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/111274" target="_blank" rel="noopener">Sergio de Paula</a></td><td>Inbound</td><td>Luciana Issler</td><td>Negociação</td><td class="n">R$ 0</td><td class="n">70%</td><td>—</td><td class="warn">sem data, franquia sem valor</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/151375" target="_blank" rel="noopener">Igor Dias262026@gmail.com</a></td><td>Inbound</td><td>Luciana Issler</td><td>Proposta</td><td class="n">R$ 0</td><td class="n">—</td><td>—</td><td class="warn">sem data, sem probabilidade, franquia sem valor</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/151909" target="_blank" rel="noopener">Mariane dos Santos Souza</a></td><td>Inbound</td><td>Leonardo Ribeiro</td><td>Negociação</td><td class="n">R$ 0</td><td class="n">—</td><td>—</td><td class="warn">sem data, sem probabilidade, franquia sem valor</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/111294" target="_blank" rel="noopener">Pedro e Marco consultoria (cópia)</a></td><td>Rebarba</td><td>Fred Garcia</td><td>Proposta</td><td class="n">R$ 50.000</td><td class="n">—</td><td>—</td><td class="warn">sem data, sem probabilidade</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/131657" target="_blank" rel="noopener">Mirian Pedro Albani (cópia)</a></td><td>Rebarba</td><td>Fred Garcia</td><td>Negociação</td><td class="n">R$ 38.250</td><td class="n">10%</td><td>—</td><td class="warn">sem data</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/111048" target="_blank" rel="noopener">depassessoria@outlook.com (cópia)</a></td><td>Rebarba</td><td>Fred Garcia</td><td>FPQ recebida</td><td class="n">R$ 35.000</td><td class="n">—</td><td>—</td><td class="warn">sem data, sem probabilidade</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/112407" target="_blank" rel="noopener">Felipe ex bancario (cópia)</a></td><td>Rebarba</td><td>Fred Garcia</td><td>Contrato enviado</td><td class="n">R$ 35.000</td><td class="n">—</td><td>30/07</td><td class="warn">data vencida, sem probabilidade</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/112854" target="_blank" rel="noopener">Jaimi Danzer (cópia)</a></td><td>Rebarba</td><td>Fred Garcia</td><td>Proposta</td><td class="n">R$ 35.000</td><td class="n">—</td><td>07/08</td><td class="warn">data vencida, sem probabilidade</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/112857" target="_blank" rel="noopener">pedrovictor1000062@hotmail.com (cópia)</a></td><td>Rebarba</td><td>Fred Garcia</td><td>Proposta</td><td class="n">R$ 35.000</td><td class="n">70%</td><td>07/08</td><td class="warn">data vencida</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/114073" target="_blank" rel="noopener">alexandrealeixo70@gmail.com (cópia)</a></td><td>Rebarba</td><td>Fred Garcia</td><td>Proposta</td><td class="n">R$ 35.000</td><td class="n">—</td><td>07/08</td><td class="warn">data vencida, sem probabilidade</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/120703" target="_blank" rel="noopener">diogorossini.adv@gmail.com (cópia)</a></td><td>Rebarba</td><td>Fred Garcia</td><td>Proposta</td><td class="n">R$ 35.000</td><td class="n">—</td><td>—</td><td class="warn">sem data, sem probabilidade</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/129864" target="_blank" rel="noopener">ranieregeovane@hotmail.com (cópia)</a></td><td>Rebarba</td><td>Fred Garcia</td><td>Proposta</td><td class="n">R$ 35.000</td><td class="n">30%</td><td>—</td><td class="warn">sem data</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/114070" target="_blank" rel="noopener">petgranja1976@gmail.com (cópia)</a></td><td>Rebarba</td><td>Fred Garcia</td><td>Proposta</td><td class="n">R$ 0</td><td class="n">—</td><td>—</td><td class="warn">sem data, sem probabilidade, franquia sem valor</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/122028" target="_blank" rel="noopener">crmagal@uol.com.br (cópia)</a></td><td>Rebarba</td><td>Fred Garcia</td><td>Proposta</td><td class="n">R$ 0</td><td class="n">—</td><td>—</td><td class="warn">sem data, sem probabilidade, franquia sem valor</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/129991" target="_blank" rel="noopener">franjele@gmail.com (cópia)</a></td><td>Rebarba</td><td>Fred Garcia</td><td>Proposta</td><td class="n">R$ 0</td><td class="n">—</td><td>—</td><td class="warn">sem data, sem probabilidade, franquia sem valor</td></tr><tr><td><a href="https://grupostudioexp.pipedrive.com/deal/130229" target="_blank" rel="noopener">danielitosgm@hotmail.com (cópia)</a></td><td>Rebarba</td><td>Fred Garcia</td><td>Negociação</td><td class="n">R$ 0</td><td class="n">—</td><td>—</td><td class="warn">sem data, sem probabilidade, franquia sem valor</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Por canal</h2>
+  <p class="hint">Só o Inbound é comparável com os meses anteriores. Outbound está em rampa desde novembro (higienização da base).</p>
+  <div class="tw"><table>
+    <tr><th>Canal</th><th class="n">CC1 realizada</th><th class="n">CC1 a acontecer</th><th class="n">No-show</th><th class="n">FPQ</th><th class="n">CC2</th><th class="n">Ganhos</th><th class="n">CC1 nov</th></tr>
+    <tr><td>Inbound</td><td class="n">5</td><td class="n">3</td><td class="n">8</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n dim">39</td></tr><tr><td>Outbound + Eventos</td><td class="n">2</td><td class="n">3</td><td class="n">2</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n dim">2</td></tr><tr><td>Rebarba</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n dim">0</td></tr><tr><td>Fenalaw 2026</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n dim">13</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Por closer (todos os canais)</h2>
+  <p class="hint">"CC1 sem baixa": reunião com data já passada no mês que não foi marcada como realizada nem como no-show.</p>
+  <div class="tw"><table>
+    <tr><th>Closer</th><th class="n">CC1</th><th class="n">A acontecer</th><th class="n">No-show</th><th class="n">FPQ</th><th class="n">CC2</th><th class="n">CC3</th><th class="n">Contrato env.</th><th class="n">CC1 sem baixa</th><th class="n">Ganhos</th></tr>
+    <tr><td>Leonardo Ribeiro</td><td class="n">1</td><td class="n">0</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td>Fred Garcia</td><td class="n">2</td><td class="n">1</td><td class="n">3</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">0</td></tr><tr><td>Luciana Issler</td><td class="n">2</td><td class="n">3</td><td class="n">3</td><td class="n">0</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr><tr><td>João Pedro Severo</td><td class="n">2</td><td class="n">3</td><td class="n">2</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Ganhos de dezembro</h2>
+  <div class="tw"><table>
+    <tr><th>Data</th><th>Negócio</th><th>Dono</th><th>Tipo</th><th class="n">Valor no CRM</th></tr>
+    <tr><td>02/12</td><td><a href="https://grupostudioexp.pipedrive.com/deal/153869" target="_blank" rel="noopener">Gusttavo Eike PARCERIA @gmail.com</a></td><td>Luciana Issler</td><td>Partner</td><td class="n">R$ 0</td></tr><tr><td>03/12</td><td><a href="https://grupostudioexp.pipedrive.com/deal/150018" target="_blank" rel="noopener">andrezasirtuli@yahoo.com.br</a></td><td>Jonatans Junior</td><td>Partner</td><td class="n">R$ 800</td></tr>
+  </table></div>
+  <p class="hint" style="margin-top:10px">O negócio andrezasirtuli está marcado como ganho com R$ 800 de valor e etiqueta de Partner, dono Jonatans Junior. Foi tratado como Partner; vale conferir o valor no CRM.</p>
+</section>
+
+<footer>
+  Regras: CC1 realizada = reunião "CC1 Realizada" concluída com data no mês; a acontecer = não concluída, com data de hoje em diante; no-show = atividade de no-show com data no mês; FPQ, CC2, CC3 e contrato enviado = atividade concluída no mês. Tudo conta negócios únicos, atividades dos closers da Fiscal, e o canal vem do funil do negócio (Inbound = Studio Fiscal Franquia; Outbound = Outbound Studio Fiscal e Eventos; Rebarba; Fenalaw 2026). Leads novos = negócios criados no funil Inbound. Franquia paga = ganho com valor; Partner = ganho grátis.
+</footer>
+</div>
+</body>
+</html>
