@@ -19,6 +19,27 @@ for (const f of fs.readdirSync(site)) {
 }
 console.log(`Botão do resumo incluído em ${n} página(s).`);
 
+// Enquanto o robô não gerar dezembro, aponta o painel para a página parcial
+// (retrato do Pipedrive). Sai sozinho quando o arquivo parcial for removido.
+const parcial = 'dezembro-2026-parcial.html';
+const ancoraResumo = /(<a class="page-nav-link" href="resumo\.html">[^<]*<\/a>)/;
+const botaoDez = `<a class="page-nav-link" href="${parcial}" style="color:#1f1f1f;background:#d5ae77;">Dezembro 2026 (parcial) →</a>`;
+let nd = 0;
+for (const f of fs.readdirSync(site)) {
+  if (!f.endsWith('.html') || f === parcial || f === 'resumo.html' || f === 'personalizado.html') continue;
+  const p = path.join(site, f);
+  let html = fs.readFileSync(p, 'utf8');
+  const tem = html.includes(`href="${parcial}"`);
+  if (!fs.existsSync(path.join(site, parcial))) {
+    if (tem) { fs.writeFileSync(p, html.replace(/\n?\s*<a class="page-nav-link" href="dezembro-2026-parcial\.html"[^>]*>[^<]*<\/a>/, '')); nd++; }
+    continue;
+  }
+  if (tem || !ancoraResumo.test(html)) continue;
+  fs.writeFileSync(p, html.replace(ancoraResumo, '$1\n      ' + botaoDez));
+  nd++;
+}
+console.log(`Botão de dezembro parcial ajustado em ${nd} página(s).`);
+
 const dir = path.join(site, 'reunioes');
 fs.mkdirSync(dir, { recursive: true });
 const notas = fs.readdirSync(dir)
