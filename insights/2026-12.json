@@ -1,39 +1,40 @@
 {
-  "atualizado_em": "07/12/2026 08:06",
+  "atualizado_em": "07/12/2026 13:06",
   "autor": "Claude, a partir dos dados do painel",
-  "analise": "Dezembro ainda não tem placar: o painel não gera dados novos desde 30/11 às 20:02, então franquias pagas, venda, caixa e dias úteis do mês não estão disponíveis. O que já se sabe vem da previsão registrada em novembro: 3 franquias têm fechamento marcado para dezembro (Cyro Neto em 10/12, Guilherme Carvalho em 10/12 e Cristiane em 15/12), com R$ 169,8 mil de venda e R$ 84,9 mil ponderados. Além delas, 4 franquias previstas para novembro ficaram sem desfecho no painel (Iule Miranda, Stanley Martins, Sergio de Paula e Mariane dos Santos Souza). Mesmo que todas as 7 fechem, o mês chega a 7 franquias, abaixo da meta de 15 usada em novembro; para bater a meta, o Inbound precisaria voltar ao volume de reuniões de agosto a outubro (média de 63 CC1 realizadas por mês, contra 36 em novembro).",
+  "analise": "Placar de dezembro com 5 de 23 dias úteis passados: 0 franquias pagas, R$ 0 de venda e R$ 0 de caixa de franquia; os 2 contratos fechados no mês são Partners, que são gratuitos. Pelo que está no painel, o mês não bate a meta de 15: a previsão soma 7 franquias, mas só 4 estão consistentes (R$ 264,5 mil de venda e R$ 160,7 mil ponderados, o equivalente a 2,3 franquias pela probabilidade), e mesmo com as 7 fechando faltariam 8. A quebra está no agendamento e na presença do Inbound: os leads seguem no ritmo de 1.334 no mês (média de setembro a novembro: 1.114), mas as CC1 realizadas projetam 23, metade da média de 46. O agendamento do SDR caiu para 3,0% (8 de 266 leads) e o no-show do Inbound subiu para 64,3%, contra 44,6% em novembro.",
   "destaques": [
-    "Último dado do painel: 30/11, 20:02; dezembro ainda não foi gerado pelo robô, 7 dias depois.",
-    "Previstas para dezembro: 3 franquias, R$ 169,8 mil de venda e R$ 84,9 mil ponderados (Guilherme Carvalho R$ 93,3 mil a 50%, Cristiane R$ 38,3 mil a 70%, Cyro Neto R$ 38,3 mil a 30%).",
-    "Concentração: Guilherme Carvalho responde por 55% dos R$ 84,9 mil ponderados previstos para dezembro.",
-    "Herdadas de novembro sem desfecho: 4 franquias, 2 delas consistentes (Iule Miranda R$ 38,3 mil a 40% e Stanley Martins R$ 38,3 mil a 20%) e 2 sem valor (Sergio de Paula e Mariane dos Santos Souza).",
-    "Roseanne Thaisy (R$ 44,8 mil, 5%) está prevista para 13/01/2027, fora de dezembro."
+    "Inbound: 290 leads em 5 dias úteis, ritmo de 1.334 no mês, 20% acima da média de 1.114 de setembro a novembro.",
+    "CC1 Inbound: 5 realizadas e 4 futuras; o ritmo projeta 23 no mês, contra média de 46 de setembro a novembro.",
+    "No-show Inbound em 64,3% (9 no-shows), contra 44,6% em novembro e 47,2% em outubro.",
+    "SDR: 8 agendamentos em 266 leads (3,0%), abaixo dos 4,9% de novembro e da meta de 30%.",
+    "Previsão: 3 negócios com data vencida (Mariane dos Santos Souza, Iule Miranda, Sergio de Paula), 2 franquias sem valor e 1 sem probabilidade.",
+    "Concentração: Bruna Bresani (R$ 94,75 mil, 80%) e Guilherme Carvalho (R$ 93,25 mil, 50%) somam 76% dos R$ 160,7 mil ponderados consistentes."
   ],
   "acoes": [
     {
-      "acao": "Retomar a geração automática do painel (sem dados novos desde 30/11, 20:02, há 7 dias) para dezembro aparecer no placar",
-      "responsavel": "Maurício",
-      "prazo": "07/12"
-    },
-    {
-      "acao": "Reprogramar no CRM as franquias de novembro sem desfecho (Iule Miranda, Stanley Martins, Sergio de Paula, Mariane dos Santos Souza), com data em dezembro, valor e probabilidade",
+      "acao": "Atualizar a previsão dos negócios com data vencida: Mariane dos Santos Souza (sem valor e sem probabilidade), Iule Miranda e Sergio de Paula (sem valor), com nova data, valor e probabilidade, ou marcar como perdidos",
       "responsavel": "Leonardo Ribeiro e Luciana Issler",
       "prazo": "08/12"
     },
     {
-      "acao": "Confirmar as datas de 10/12 (Cyro Neto e Guilherme Carvalho) e 15/12 (Cristiane) e registrar os próximos passos de cada negócio",
-      "responsavel": "Fred Garcia, Luciana Issler e Leonardo Ribeiro",
+      "acao": "Registrar no CRM os próximos passos dos negócios com fechamento nesta semana: Guilherme Carvalho e Cyro Neto (10/12) e Bruna Bresani (11/12)",
+      "responsavel": "Luciana Issler e Fred Garcia",
       "prazo": "09/12"
     },
     {
-      "acao": "Outbound: gerar reuniões a partir da base higienizada (57 leads e 2 CC1 realizadas em novembro)",
+      "acao": "Confirmar presença das 10 CC1 futuras (4 Inbound, 3 Outbound, 2 Fenalaw, 1 Rebarba) na véspera de cada reunião, dado o no-show de 64,3% no Inbound",
+      "responsavel": "Jonatans Junior e closers",
+      "prazo": "contínuo em dezembro"
+    },
+    {
+      "acao": "Outbound: levar à CC2 o lead com FPQ realizada e realizar as 3 CC1 agendadas (6 leads e 2 CC1 realizadas no mês)",
       "responsavel": "Time de expansão",
       "prazo": "dezembro"
     }
   ],
   "decisoes_yuri": [
-    "Meta de dezembro: manter 15 contratos ou ajustar à média recente do Inbound (4,7 franquias pagas por mês de agosto a outubro), sabendo que a previsão soma hoje 7 franquias possíveis, 3 delas com data em dezembro.",
-    "Capacidade de agendamento para dezembro: repor SDR ou aceitar o ritmo de novembro (69 agendamentos, 4,8% dos 1.423 leads trabalhados por 1 SDR).",
-    "Guilherme Carvalho (Corporate, R$ 93,3 mil, 50%): envolver a diretoria na negociação para garantir o fechamento em 10/12, já que é 55% do ponderado de dezembro."
+    "Meta de dezembro: manter 15 franquias ou ajustar à média recente (4,7 franquias pagas por mês de setembro a novembro), sabendo que a previsão consistente soma 4 negócios e 2,3 franquias ponderadas.",
+    "Capacidade de agendamento: repor SDR ou manter 1 SDR, que agendou 3,0% dos 266 leads do mês, com 1.334 leads projetados para dezembro.",
+    "Negócios Corporate: envolver a diretoria nas negociações de Bruna Bresani (11/12) e Guilherme Carvalho (10/12), que concentram 76% do ponderado consistente, ou deixar com a closer."
   ]
 }
