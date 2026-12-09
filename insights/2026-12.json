@@ -1,20 +1,20 @@
 {
-  "atualizado_em": "09/12/2026 08:06",
+  "atualizado_em": "09/12/2026 13:05",
   "autor": "Claude, a partir dos dados do painel",
-  "analise": "Placar de dezembro com 7 de 23 dias úteis passados: 0 franquias pagas, R$ 0 de venda e R$ 0 de caixa de franquia; os 2 contratos fechados no mês são Partners, que são gratuitos. Pelo que está no painel, o mês não bate a meta de 15: a previsão soma 7 franquias, mas só 4 estão consistentes (R$ 264,5 mil de venda e R$ 160,7 mil ponderados, o equivalente a 2,3 franquias pela probabilidade), e mesmo com as 7 fechando faltariam 8. A quebra está no agendamento e na presença do Inbound: os leads seguem no ritmo de 1.186 no mês (média de setembro a novembro: 1.114), mas as 8 CC1 realizadas projetam 26, contra média de 46. O agendamento do SDR está em 5,0% (17 de 342 leads) e o no-show do Inbound em 55,6%, contra 44,6% em novembro; o volume de CC2 (4, ritmo de 13 contra média de 11) é o único ponto acima do histórico.",
+  "analise": "Placar de dezembro com 7 de 23 dias úteis passados: 0 franquias pagas, R$ 0 de venda e R$ 0 de caixa de franquia; os 2 contratos fechados no mês são Partners, que são gratuitos. Pelo que está no painel, o mês não bate a meta de 15: a previsão soma 7 franquias, mas só 4 estão consistentes (R$ 264,5 mil de venda e R$ 160,7 mil ponderados, o equivalente a 2,3 franquias pela probabilidade), e mesmo com as 7 fechando faltariam 8. A quebra está entre o lead e a reunião no Inbound: os leads seguem no ritmo de 1.199 no mês (média de setembro a novembro: 1.114), mas as 12 CC1 realizadas projetam 39, contra média de 46, e as 4 FPQ projetam 13, contra 17. O agendamento do SDR está em 5,7% (20 de 349 leads), contra meta de 30%; o no-show do Inbound caiu para 47,8%, em linha com outubro (47,2%) e novembro (44,6%).",
   "destaques": [
-    "Inbound: 361 leads em 7 dias úteis, ritmo de 1.186 no mês, 6% acima da média de 1.114 de setembro a novembro.",
-    "CC1 Inbound: 8 realizadas e 11 futuras; o ritmo projeta 26 no mês, contra média de 46 de setembro a novembro.",
-    "No-show Inbound em 55,6% (10 no-shows), contra 44,6% em novembro e 47,2% em outubro.",
-    "SDR: 17 agendamentos em 342 leads (5,0%), praticamente igual aos 4,9% de novembro e abaixo da meta de 30%.",
-    "Previsão: 3 negócios com data vencida (Mariane dos Santos Souza, Iule Miranda, Sergio de Paula), 2 franquias sem valor e 1 sem probabilidade.",
+    "Inbound: 365 leads em 7 dias úteis, ritmo de 1.199 no mês, 8% acima da média de 1.114 de setembro a novembro.",
+    "CC1 Inbound: 12 realizadas e 10 futuras; o ritmo projeta 39 no mês, 15% abaixo da média de 46 de setembro a novembro.",
+    "No-show Inbound em 47,8% (11 no-shows), contra 44,6% em novembro e 47,2% em outubro.",
+    "SDR: 20 agendamentos em 349 leads (5,7%), acima dos 4,9% de novembro e abaixo da meta de 30%.",
+    "Previsão: 3 negócios com data vencida (Mariane dos Santos Souza, Iule Miranda, Sergio de Paula), 2 franquias sem valor e 2 negócios sem probabilidade (Mariane e o Partner Placidino Stábile).",
     "Concentração: Bruna Bresani (R$ 94,75 mil, 80%) e Guilherme Carvalho (R$ 93,25 mil, 50%) somam 76% dos R$ 160,7 mil ponderados consistentes."
   ],
   "acoes": [
     {
       "acao": "Atualizar a previsão dos negócios com data vencida desde novembro: Mariane dos Santos Souza (sem valor e sem probabilidade), Iule Miranda e Sergio de Paula (sem valor), com nova data, valor e probabilidade, ou marcar como perdidos",
       "responsavel": "Leonardo Ribeiro e Luciana Issler",
-      "prazo": "09/12"
+      "prazo": "10/12"
     },
     {
       "acao": "Registrar no CRM os próximos passos dos negócios com fechamento nos próximos dias: Cyro Neto (10/12), Bruna Bresani (11/12) e Cristiane (15/12)",
@@ -22,7 +22,12 @@
       "prazo": "10/12"
     },
     {
-      "acao": "Confirmar presença das 20 CC1 futuras (11 Inbound, 6 Outbound, 2 Fenalaw, 1 Rebarba) na véspera de cada reunião, dado o no-show de 55,6% no Inbound e 62,5% no Outbound",
+      "acao": "Preencher a probabilidade do Partner Placidino Stábile (fechamento 11/12)",
+      "responsavel": "Luciana Issler",
+      "prazo": "10/12"
+    },
+    {
+      "acao": "Confirmar presença das 17 CC1 futuras (10 Inbound, 6 Outbound, 1 Rebarba) na véspera de cada reunião, dado o no-show de 47,8% no Inbound e 55,6% no Outbound",
       "responsavel": "Jonatans Junior e closers",
       "prazo": "contínuo em dezembro"
     },
@@ -32,14 +37,14 @@
       "prazo": "12/12"
     },
     {
-      "acao": "Outbound: realizar a CC2 agendada e as 6 CC1 futuras (19 leads e 3 CC1 realizadas no mês)",
+      "acao": "Outbound: realizar a CC2 agendada e as 6 CC1 futuras (19 leads e 4 CC1 realizadas no mês)",
       "responsavel": "Time de expansão",
       "prazo": "dezembro"
     }
   ],
   "decisoes_yuri": [
     "Meta de dezembro: manter 15 franquias ou ajustar à média recente (4,7 franquias pagas por mês de setembro a novembro), sabendo que a previsão consistente soma 4 negócios e 2,3 franquias ponderadas.",
-    "Capacidade de agendamento: repor SDR ou manter 1 SDR, que agendou 5,0% dos 342 leads do mês, com 1.186 leads Inbound projetados para dezembro.",
+    "Capacidade de agendamento: repor SDR ou manter 1 SDR, que agendou 5,7% dos 349 leads do mês, com 1.199 leads Inbound projetados para dezembro.",
     "Negócios Corporate: envolver a diretoria nas negociações de Bruna Bresani (11/12) e Guilherme Carvalho (28/12), que concentram 76% do ponderado consistente, ou deixar com a closer."
   ]
 }
