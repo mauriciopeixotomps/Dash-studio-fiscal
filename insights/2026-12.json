@@ -1,50 +1,50 @@
 {
-  "atualizado_em": "10/12/2026 13:06",
+  "atualizado_em": "10/12/2026 18:06",
   "autor": "Claude, a partir dos dados do painel",
-  "analise": "Placar de dezembro com 8 de 23 dias úteis passados: 0 franquias pagas, R$ 0 de venda e R$ 0 de caixa de franquia; os 4 contratos fechados no mês são Partners, que são gratuitos. Pelo que está no painel, o mês não bate a meta de 15: a previsão soma 6 franquias, só 3 consistentes (Cyro Neto, Bruna Bresani e Guilherme Carvalho, R$ 226,3 mil de venda e R$ 133,9 mil ponderados, o equivalente a 1,6 franquia pela probabilidade), e mesmo com as 6 fechando faltariam 9. O topo do funil Inbound está no ritmo (390 leads projetam 1.121 no mês, contra média de 1.114 de setembro a novembro), mas a quebra começa logo depois: os leads qualificados projetam 55, contra média de 80, as 14 CC1 realizadas projetam 40, contra média de 46, e as 4 FPQ projetam 11,5, contra média de 17,3. O agendamento do SDR está em 6,2% (22 de 357 leads), contra meta de 30%, e o no-show do Inbound está em 46,2%, contra 44,6% em novembro e 47,2% em outubro.",
+  "analise": "Placar de dezembro com 8 de 23 dias úteis passados: 0 franquias pagas, R$ 0 de venda e R$ 0 de caixa de franquia; os 5 contratos fechados no mês são Partners, que são gratuitos. Pelo que está no painel, o mês não bate a meta de 15: a previsão soma 5 franquias (R$ 264,5 mil de venda), só 3 consistentes (Cyro Neto, Bruna Bresani e Guilherme Carvalho, R$ 226,3 mil de venda e R$ 86,5 mil ponderados, o equivalente a 1,1 franquia pela probabilidade), e mesmo com as 5 fechando faltariam 10. O topo do funil Inbound está no ritmo (397 leads projetam 1.141 no mês, contra média de 1.114 de setembro a novembro), mas a quebra começa na qualificação: os 23 leads qualificados projetam 66, contra média de 80, as 15 CC1 realizadas projetam 43, contra média de 46, e as 4 FPQ projetam 11,5, contra média de 17,3. O agendamento do SDR está em 6,6% (24 de 362 leads), contra meta de 30%, e o no-show do Inbound está em 44,4%, contra 44,6% em novembro e 47,2% em outubro.",
   "destaques": [
-    "Inbound: 390 leads em 8 dias úteis, ritmo de 1.121 no mês, 1% acima da média de 1.114 de setembro a novembro.",
-    "Leads qualificados Inbound: 19 no mês, ritmo de 55, 32% abaixo da média de 80; FPQ: 4 realizadas, ritmo de 11,5, 34% abaixo da média de 17,3.",
-    "CC1 Inbound: 14 realizadas e 13 futuras; o ritmo projeta 40 no mês, 13% abaixo da média de 46, com no-show de 46,2%.",
-    "Contratos: 5 enviados no mês (4 Inbound e 1 Rebarba) e 4 fechados, todos Partner; nenhuma franquia paga até agora.",
-    "Campanha [FORM NATIVO] [CONTADOR]: 73 leads e nenhuma CC1 no mês; [ADVOGADOS] gerou 2 CC1 com 78 leads e [LISTA LAL E-BOOK] [2], 2 CC1 com 47 leads.",
-    "Previsão: 4 negócios abertos com data vencida, 2 franquias sem valor e 1 sem probabilidade; Cristiane (R$ 38,25 mil, 70%) passou para 06/01; Bruna Bresani e Guilherme Carvalho somam 91% dos R$ 133,9 mil ponderados consistentes."
+    "Inbound: 397 leads em 8 dias úteis, ritmo de 1.141 no mês, 2% acima da média de 1.114 de setembro a novembro.",
+    "Leads qualificados Inbound: 23 no mês, ritmo de 66, 18% abaixo da média de 80; FPQ: 4 realizadas, ritmo de 11,5, 34% abaixo da média de 17,3.",
+    "CC1 Inbound: 15 realizadas e 15 futuras; o ritmo projeta 43 no mês, 7% abaixo da média de 46, com no-show de 44,4%.",
+    "Contratos: 4 enviados no mês (3 Inbound e 1 Rebarba, todos de Fred Garcia) e 5 fechados, todos Partner; nenhuma franquia paga até agora, contra média de 4,7 por mês de setembro a novembro.",
+    "Previsão: Bruna Bresani (R$ 94,75 mil) caiu de 80% para 30% desde a atualização da manhã, e o ponderado consistente foi de R$ 133,9 mil para R$ 86,5 mil; Guilherme Carvalho (R$ 93,25 mil, 50%, 28/12) responde por 54% desse valor.",
+    "Campanha [LAL QUENTES PIPE]: 59 leads e nenhuma CC1 no mês; [ADVOGADOS] gerou 2 CC1 com 82 leads e [LISTA LAL E-BOOK] [2], 2 CC1 com 48 leads."
   ],
   "acoes": [
     {
-      "acao": "Atualizar a previsão dos negócios com data vencida: Mariane dos Santos Souza (sem valor e sem probabilidade, 27/11), Iule Miranda (30/11), Sergio de Paula (sem valor, 30/11) e o Partner Carlos Alberto Nicolau Piveta (09/10), com nova data, valor e probabilidade, ou marcar como perdidos",
-      "responsavel": "Leonardo Ribeiro, Luciana Issler e Jonatans Junior",
+      "acao": "Atualizar a previsão dos negócios com data vencida: Iule Miranda (R$ 38,25 mil, 40%, 30/11) e Sergio de Paula (sem valor, 70%, 30/11), com nova data, valor e probabilidade, ou marcar como perdidos",
+      "responsavel": "Luciana Issler",
       "prazo": "11/12"
     },
     {
-      "acao": "Registrar no CRM o resultado ou o próximo passo dos negócios com fechamento previsto agora: Cyro Neto (10/12, 30%, R$ 38,25 mil), Bruna Bresani (11/12, 80%, R$ 94,75 mil) e o Partner Walney Mendes (11/12, 80%)",
-      "responsavel": "Fred Garcia, Luciana Issler e Leonardo Ribeiro",
+      "acao": "Registrar no CRM o resultado ou o próximo passo dos negócios com fechamento previsto agora: Cyro Neto (10/12, 30%, R$ 38,25 mil) e Bruna Bresani (11/12, 30%, R$ 94,75 mil), incluindo o motivo da queda de probabilidade de Bruna Bresani",
+      "responsavel": "Fred Garcia e Luciana Issler",
       "prazo": "11/12"
     },
     {
-      "acao": "Registrar o motivo do adiamento de Cristiane para 06/01 (70%, R$ 38,25 mil) e revisar Roseanne Thaisy (5%, sem valor, 13/01): manter na previsão de janeiro com próximo passo ou marcar como perdida",
+      "acao": "Revisar os 3 negócios postergados para janeiro: Cristiane (R$ 38,25 mil, 70%, 06/01), Roseanne Thaisy (sem valor, 5%, 13/01) e Mariane dos Santos Souza (sem valor e sem probabilidade, 20/01): preencher valor e probabilidade ou marcar como perdidos",
       "responsavel": "Leonardo Ribeiro",
       "prazo": "11/12"
     },
     {
-      "acao": "Confirmar presença das 20 CC1 futuras (13 Inbound, 6 Outbound, 1 Rebarba) na véspera de cada reunião, dado o no-show de 46,2% no Inbound e 50% no Outbound",
+      "acao": "Confirmar presença das 21 CC1 futuras (15 Inbound, 5 Outbound, 1 Rebarba) na véspera de cada reunião, dado o no-show de 44,4% no Inbound e 50% no Outbound",
       "responsavel": "Jonatans Junior e closers",
       "prazo": "contínuo em dezembro"
     },
     {
-      "acao": "Registrar no CRM a situação dos 5 contratos enviados no mês (4 de Fred Garcia, 1 de Leonardo Ribeiro) até assinatura ou perda",
-      "responsavel": "Fred Garcia e Leonardo Ribeiro",
+      "acao": "Registrar no CRM a situação dos 4 contratos enviados no mês até assinatura ou perda",
+      "responsavel": "Fred Garcia",
       "prazo": "12/12"
     },
     {
-      "acao": "Outbound: realizar a CC2 agendada e as 6 CC1 futuras (20 leads, 5 CC1 e 1 FPQ realizadas no mês)",
+      "acao": "Outbound: realizar as 2 CC2 e as 5 CC1 futuras (20 leads, 6 CC1 e 2 FPQ realizadas no mês)",
       "responsavel": "Time de expansão",
       "prazo": "dezembro"
     }
   ],
   "decisoes_yuri": [
-    "Meta de dezembro: manter 15 franquias ou ajustar à média recente (4,7 franquias pagas por mês de setembro a novembro), sabendo que a previsão consistente soma 3 negócios e 1,6 franquia ponderada.",
-    "Capacidade de agendamento: repor SDR ou manter 1 SDR, que agendou 6,2% dos 357 leads do mês (meta de 30%), com 1.121 leads Inbound projetados para dezembro.",
-    "Negócios Corporate: envolver a diretoria nas negociações de Bruna Bresani (11/12) e Guilherme Carvalho (28/12), que concentram 91% do ponderado consistente, ou deixar com a closer."
+    "Meta de dezembro: manter 15 franquias ou ajustar à média recente (4,7 franquias pagas por mês de setembro a novembro), sabendo que a previsão consistente soma 3 negócios e 1,1 franquia ponderada.",
+    "Capacidade de agendamento: repor SDR ou manter 1 SDR, que agendou 6,6% dos 362 leads do mês (meta de 30%), com 1.141 leads Inbound projetados para dezembro.",
+    "Negócios Corporate: envolver a diretoria nas negociações de Bruna Bresani (11/12, agora 30%) e Guilherme Carvalho (28/12), que concentram 87% do ponderado consistente, ou deixar com a closer."
   ]
 }
