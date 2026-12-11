@@ -1,20 +1,20 @@
 {
-  "atualizado_em": "11/12/2026 08:06",
+  "atualizado_em": "11/12/2026 13:06",
   "autor": "Claude, a partir dos dados do painel",
-  "analise": "Placar de dezembro com 9 de 23 dias úteis passados: 0 franquias pagas, R$ 0 de venda e R$ 0 de caixa de franquia; os 5 contratos fechados no mês são Partners, que são gratuitos. Pelo que está no painel, o mês não bate a meta de 15: a previsão soma 5 franquias (R$ 264,5 mil de venda), mas só 2 estão consistentes (Bruna Bresani e Guilherme Carvalho, R$ 188 mil de venda e R$ 75,05 mil ponderados, o equivalente a 0,8 franquia pela probabilidade), e mesmo com as 5 fechando faltariam 10. O topo do funil Inbound está perto do ritmo (418 leads projetam 1.068 no mês, 4% abaixo da média de 1.114 de setembro a novembro), mas a quebra começa na qualificação: os 23 leads qualificados projetam 59, contra média de 80, as 16 CC1 realizadas projetam 41, contra média de 46, e as 5 FPQ projetam 12,8, contra média de 17,3. O agendamento do SDR está em 6,2% (24 de 384 leads), contra meta de 30%, e o no-show do Inbound está em 42,9%, contra 44,6% em novembro e 47,2% em outubro.",
+  "analise": "Placar de dezembro com 9 de 23 dias úteis passados: 0 franquias pagas, R$ 0 de venda e R$ 0 de caixa de franquia; os 5 contratos fechados no mês são Partners, que são gratuitos. Pelo que está no painel, o mês não bate a meta de 15: a previsão soma 5 franquias, mas só 2 estão consistentes (Bruna Bresani e Guilherme Carvalho, R$ 188 mil de venda e R$ 75,05 mil ponderados, o equivalente a 0,8 franquia pela probabilidade), e mesmo com as 5 fechando faltariam 10. O topo do Inbound está no ritmo (425 leads projetam 1.086 no mês, 2,5% abaixo da média de 1.114 de setembro a novembro) e as CC1 realizadas estão acima (22 projetam 56, contra média de 46), mas a quebra está na qualificação e na FPQ: 24 leads qualificados projetam 61, contra média de 80, e 6 FPQ projetam 15,3, contra média de 17,3. O agendamento do SDR está em 6,4% (25 de 390 leads), contra meta de 30%, e o no-show do Inbound caiu para 37,1%, contra 44,6% em novembro e 47,2% em outubro.",
   "destaques": [
-    "Inbound: 418 leads em 9 dias úteis, ritmo de 1.068 no mês, 4% abaixo da média de 1.114 de setembro a novembro.",
-    "Leads qualificados Inbound: 23 no mês, ritmo de 59, 27% abaixo da média de 80; FPQ: 5 realizadas, ritmo de 12,8, 26% abaixo da média de 17,3.",
-    "CC1 Inbound: 16 realizadas e 14 futuras; o ritmo projeta 41 no mês, 12% abaixo da média de 46, com no-show de 42,9%.",
-    "Contratos: 4 enviados no mês (3 Inbound e 1 Rebarba, todos de Fred Garcia) e 5 fechados, todos Partner; nenhuma franquia paga até agora, contra média de 4,7 por mês de setembro a novembro.",
-    "Previsão: Cyro Neto (R$ 38,25 mil, 30%) passou da data de 10/12 e saiu da previsão consistente, que caiu para 2 negócios e R$ 75,05 mil ponderados; Guilherme Carvalho (R$ 93,25 mil, 50%, 28/12) responde por 62% desse valor.",
-    "Campanha [LAL QUENTES PIPE]: 59 leads e nenhuma CC1 no mês; [LISTA LAL E-BOOK] [2] gerou 3 CC1 com 51 leads e [ADVOGADOS], 2 CC1 com 90 leads."
+    "Inbound: 425 leads em 9 dias úteis, ritmo de 1.086 no mês, 2,5% abaixo da média de 1.114 de setembro a novembro.",
+    "Leads qualificados Inbound: 24 no mês, ritmo de 61, 24% abaixo da média de 80; FPQ: 6 realizadas, ritmo de 15,3, 12% abaixo da média de 17,3.",
+    "CC1 Inbound: 22 realizadas e 10 futuras; o ritmo projeta 56 no mês, 21% acima da média de 46, com no-show de 37,1%, o menor dos últimos 4 meses.",
+    "Contratos: 10 enviados no mês (6 Inbound, 3 Outbound, 1 Rebarba; 6 de João Pedro Severo e 4 de Fred Garcia) e 5 fechados, todos Partner; nenhuma franquia paga, contra média de 4,7 por mês de setembro a novembro.",
+    "Previsão: 3 franquias abertas com data vencida (Iule Miranda, Sergio de Paula e Cyro Neto), 1 delas sem valor; a previsão consistente tem 2 negócios e R$ 75,05 mil ponderados, 62% em Guilherme Carvalho (R$ 93,25 mil, 50%, 28/12).",
+    "Campanhas: [LISTA LAL E-BOOK] [2] e [ADVOGADOS] geraram 3 CC1 cada, com 52 e 94 leads; [LAL QUENTES PIPE] teve 59 leads e 1 CC1, e [BASE FENALAW], 21 leads e nenhuma CC1."
   ],
   "acoes": [
     {
       "acao": "Atualizar a previsão dos 3 negócios com data vencida: Iule Miranda (R$ 38,25 mil, 40%, 30/11), Sergio de Paula (sem valor, 70%, 30/11) e Cyro Neto (R$ 38,25 mil, 30%, 10/12), com nova data, valor e probabilidade, ou marcar como perdidos",
       "responsavel": "Luciana Issler e Fred Garcia",
-      "prazo": "12/12"
+      "prazo": "14/12"
     },
     {
       "acao": "Registrar no CRM o resultado ou o próximo passo de Bruna Bresani (R$ 94,75 mil, 30%, fechamento previsto para 11/12)",
@@ -24,27 +24,27 @@
     {
       "acao": "Revisar os 3 negócios postergados para janeiro: Cristiane (R$ 38,25 mil, 70%, 06/01), Roseanne Thaisy (sem valor, 5%, 13/01) e Mariane dos Santos Souza (sem valor e sem probabilidade, 20/01): preencher valor e probabilidade ou marcar como perdidos",
       "responsavel": "Leonardo Ribeiro",
-      "prazo": "12/12"
+      "prazo": "14/12"
     },
     {
-      "acao": "Confirmar presença das 20 CC1 futuras (14 Inbound, 5 Outbound, 1 Rebarba) na véspera de cada reunião, dado o no-show de 42,9% no Inbound e 50% no Outbound",
+      "acao": "Registrar no CRM a situação dos 10 contratos enviados no mês (6 de João Pedro Severo, 4 de Fred Garcia) até assinatura ou perda, com tipo (franquia ou Partner) e valor",
+      "responsavel": "João Pedro Severo e Fred Garcia",
+      "prazo": "14/12"
+    },
+    {
+      "acao": "Confirmar presença das 15 CC1 futuras (10 Inbound, 4 Outbound, 1 Rebarba) na véspera de cada reunião, dado o no-show de 37,1% no Inbound e 50% no Outbound",
       "responsavel": "Jonatans Junior e closers",
       "prazo": "contínuo em dezembro"
     },
     {
-      "acao": "Registrar no CRM a situação dos 4 contratos enviados no mês até assinatura ou perda",
-      "responsavel": "Fred Garcia",
-      "prazo": "12/12"
-    },
-    {
-      "acao": "Outbound: realizar as 2 CC2 e as 5 CC1 futuras (20 leads, 6 CC1 e 2 FPQ realizadas no mês)",
-      "responsavel": "Time de expansão",
-      "prazo": "dezembro"
+      "acao": "Registrar no CRM o resultado dos 3 Partners previstos com data até 14/12 (Adoilson Pereira, Sonia Cristina Santos e Bernardo Bordignon)",
+      "responsavel": "João Pedro Severo",
+      "prazo": "14/12"
     }
   ],
   "decisoes_yuri": [
     "Meta de dezembro: manter 15 franquias ou ajustar à média recente (4,7 franquias pagas por mês de setembro a novembro), sabendo que a previsão consistente soma 2 negócios e 0,8 franquia ponderada.",
-    "Capacidade de agendamento: repor SDR ou manter 1 SDR, que agendou 6,2% dos 384 leads do mês (meta de 30%), com 1.068 leads Inbound projetados para dezembro.",
+    "Capacidade de agendamento: repor SDR ou manter 1 SDR, que agendou 6,4% dos 390 leads do mês (meta de 30%), com 1.086 leads Inbound projetados para dezembro.",
     "Negócios Corporate: envolver a diretoria nas negociações de Bruna Bresani (11/12, 30%) e Guilherme Carvalho (28/12, 50%), que formam 100% do ponderado consistente, ou deixar com a closer."
   ]
 }
