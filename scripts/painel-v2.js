@@ -2,7 +2,7 @@
 // Roda depois de cada atualização do robô (ver .github/workflows/publicar-painel.yml)
 // e antes de cada publicação no Cloudflare (publicar-cloudflare.yml), porque o robô
 // regera as páginas inteiras a cada 30 minutos.
-// Aplica o "painel v2" (aprovado por Maurício em 14/12/2026) na página atual (index.html):
+// Aplica o "painel v2" (aprovado por Maurício em 14/12/2026) em todas as páginas de mês:
 //  - menu "Ver" no topo para abrir uma parte de cada vez (visão geral ou um funil);
 //  - período no topo (hoje, ontem, esta semana, semana passada ou datas) que recorta a página;
 //  - tabela "Time de agendamento (SDRs)" também na visão geral;
@@ -14,7 +14,9 @@
 const fs = require('fs');
 const path = require('path');
 const site = process.argv[2] || '.';
-const PAGINAS = ['index.html'];
+// Todas as páginas de mês do painel (atual e fechados, unificado, outbound e rebarba).
+const FORA = new Set(['densidade.html', 'personalizado.html', 'resumo.html']);
+const PAGINAS = fs.existsSync(site) ? fs.readdirSync(site).filter((f) => f.endsWith('.html') && !FORA.has(f)) : [];
 const dir = path.join(__dirname, 'painel-v2');
 const ler = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
 
@@ -23,7 +25,7 @@ function aplicar(html) {
   let s = html;
   const troca = (a, b, n = 1) => {
     const k = s.split(a).length - 1;
-    if (k !== n) throw new Error(`esperava ${n} ocorrência(s) de: ${a.slice(0, 80)} (achei ${k})`);
+    if (n === 0 ? k < 1 : k !== n) throw new Error(`esperava ${n} ocorrência(s) de: ${a.slice(0, 80)} (achei ${k})`);
     s = s.split(a).join(b);
   };
   // 1. código principal vira a função sfRender(D), chamada pelo painel v2
@@ -32,13 +34,13 @@ function aplicar(html) {
   const fimLinha = s.indexOf('\n', ini + 1);
   const fimScript = s.indexOf('</script>', fimLinha);
   if (fimScript < 0) throw new Error('fim do script principal não encontrado');
-  s = s.slice(0, ini) + '\nwindow.SF_D0 = ' + s.slice(ini + '\nconst D = '.length, fimLinha) +
-      '\nfunction sfRender(D) {' + s.slice(fimLinha, fimScript) + '\n}\n' + s.slice(fimScript);
+  // A linha "const D = ..." fica igual: o personalizado.html lê e troca essa linha.
+  s = s.slice(0, fimLinha) + '\nwindow.SF_D0 = D;\nfunction sfRender(D) {' + s.slice(fimLinha, fimScript) + '\n}\n' + s.slice(fimScript);
   // 2. números do período escolhido (mesmos ajustes da versão teste)
-  troca('renderScoreboard(D.scoreboard, sufixo, false);', 'renderScoreboard(D.scoreboard, sufixo, !!D._faixa);', 2);
-  troca("renderScoreboard(_dadosGeral.scoreboard, 'geral', false)", "renderScoreboard(_dadosGeral.scoreboard, 'geral', !!_dadosGeral._faixa)");
-  troca('renderMetas(false);', '(D._faixa ? renderMetas(true, D.consolidado) : renderMetas(false));', 2);
-  troca('renderAgendadores(D.agendadores, false)', 'renderAgendadores(D.agendadores, !!D._faixa)', 2);
+  troca('renderScoreboard(D.scoreboard, sufixo, false);', 'renderScoreboard(D.scoreboard, sufixo, !!D._faixa);', 0);
+  troca("renderScoreboard(_dadosGeral.scoreboard, 'geral', false)", "renderScoreboard(_dadosGeral.scoreboard, 'geral', !!_dadosGeral._faixa)", 0);
+  troca('renderMetas(false);', '(D._faixa ? renderMetas(true, D.consolidado) : renderMetas(false));', 0);
+  troca('renderAgendadores(D.agendadores, false)', 'renderAgendadores(D.agendadores, !!D._faixa)', 0);
   troca("marcarBadgesDia('');", "marcarBadgesDia(window.SF_FAIXA ? '— ' + window.SF_FAIXA.rotulo : '');");
   // 3. impressão e imagem: só o que está na tela
   troca("window.addEventListener('beforeprint', () => {\n  void document.body.offsetWidth;\n  paceCharts.forEach(c => c.resize());\n});",
@@ -60,12 +62,41 @@ function aplicar(html) {
   return s;
 }
 
+// Meses antigos foram gerados com um modelo de página anterior. Para ficarem com o
+// layout atual, usam a página atual do mesmo funil como modelo, com os próprios dados.
+const linhaD = (html) => { const i = html.indexOf('\nconst D = '); if (i < 0) return null; const j = html.indexOf('\n', i + 1); return [i, j]; };
+const MODELOS = {};
+for (const [prefixo, atual] of [['', 'index.html'], ['outbound-', 'outbound.html'], ['rebarba-', 'rebarba.html']]) {
+  const p = path.join(site, atual);
+  if (!fs.existsSync(p)) continue;
+  const html = fs.readFileSync(p, 'utf8');
+  if (linhaD(html) && !html.includes('id="painel-v2"')) MODELOS[prefixo] = html;
+}
+function modeloPara(f) {
+  const prefixo = f.startsWith('outbound') ? 'outbound-' : f.startsWith('rebarba') ? 'rebarba-' : '';
+  return MODELOS[prefixo] || null;
+}
+function comModelo(html, f) {
+  const modelo = modeloPara(f), a = linhaD(html), b = modelo && linhaD(modelo);
+  if (!modelo || !a || !b) return null;
+  return modelo.slice(0, b[0]) + html.slice(a[0], a[1]) + modelo.slice(b[1]);
+}
+
 let n = 0;
 for (const f of PAGINAS) {
   const p = path.join(site, f);
   if (!fs.existsSync(p)) continue;
   try {
-    const novo = aplicar(fs.readFileSync(p, 'utf8'));
+    const html = fs.readFileSync(p, 'utf8');
+    if (!html.includes('\nconst D = ') && !html.includes('id="painel-v2"')) continue; // não é página do painel
+    let novo;
+    try {
+      novo = aplicar(html);
+    } catch (e) {
+      const refeita = comModelo(html, f);
+      if (!refeita) throw e;
+      novo = aplicar(refeita); // mês antigo, no modelo atual
+    }
     if (novo === null) continue;
     fs.writeFileSync(p, novo);
     n++;

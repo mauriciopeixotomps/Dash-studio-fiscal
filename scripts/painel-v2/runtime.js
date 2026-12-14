@@ -6,6 +6,14 @@
   const wrap = document.querySelector('.wrap');
   if (!wrap || typeof window.sfRender !== 'function' || !window.SF_D0) return;
   const SHELL = wrap.innerHTML;
+  // Meses até outubro/2026 guardavam um funil por página, sem a lista "funis":
+  // monta essa lista para desenharem no layout atual.
+  if (window.SF_D0 && !Array.isArray(window.SF_D0.funis)) {
+    const v = window.SF_D0, t = v.pagina_titulo || '';
+    const suf = /outbound/i.test(t) ? 'outbound' : /rebarba/i.test(t) ? 'rebarba' : 'inbound';
+    const cor = {inbound: '#a855f7', outbound: '#f97316', rebarba: '#22c55e'}[suf];
+    window.SF_D0 = Object.assign({}, v, {funis: [{sufixo: suf, cor, titulo: suf.toUpperCase(), badge: '', dados: v}]});
+  }
   const D0 = window.SF_D0;
 
   // ---------- Ver ----------
@@ -14,6 +22,10 @@
   const partes = [['geral', 'Visão geral']].concat((D0.funis || []).map((f) => [f.sufixo, cap(f.titulo)])).concat([['tudo', 'Tudo na mesma página']]);
   if (selPag) selPag.replaceChildren(...partes.map(([v, l]) => new Option(l, v)));
   let atual = (D0.funis || []).length > 1 ? 'geral' : 'tudo';
+  if ((D0.funis || []).length <= 1 && selPag) { // página de um funil só: não há partes para escolher
+    selPag.hidden = true;
+    const lb = document.querySelector('label[for="sel-pag"]'); if (lb) lb.hidden = true;
+  }
   function aplicarPag() {
     wrap.querySelectorAll('[data-pag]').forEach((el) => { el.hidden = atual !== 'tudo' && !el.getAttribute('data-pag').split(' ').includes(atual); });
     if (selPag) selPag.value = atual;
@@ -39,6 +51,11 @@
   const sel = document.querySelector('#sel-faixa'), box = document.querySelector('#faixa-datas');
   const ei = document.querySelector('#faixa-ini'), ef = document.querySelector('#faixa-fim'), ok = document.querySelector('#faixa-ok');
   const aviso = document.querySelector('#faixa-aviso');
+  // Mês fechado: hoje e semanas recentes ficam fora dele, então só sobram mês inteiro e datas.
+  if (sel) ['hoje', 'ontem', 'esta', 'passada'].forEach((v) => {
+    const f = faixaDe(v), o = sel.querySelector('option[value="' + v + '"]');
+    if (o && (f.fim < D0.periodo_inicio || f.ini > D0.periodo_fim)) o.remove();
+  });
   if (ei) { ei.min = D0.periodo_inicio; ei.max = D0.periodo_fim; }
   if (ef) { ef.min = D0.periodo_inicio; ef.max = D0.periodo_fim; }
   function datasDigitadas() {
