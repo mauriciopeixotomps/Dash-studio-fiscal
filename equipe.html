@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>1-1 e escada de OTE — Studio Fiscal</title>
+<style>
+  :root { --bg: #1c1c1c; --card: #262626; --card-hi: #303030; --border: #444444; --text: #fdfdfd; --text-dim: #a3a3a3;
+          --accent: #d5ae77; --accent-dark: #927245; --green: #22c55e; --orange: #f97316; --red: #f25a5a; }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 24px; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  h1 { font-size: 15px; margin: 0 0 4px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  .subtitle { color: var(--text-dim); font-size: 14px; }
+  .page-nav-link, .btn { background: var(--card-hi); border: 1px solid var(--border); color: var(--accent); font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px; text-decoration: none; cursor: pointer; font-family: inherit; }
+  .export-btn { background: transparent; border: 1px solid var(--border); color: var(--text-dim); font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+  .funil-section-header { display: flex; align-items: center; gap: 10px; padding: 10px 18px; margin: 0 0 16px; background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; }
+  .funil-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .funil-titulo { font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .funil-badge { font-size: 11px; color: var(--text-dim); background: var(--card-hi); border: 1px solid var(--border); border-radius: 999px; padding: 3px 11px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -16px rgba(0,0,0,.55); }
+  .card h2 { font-size: 16px; font-weight: 700; margin: 0 0 14px; }
+  .card h2 .hint { color: var(--text-dim); font-weight: 400; font-size: 13px; }
+  .sub { color: var(--text-dim); font-size: 13px; margin: 0 0 14px; line-height: 1.5; }
+  .scoreboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .score-item { background: var(--card-hi); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  .score-item .lbl { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .04em; }
+  .score-item .val { font-size: 28px; font-weight: 700; margin-top: 6px; color: var(--accent); }
+  .score-item .s { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+  .ctl { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 14px; }
+  .ctl label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-dim); }
+  select, input[type=text], input[type=number], input[type=month], input[type=date] { background: var(--card-hi); border: 1px solid var(--border); color: var(--text); font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; font-family: inherit; color-scheme: dark; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: auto; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: bottom; }
+  th { color: var(--text-dim); font-weight: 600; font-size: 11px; line-height: 1.3; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  tbody tr:nth-child(even) td { background: rgba(255,255,255,.018); }
+  .good { color: var(--green); } .warn { color: var(--orange); } .bad { color: var(--red); } .dim { color: var(--text-dim); }
+  .tot td { font-weight: 700; border-top: 2px solid var(--border); background: var(--card); }
+  .aviso { background: var(--card-hi); border: 1px solid var(--accent-dark); border-radius: 12px; padding: 14px 18px; margin-bottom: 22px; font-size: 13px; line-height: 1.5; }
+  .erro { color: var(--red); font-size: 13px; }
+  .regras { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .regras label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-dim); }
+  .regras h3 { grid-column: 1 / -1; font-size: 13px; margin: 8px 0 0; color: var(--text); text-transform: uppercase; letter-spacing: .04em; }
+  details summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; }
+  .chk { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; }
+  @media print { .page-nav-link, .export-btn, .btn, .ctl, form, details { display: none !important; } body { padding: 6px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Equipe de Vendas — 1-1 e escada de OTE</h1>
+      <div class="subtitle" id="subtitle">Área restrita, aberta com a senha do Resumo executivo.</div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="page-nav-link" href="index.html">← Painel do mês</a>
+      <a class="page-nav-link" href="resumo.html">📋 Resumo executivo</a>
+      <button class="export-btn" type="button" onclick="window.print()">🖨 Exportar PDF</button>
+    </div>
+  </header>
+
+  <div id="avisos"></div>
+
+  <div class="funil-section-header"><span class="funil-dot"></span><span class="funil-titulo">Escada de OTE</span><span class="funil-badge">inclui parceiros</span></div>
+  <section class="card" id="escada">
+    <h2>Escada de OTE dos closers <span class="hint" id="regra-txt"></span></h2>
+    <div class="ctl"><label>Mês<select id="sel-mes"></select></label></div>
+    <h3 class="sub" style="margin-bottom:8px">Comissão de parceiros no mês</h3>
+    <div class="scoreboard" id="soma"></div>
+    <table><thead><tr><th>Closer</th><th class="n">Franquias</th><th class="n">Variável de franquias</th><th>Falta para a próxima faixa</th><th class="n">Parcerias</th><th class="n">1º job</th><th class="n">Total estimado</th></tr></thead><tbody id="tab-escada"></tbody></table>
+    <p class="sub" id="gerente" style="margin-top:12px"></p>
+    <div id="proposta-box" hidden>
+      <h2 style="margin-top:22px">Proposta de OTE em análise <span class="hint">— ainda não aprovada</span></h2>
+      <table><thead><tr><th>Closer</th><th class="n">Venda em franquias</th><th class="n">Meta de venda</th><th class="n">% da meta</th><th class="n">Variável proposta</th><th class="n">Total com parcerias</th></tr></thead><tbody id="tab-proposta"></tbody></table>
+    </div>
+  </section>
+
+  <section class="card" id="parcerias">
+    <h2>Parceiros fechados pelos closers <span class="hint">— entram sozinhos quando o ganho é registrado no Pipedrive</span></h2>
+    <p class="sub">Marque quando o parceiro fechar o primeiro job: soma ao closer e ao gerente no mês escolhido. Ganhos sem "parceria" no título e sem a etiqueta de parceiro entram desmarcados, para confirmar.</p>
+    <div class="ctl"><label>Mostrar<select id="sel-parc"></select></label></div>
+    <table><thead><tr><th>Parceiro</th><th>Closer</th><th>Mês do contrato</th><th>Conta como parceria</th><th>Fechou o 1º job</th><th>Mês do 1º job</th></tr></thead><tbody id="tab-parc"></tbody></table>
+    <form class="ctl" id="form-add" style="margin-top:14px">
+      <label>Parceiro<input type="text" id="add-nome" autocomplete="off"></label>
+      <label>Closer<select id="add-closer"></select></label>
+      <label>Mês do contrato<input type="month" id="add-mes"></label>
+      <button class="btn" type="submit">Adicionar parceiro</button>
+    </form>
+    <p class="erro" id="erro-salvar" hidden></p>
+  </section>
+
+  <div class="funil-section-header"><span class="funil-dot"></span><span class="funil-titulo">Individual 1-1</span><span class="funil-badge">em construção</span></div>
+  <section class="card" id="um-a-um">
+    <p class="sub" style="margin:0">O 1-1 (consolidado, comparativo, ritmo, evolução e dia a dia) entra aqui na próxima etapa, com os números calculados pelo robô do painel. Até lá, ele continua na versão teste no Claude.</p>
+  </section>
+
+  <section class="card">
+    <details id="det-regras">
+      <summary>Regras da escada</summary>
+      <p class="sub" style="margin-top:12px">As regras ficam guardadas só nesta área restrita. Os campos da proposta são opcionais: sem eles, a tabela da proposta não aparece.</p>
+      <form class="regras" id="form-regras">
+        <h3>Regra em vigor</h3>
+        <label>Em vigor desde (mês)<input type="month" name="vigente_desde"></label>
+        <label>Franquia: valor mínimo do contrato (R$)<input type="number" step="1" name="franquia_min"></label>
+        <label>Inbound: R$ por UP<input type="number" step="1" name="inbound_valor_up"></label>
+        <label>Inbound: UP a partir da franquia nº<input type="number" step="1" name="inbound_a_partir"></label>
+        <label>Outbound: R$ por franquia<input type="number" step="1" name="outbound_valor"></label>
+        <label>Closers de outbound (nomes, separados por vírgula)<input type="text" name="closers_outbound"></label>
+        <label>Fora da escada (nomes, separados por vírgula)<input type="text" name="closers_fora"></label>
+        <h3>Parcerias</h3>
+        <label>Parcerias contam a partir de (dia)<input type="date" name="parceria_desde"></label>
+        <label>R$ por contrato de parceria<input type="number" step="1" name="parceria_valor"></label>
+        <label>1º job: R$ ao closer<input type="number" step="1" name="job_closer"></label>
+        <label>1º job: R$ ao gerente<input type="number" step="1" name="job_gerente"></label>
+        <h3>Proposta em análise (opcional)</h3>
+        <label>Meta de venda inbound (R$)<input type="number" step="1" name="meta_inbound"></label>
+        <label>Meta de venda outbound (R$)<input type="number" step="1" name="meta_outbound"></label>
+        <label>Variável na meta, inbound (R$)<input type="number" step="1" name="var_inbound"></label>
+        <label>Variável na meta, outbound (R$)<input type="number" step="1" name="var_outbound"></label>
+        <label>Paga a partir de (% da meta, ex.: 0,7)<input type="number" step="0.01" name="piso"></label>
+        <label>Aceleração de 100% a 120% (ex.: 1,3)<input type="number" step="0.01" name="ac1"></label>
+        <label>Aceleração de 120% a 150% (ex.: 1,7)<input type="number" step="0.01" name="ac2"></label>
+        <label>Aceleração acima de 150% (ex.: 2,5)<input type="number" step="0.01" name="ac3"></label>
+        <div style="grid-column:1/-1"><button class="btn" type="submit">Salvar regras</button> <span class="sub" id="regras-ok"></span></div>
+      </form>
+    </details>
+  </section>
+</div>
+
+<script>
+(function () {
+  const API = '/api/restrito/';
+  const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const nf = new Intl.NumberFormat('pt-BR'), pf = new Intl.NumberFormat('pt-BR', {style: 'percent', maximumFractionDigits: 0});
+  const reais = (v) => (v === null || v === undefined || isNaN(v)) ? '—' : 'R$ ' + nf.format(Math.round(v));
+  const rotMes = (m) => MESES[+m.slice(5, 7) - 1] + '/' + m.slice(2, 4);
+  const hojeSP = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const lista = (s) => String(s || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+  const temNome = (arr, nome) => arr.some((x) => String(nome).toLowerCase().includes(x));
+  let D = null, marcas = {}, R = null, mesSel = null;
+
+  function avisar(html) { document.getElementById('avisos').innerHTML = html ? '<div class="aviso">' + html + '</div>' : ''; }
+
+  // ---------- Parceiros ----------
+  function nomeCloser(id) { const c = (D.closers || []).find((x) => x.id === id); return c ? c.nome : '—'; }
+  const limpa = (t) => String(t || '').replace(/\s*[\/\-|]?\s*parceria\s*/ig, ' ').replace(/\s+@[\w.-]+$/, '').replace(/\s+/g, ' ').trim();
+  function parceiros() {
+    if (!D || !R) return [];
+    const min = Number(R.franquia_min) || 0, desde = R.parceria_desde || '0000';
+    const fora = lista(R.closers_fora);
+    const out = [], vistos = new Set();
+    (D.ganhos || []).forEach((g) => {
+      if (g.pipeline_id !== D.pipeline_parceiros || g.ganho < desde || g.valor >= min) return;
+      const closer = nomeCloser(g.closer_id);
+      if (temNome(fora, closer)) return;
+      const id = 'd' + g.id, m = marcas[id] || {};
+      if (m.removido) return;
+      const pelaRegra = /parceria/i.test(g.titulo) || (g.labels || []).includes(135) || g.valor > 0;
+      vistos.add(id);
+      out.push({id, parceiro: m.parceiro || limpa(g.titulo) || g.pessoa || ('Negócio ' + g.id), closer: m.closer || closer, mes: m.mes || g.ganho.slice(0, 7),
+                conta: m.conta === undefined ? pelaRegra : m.conta !== false, job: m.job === true, job_mes: m.job_mes || null,
+                origem: m.origem || (pelaRegra ? '' : 'confirmar se é parceria')});
+    });
+    Object.keys(marcas).forEach((id) => {
+      const m = marcas[id];
+      if (vistos.has(id) || /^d\d+$/.test(id) || m.removido) return;
+      out.push({id, parceiro: m.parceiro || '—', closer: m.closer || '—', mes: m.mes || null, conta: m.conta !== false, job: m.job === true, job_mes: m.job_mes || null, origem: 'incluído aqui'});
+    });
+    return out;
+  }
+
+  // ---------- Escada ----------
+  function franquiasDoMes(closerId, mes) {
+    const min = Number(R.franquia_min) || 0;
+    const fs = (D.ganhos || []).filter((g) => g.closer_id === closerId && g.ganho.slice(0, 7) === mes && g.valor >= min && !/parceria/i.test(g.titulo));
+    return {n: fs.length, venda: fs.reduce((t, g) => t + g.valor, 0)};
+  }
+  function fator(p) {
+    const piso = Number(R.piso), a1 = Number(R.ac1), a2 = Number(R.ac2), a3 = Number(R.ac3);
+    if (p < piso) return 0;
+    if (p <= 1) return p;
+    if (p <= 1.2) return 1 + (p - 1) * a1;
+    if (p <= 1.5) return 1 + 0.2 * a1 + (p - 1.2) * a2;
+    return 1 + 0.2 * a1 + 0.3 * a2 + (p - 1.5) * a3;
+  }
+  const temProposta = () => R && ['meta_inbound', 'meta_outbound', 'var_inbound', 'var_outbound', 'piso', 'ac1', 'ac2', 'ac3'].every((k) => R[k] !== '' && R[k] !== undefined && R[k] !== null && !isNaN(Number(R[k])));
+  function meses() {
+    const s = new Set((D.ganhos || []).map((g) => g.ganho.slice(0, 7)));
+    s.add(hojeSP().slice(0, 7));
+    Object.values(marcas).forEach((m) => { if (m.mes) s.add(m.mes); if (m.job_mes) s.add(m.job_mes); });
+    return Array.from(s).filter((m) => m >= '2026-01').sort().reverse();
+  }
+  function desenharEscada() {
+    const sel = document.getElementById('sel-mes');
+    const ms = meses();
+    if (!mesSel || !ms.includes(mesSel)) mesSel = ms[0];
+    sel.innerHTML = ms.map((m) => '<option value="' + m + '">' + rotMes(m) + '</option>').join('');
+    sel.value = mesSel;
+    const ps = parceiros();
+    const vig = mesSel >= (R.vigente_desde || '9999');
+    const out = lista(R.closers_outbound), fora = lista(R.closers_fora);
+    const vUp = Number(R.inbound_valor_up) || 0, aPartir = Number(R.inbound_a_partir) || 1, vOut = Number(R.outbound_valor) || 0;
+    const vParc = Number(R.parceria_valor) || 0, vJob = Number(R.job_closer) || 0, vGer = Number(R.job_gerente) || 0;
+    document.getElementById('regra-txt').textContent = vig ? '— regra em vigor' : '— antes da regra em vigor';
+    const linhas = [], prop = [];
+    (D.closers || []).filter((c) => !temNome(fora, c.nome)).forEach((c) => {
+      const outb = temNome(out, c.nome);
+      const f = franquiasDoMes(c.id, mesSel);
+      const nParc = ps.filter((p) => p.closer === c.nome && p.mes === mesSel && p.conta).length;
+      const nJob = ps.filter((p) => p.closer === c.nome && p.job && p.job_mes === mesSel).length;
+      const varAtual = vig ? (outb ? vOut * f.n : (f.n >= aPartir ? vUp * (f.n - aPartir + 1) : 0)) : null;
+      const falta = vig ? (outb ? 1 : (f.n < aPartir ? aPartir - f.n : 1)) : null;
+      const extra = vParc * nParc + vJob * nJob;
+      linhas.push('<tr><td>' + esc(c.nome) + (outb ? ' <span class="dim">(outbound)</span>' : '') + '</td><td class="n">' + f.n + '</td><td class="n">' + (varAtual === null ? 'regra anterior' : reais(varAtual)) + '</td><td>' +
+        (falta === null ? '—' : falta + (falta === 1 ? ' franquia' : ' franquias')) + '</td><td class="n">' + nParc + ' = ' + reais(vParc * nParc) + '</td><td class="n">' + nJob + ' = ' + reais(vJob * nJob) +
+        '</td><td class="n ' + ((varAtual || 0) + extra > 0 ? 'good' : '') + '">' + (varAtual === null ? '—' : reais(varAtual + extra)) + '</td></tr>');
+      if (temProposta()) {
+        const meta = Number(outb ? R.meta_outbound : R.meta_inbound), vm = Number(outb ? R.var_outbound : R.var_inbound);
+        const pct = meta ? f.venda / meta : 0, vp = Math.round(vm * fator(pct));
+        prop.push('<tr><td>' + esc(c.nome) + '</td><td class="n">' + reais(f.venda) + '</td><td class="n">' + reais(meta) + '</td><td class="n ' + (pct >= 1 ? 'good' : pct >= Number(R.piso) ? 'warn' : 'bad') + '">' + pf.format(pct) +
+          '</td><td class="n">' + reais(vp) + '</td><td class="n">' + reais(vp + extra) + '</td></tr>');
+      }
+    });
+    document.getElementById('tab-escada').innerHTML = linhas.join('') || '<tr><td colspan="7" class="dim">Sem closers.</td></tr>';
+    document.getElementById('proposta-box').hidden = !temProposta();
+    document.getElementById('tab-proposta').innerHTML = prop.join('');
+    const contr = ps.filter((p) => p.mes === mesSel && p.conta).length, jobs = ps.filter((p) => p.job && p.job_mes === mesSel).length;
+    document.getElementById('gerente').textContent = 'Gerente: ' + jobs + (jobs === 1 ? ' primeiro job de parceiro, ' : ' primeiros jobs de parceiros, ') + reais(vGer * jobs) + ' em ' + rotMes(mesSel) + '.';
+    document.getElementById('soma').innerHTML = [
+      ['Contratos de parceiro', reais(vParc * contr), contr + (contr === 1 ? ' contrato' : ' contratos')],
+      ['Primeiro job (closers)', reais(vJob * jobs), jobs + (jobs === 1 ? ' job' : ' jobs')],
+      ['Primeiro job (gerente)', reais(vGer * jobs), jobs + (jobs === 1 ? ' job' : ' jobs')],
+      ['Total de parceiros no mês', reais(vParc * contr + (vJob + vGer) * jobs), rotMes(mesSel)],
+    ].map(([l, v, s]) => '<div class="score-item"><div class="lbl">' + l + '</div><div class="val">' + v + '</div><div class="s">' + s + '</div></div>').join('');
+  }
+
+  // ---------- Lista de parceiros ----------
+  async function salvarMarca(id, campos) {
+    const e = document.getElementById('erro-salvar');
+    try {
+      const r = await fetch(API + 'marca', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({id, campos})});
+      if (!r.ok) throw new Error();
+      const j = await r.json();
+      marcas[id] = j.marca; e.hidden = true;
+    } catch (err) { e.textContent = 'Não foi possível salvar a última mudança. Tente de novo.'; e.hidden = false; }
+    desenhar();
+  }
+  function desenharParceiros() {
+    const sel = document.getElementById('sel-parc');
+    const atual = sel.value || 'todos', ms = meses();
+    sel.innerHTML = '<option value="todos">Todos os meses</option>' + ms.map((m) => '<option value="' + m + '">' + rotMes(m) + '</option>').join('');
+    sel.value = ms.includes(atual) ? atual : 'todos';
+    const ps = parceiros().filter((p) => sel.value === 'todos' || p.mes === sel.value || p.job_mes === sel.value).sort((a, b) => (a.mes === b.mes ? String(a.closer).localeCompare(b.closer) : String(b.mes).localeCompare(String(a.mes))));
+    const tb = document.getElementById('tab-parc');
+    if (!ps.length) { tb.innerHTML = '<tr><td colspan="6" class="dim">Nenhum parceiro neste mês.</td></tr>'; return; }
+    tb.innerHTML = '';
+    const opMes = ms.slice();
+    ps.forEach((p) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + esc(p.parceiro) + (p.origem ? ' <span class="dim">· ' + esc(p.origem) + '</span>' : '') + '</td><td>' + esc(p.closer) + '</td><td>' + (p.mes ? rotMes(p.mes) : '—') + '</td>' +
+        '<td><label class="chk"><input type="checkbox" data-c="conta"' + (p.conta ? ' checked' : '') + '> R$ ' + nf.format(Number(R.parceria_valor) || 0) + '</label></td>' +
+        '<td><label class="chk"><input type="checkbox" data-c="job"' + (p.job ? ' checked' : '') + '> + R$ ' + nf.format(Number(R.job_closer) || 0) + '</label></td><td></td>';
+      tr.querySelector('[data-c=conta]').onchange = (ev) => salvarMarca(p.id, {conta: ev.target.checked});
+      tr.querySelector('[data-c=job]').onchange = (ev) => salvarMarca(p.id, ev.target.checked ? {job: true, job_mes: p.job_mes || hojeSP().slice(0, 7)} : {job: false});
+      if (p.job) {
+        const s = document.createElement('select');
+        const ops = opMes.includes(p.job_mes) ? opMes : [p.job_mes].concat(opMes);
+        s.innerHTML = ops.map((m) => '<option value="' + m + '">' + rotMes(m) + '</option>').join('');
+        s.value = p.job_mes; s.onchange = () => salvarMarca(p.id, {job_mes: s.value});
+        tr.lastChild.append(s);
+      } else tr.lastChild.textContent = '—';
+      tb.append(tr);
+    });
+  }
+  document.getElementById('sel-parc').onchange = desenharParceiros;
+  document.getElementById('sel-mes').onchange = (ev) => { mesSel = ev.target.value; desenharEscada(); };
+  document.getElementById('form-add').onsubmit = (ev) => {
+    ev.preventDefault();
+    const nome = document.getElementById('add-nome').value.trim(), mes = document.getElementById('add-mes').value;
+    if (!nome || !mes) return;
+    salvarMarca('m' + Date.now().toString(36), {parceiro: nome, closer: document.getElementById('add-closer').value, mes, conta: true, job: false});
+    document.getElementById('add-nome').value = '';
+  };
+
+  // ---------- Regras ----------
+  const form = document.getElementById('form-regras');
+  function preencherRegras() { if (!R) return; for (const el of form.elements) if (el.name && R[el.name] !== undefined && R[el.name] !== null) el.value = R[el.name]; }
+  form.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const novo = {};
+    for (const el of form.elements) if (el.name) novo[el.name] = el.type === 'number' ? (el.value === '' ? '' : Number(el.value)) : el.value.trim();
+    const ok = document.getElementById('regras-ok');
+    try {
+      const r = await fetch(API + 'regras', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(novo)});
+      if (!r.ok) throw new Error();
+      R = novo; ok.textContent = 'Regras salvas.'; desenhar();
+    } catch (e) { ok.textContent = 'Não foi possível salvar. Tente de novo.'; }
+  };
+
+  function desenhar() {
+    if (!D) return;
+    if (!R || !R.vigente_desde) {
+      avisar('Falta cadastrar as regras da escada. Abra "Regras da escada", no fim da página, preencha e salve. Elas ficam guardadas só nesta área restrita.');
+      document.getElementById('det-regras').open = true;
+      return;
+    }
+    avisar('');
+    desenharEscada();
+    desenharParceiros();
+  }
+
+  async function carregar() {
+    try {
+      const r = await fetch(API + 'dados', {cache: 'no-store'});
+      const j = await r.json();
+      if (!r.ok) { avisar(esc(j.erro || 'Não foi possível carregar os dados.')); return; }
+      D = j.ganhos; marcas = j.marcas || {}; R = j.regras;
+      preencherRegras();
+      if (!D) { avisar('Os números ainda não chegaram. O robô grava aqui na próxima atualização do painel, a cada 30 minutos, depois que o Cloudflare estiver configurado.'); document.getElementById('det-regras').open = !R; return; }
+      document.getElementById('subtitle').textContent = 'Área restrita · números do Pipedrive lidos em ' + new Date(D.gerado_em).toLocaleString('pt-BR', {timeZone: 'America/Sao_Paulo'});
+      document.getElementById('add-closer').innerHTML = (D.closers || []).map((c) => '<option>' + esc(c.nome) + '</option>').join('');
+      document.getElementById('add-mes').value = hojeSP().slice(0, 7);
+      desenhar();
+    } catch (e) { avisar('Não foi possível carregar os dados.'); }
+  }
+  carregar();
+})();
+</script>
+</body>
+</html>

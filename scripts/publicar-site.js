@@ -1,6 +1,6 @@
 // Uso: node scripts/publicar-site.js <pasta do site>
 // Roda no GitHub Actions antes de publicar o painel (ver .github/workflows/publicar-painel.yml).
-// 1. Acrescenta o botão "Resumo executivo" nas páginas do painel geradas pelo robô.
+// 1. Acrescenta os botões "Resumo executivo" e "1-1 e escada" nas páginas do painel geradas pelo robô.
 // 2. Gera reunioes/index.json com as notas de reunião publicadas (reunioes/AAAA-MM-DD*.md).
 const fs = require('fs');
 const path = require('path');
@@ -18,6 +18,20 @@ for (const f of fs.readdirSync(site)) {
   n++;
 }
 console.log(`Botão do resumo incluído em ${n} página(s).`);
+
+// Botão "1-1 e escada" (equipe.html, só com a senha do resumo) ao lado do Resumo executivo.
+const ancoraEquipe = /(<a class="page-nav-link" href="resumo\.html">[^<]*<\/a>)/;
+const botaoEquipe = '<a class="page-nav-link" href="equipe.html">👥 1-1 e escada</a>';
+let ne = 0;
+for (const f of fs.readdirSync(site)) {
+  if (!f.endsWith('.html') || ['resumo.html', 'personalizado.html', 'equipe.html', 'densidade.html'].includes(f)) continue;
+  const p = path.join(site, f);
+  const html = fs.readFileSync(p, 'utf8');
+  if (html.includes('href="equipe.html"') || !ancoraEquipe.test(html)) continue;
+  fs.writeFileSync(p, html.replace(ancoraEquipe, '$1\n      ' + botaoEquipe));
+  ne++;
+}
+console.log(`Botão do 1-1 e escada incluído em ${ne} página(s).`);
 
 // Enquanto o robô não gerar dezembro, aponta o painel para a página parcial
 // (retrato do Pipedrive). Sai sozinho quando o arquivo parcial for removido.
