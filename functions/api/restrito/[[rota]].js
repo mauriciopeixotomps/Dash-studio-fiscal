@@ -2,6 +2,7 @@
 // Cloudflare KV (binding RESTRITO), nunca no GitHub. O _middleware.js já exige a
 // senha do Resumo executivo antes de chegar aqui.
 //   GET  /api/restrito/dados   -> { ganhos, marcas, regras }
+//   GET  /api/restrito/dias    -> { dias } (números do 1-1 por pessoa e dia)
 //   POST /api/restrito/marca   -> { id, campos } grava a marcação de um parceiro
 //   POST /api/restrito/regras  -> objeto com as regras da escada
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
@@ -17,6 +18,9 @@ export async function onRequest({ request, env, params }) {
 
   if (request.method === 'GET' && rota === 'dados') {
     return json({ ganhos: await ler('ganhos', null), marcas: await ler('marcas', {}), regras: await ler('regras', null) });
+  }
+  if (request.method === 'GET' && rota === 'dias') {
+    return json({ dias: await ler('dias', null) });
   }
   if (request.method === 'POST' && rota === 'marca') {
     let corpo; try { corpo = await request.json(); } catch (e) { return json({ erro: 'Pedido inválido.' }, 400); }

@@ -47,7 +47,84 @@
   details summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; }
   .chk { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; }
   @media print { .page-nav-link, .export-btn, .btn, .ctl, form, details { display: none !important; } body { padding: 6px; } }
+.c11 { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.c11-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.c11-lead { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg); font-size: var(--cds-font-size-body); line-height: 1.5; }
+.c11-lead b { font-variant-numeric: tabular-nums; }
+.c11-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+.c11-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: flex-end; }
+.c11-ctl { display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); min-width: 150px; flex: 1 1 150px; max-width: 260px; }
+.c11-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.c11-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+.c11-lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.c11-val { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; min-height: 1.3em; overflow-wrap: anywhere; }
+.c11-cmp { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; min-height: 1.2em; }
+.c11-good { color: var(--color-ok); } .c11-bad { color: var(--color-bad); }
+.c11-h { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.c11-panel { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.c11-chart { position: relative; min-height: 240px; width: 100%; }
+.c11-chart svg { display: block; }
+.c11-chart .tick text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.c11-chart .domain, .c11-chart .tick line { stroke: var(--cds-chart-axis); }
+.c11-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+.c11-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
+.c11-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+.c11-funil { display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-height: 120px; }
+.c11-frow { display: grid; grid-template-columns: minmax(110px, 34%) 1fr; gap: var(--cds-gap-sm); align-items: center; font-size: var(--cds-font-size-caption); }
+.c11-fbar { height: 22px; border-radius: 3px; min-width: 2px; }
+.c11-fwrap { display: flex; align-items: center; gap: var(--cds-gap-sm); font-variant-numeric: tabular-nums; }
+.c11-fconv { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding-left: calc(34% + var(--cds-gap-sm)); }
+.c11-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.c11 details { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.c11 details li { margin: 4px 0; }
+.c11-warn { color: var(--color-warn); }
+.c11-chip { display: inline-block; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
+.c11-scroll { overflow-x: auto; }
+.c11-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.c11-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-gap-xs) var(--cds-gap-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: bottom; }
+.c11-table td { padding: var(--cds-gap-xs) var(--cds-gap-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.c11-table th.n, .c11-table td.n { text-align: right; }
+.c11-table tr.c11-sel td { background: var(--cds-surface-hover, var(--color-border-line)); font-weight: var(--cds-font-weight-medium); }
+.c11-table tr.c11-media td { color: var(--color-fg-muted); font-style: italic; }
+.c11-muted { color: var(--color-fg-muted); }
+.c11-check { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.c11-mini { min-width: 0; }
+.c11-form { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: flex-end; margin-top: var(--cds-gap-md); }
+.c11-input { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 8px; }
+.c11-btn { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 14px; cursor: pointer; }
+.c11-btn:hover { border-color: var(--color-fg-muted); }
+.c11-table td.c11-best { color: var(--accent); font-weight: 700; }
+.c11-table td.c11-first { font-weight: 600; }
+.c11-note { color: var(--color-bad); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+@media print { .c11-controls, .c11-form { display: none; } }
+
+.sf { --color-fg: var(--text); --color-fg-muted: var(--text-dim); --color-panel: var(--card); --color-border-line: var(--border);
+  --color-ok: var(--green); --color-bad: var(--red); --color-warn: var(--orange); --cds-surface-hover: var(--card-hi);
+  --cds-text-secondary: var(--text-dim); --cds-chart-axis: var(--border); --cds-surface-popover: var(--card-hi); --cds-border: var(--border);
+  --cds-radius: 12px; --font-anthropic-sans: -apple-system, 'Segoe UI', Roboto, sans-serif; --font-anthropic-serif: -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); }
+.sf .c11 { gap: 22px; }
+.sf .c11-panel { border-radius: 14px; padding: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -16px rgba(0,0,0,.55); }
+.sf .c11-h { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+.sf .c11-card { background: var(--card-hi); border-radius: 12px; padding: 18px 20px; }
+.sf .c11-lbl { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.sf .c11-val { font-size: 28px; font-weight: 700; color: var(--accent); }
+.sf .c11-lead b { color: var(--accent); }
+.sf .c11-table th { text-transform: uppercase; letter-spacing: .03em; font-size: 12px; font-weight: 600; }
+.sf .c11-table tr.c11-sel td { background: var(--card-hi); color: var(--accent); }
+.sf .dash-select, .sf .c11-input, .sf .c11-btn { background: var(--card-hi); border: 1px solid var(--border); color: var(--text); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; }
+.sf .c11-btn { color: var(--accent); }
+.sf-head { margin-bottom: 18px; }
+
+.um { --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 14px; --cds-gap-lg: 22px; --cds-pad-sm: 8px; --cds-pad-lg: 18px;
+  --cds-font-size-caption: 12px; --cds-font-size-body: 13px; --cds-font-size-heading: 16px; --cds-font-size-title: 26px; --cds-font-weight-medium: 600;
+  --cds-chart-grid: #363636; --cds-chart-reference: #a3a3a3; --cds-chart-muted: #555555; --cds-chart-status-critical: #f25a5a;
+  --cds-shadow-popover: 0 6px 18px rgba(0,0,0,.5); }
+.um .c11-table th, .um .c11-table td { white-space: normal; overflow-wrap: normal; }
+.um .c11-table th { text-transform: none; letter-spacing: 0; font-size: 11px; }
+.um .c11-scroll { overflow-x: auto; }
+
 </style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -93,9 +170,140 @@
     <p class="erro" id="erro-salvar" hidden></p>
   </section>
 
-  <div class="funil-section-header"><span class="funil-dot"></span><span class="funil-titulo">Individual 1-1</span><span class="funil-badge">em construção</span></div>
-  <section class="card" id="um-a-um">
-    <p class="sub" style="margin:0">O 1-1 (consolidado, comparativo, ritmo, evolução e dia a dia) entra aqui na próxima etapa, com os números calculados pelo robô do painel. Até lá, ele continua na versão teste no Claude.</p>
+  <section class="sf um" id="um-a-um">
+  <p class="aviso" id="um-aviso" hidden></p>
+  <div class="c11" id="painel">
+  <div id="topo">
+    <div class="funil-section-header" style="border-left-color:var(--accent)"><span class="funil-dot" style="background:var(--accent)"></span><span class="funil-titulo">Individual 1-1</span><span class="funil-badge">uma pessoa por vez</span></div>
+    <p class="c11-lead" data-role="SDR"><span data-draw="nome">—</span> fez <b data-draw="v" data-m="contatos" data-source="periodos" data-field="contatos">—</b> contatos individuais e agendou <b data-draw="v" data-m="cc1_agendadas" data-source="periodos" data-field="cc1_agendadas">—</b> CC1 em <span data-draw="rotulo">—</span>.</p>
+    <p class="c11-lead" data-role="Closers" hidden><span data-draw="nome">—</span> realizou <b data-draw="v" data-m="cc1_realizada" data-source="periodos" data-field="cc1_realizada">—</b> CC1, enviou <b data-draw="v" data-m="fpq_enviada" data-source="periodos" data-field="fpq_enviada">—</b> FPQ e fechou <b data-draw="v" data-m="contratos_franquia" data-source="periodos" data-field="contratos_franquia">—</b> contratos de franquia em <span data-draw="rotulo">—</span>.</p>
+    <p class="c11-lead" data-draw="i_ritmo" data-source="ritmo">—</p>
+    <p class="c11-sub"><span id="um-lido">Dados do Pipedrive.</span> Cada número compara com o período anterior da mesma pessoa e, para closers, com a média dos closers inbound.</p>
+  </div>
+
+  <div class="c11-controls" id="filtros">
+    <label class="c11-ctl">Pessoa
+      <select class="dash-select" id="sel-pessoa" data-draw="pessoa" data-source="periodos" aria-label="Pessoa"></select>
+    </label>
+    <label class="c11-ctl">Visão
+      <select class="dash-select" id="sel-tipo" aria-label="Visão">
+        <option value="semana">Semana</option>
+        <option value="mes">Mês</option>
+        <option value="trimestre">Trimestre</option>
+        <option value="semestre">Semestre</option>
+        <option value="ano">Ano</option>
+        
+      </select>
+    </label>
+    <label class="c11-ctl">Período
+      <select class="dash-select" id="sel-periodo" data-draw="periodo" data-source="periodos" aria-label="Período"></select>
+    </label>
+  </div>
+
+  <div>
+  <section id="numeros-sdr" data-role="SDR">
+    <div class="c11-grid">
+      <div class="c11-card" id="k-sdr-contatos" data-embeddable><div class="c11-lbl">Contatos individuais</div><div class="c11-val dash-skeleton" data-draw="v" data-m="contatos" data-source="periodos" data-field="contatos">—</div><div class="c11-cmp" data-draw="cmp" data-m="contatos"></div></div>
+      <div class="c11-card" id="k-sdr-novos"><div class="c11-lbl">Leads com 1ª tentativa</div><div class="c11-val dash-skeleton" data-draw="v" data-m="leads_novos" data-source="periodos" data-field="leads_novos">—</div><div class="c11-cmp" data-draw="cmp" data-m="leads_novos"></div></div>
+      <div class="c11-card" id="k-sdr-agendadas"><div class="c11-lbl">CC1 agendadas</div><div class="c11-val dash-skeleton" data-draw="v" data-m="cc1_agendadas" data-source="periodos" data-field="cc1_agendadas">—</div><div class="c11-cmp" data-draw="cmp" data-m="cc1_agendadas"></div></div>
+      <div class="c11-card" id="k-sdr-taxa-ag"><div class="c11-lbl">Agendadas por lead com 1ª tentativa</div><div class="c11-val dash-skeleton" data-draw="v" data-m="taxa_agendamento" data-source="periodos" data-field="taxa_agendamento">—</div><div class="c11-cmp" data-draw="cmp" data-m="taxa_agendamento"></div></div>
+      <div class="c11-card" id="k-sdr-realizacao"><div class="c11-lbl">Agendamentos que viraram CC1</div><div class="c11-val dash-skeleton" data-draw="v" data-m="taxa_realizacao" data-source="periodos" data-field="taxa_realizacao">—</div><div class="c11-cmp" data-draw="cmp" data-m="taxa_realizacao"></div></div>
+      <div class="c11-card" id="k-sdr-conversas"><div class="c11-lbl">Ligações com conversa de 1 min ou mais</div><div class="c11-val dash-skeleton" data-draw="v" data-m="conversas" data-source="periodos" data-field="conversas">—</div><div class="c11-cmp" data-draw="cmp" data-m="conversas"></div></div>
+      <div class="c11-card" id="k-sdr-dia"><div class="c11-lbl">Contatos por dia útil</div><div class="c11-val dash-skeleton" data-draw="v" data-m="contatos_dia_util" data-source="periodos" data-field="contatos_dia_util">—</div><div class="c11-cmp" data-draw="cmp" data-m="contatos_dia_util"></div></div>
+      <div class="c11-card" id="k-sdr-consist"><div class="c11-lbl">Dias úteis com atividade</div><div class="c11-val dash-skeleton" data-draw="v" data-m="consistencia" data-source="periodos" data-field="consistencia">—</div><div class="c11-cmp" data-draw="cmp" data-m="consistencia"></div></div>
+    </div>
+  </section>
+
+  <section id="numeros-closer" data-role="Closers" hidden>
+    <div class="c11-grid">
+      <div class="c11-card" id="k-cl-cc1" data-embeddable><div class="c11-lbl">CC1 realizadas</div><div class="c11-val dash-skeleton" data-draw="v" data-m="cc1_realizada" data-source="periodos" data-field="cc1_realizada">—</div><div class="c11-cmp" data-draw="cmp" data-m="cc1_realizada"></div></div>
+      <div class="c11-card" id="k-cl-noshow"><div class="c11-lbl">No-show nas CC1</div><div class="c11-val dash-skeleton" data-draw="v" data-m="taxa_noshow" data-source="periodos" data-field="taxa_noshow">—</div><div class="c11-cmp" data-draw="cmp" data-m="taxa_noshow"></div></div>
+      <div class="c11-card" id="k-cl-fpqe"><div class="c11-lbl">FPQ enviadas</div><div class="c11-val dash-skeleton" data-draw="v" data-m="fpq_enviada" data-source="periodos" data-field="fpq_enviada">—</div><div class="c11-cmp" data-draw="cmp" data-m="fpq_enviada"></div></div>
+      <div class="c11-card" id="k-cl-fpqr"><div class="c11-lbl">FPQ recebidas</div><div class="c11-val dash-skeleton" data-draw="v" data-m="fpq_recebida" data-source="periodos" data-field="fpq_recebida">—</div><div class="c11-cmp" data-draw="cmp" data-m="fpq_recebida"></div></div>
+      <div class="c11-card" id="k-cl-cc2"><div class="c11-lbl">CC2 realizadas</div><div class="c11-val dash-skeleton" data-draw="v" data-m="cc2_realizada" data-source="periodos" data-field="cc2_realizada">—</div><div class="c11-cmp" data-draw="cmp" data-m="cc2_realizada"></div></div>
+      <div class="c11-card" id="k-cl-contratos" data-embeddable><div class="c11-lbl">Contratos de franquia</div><div class="c11-val dash-skeleton" data-draw="v" data-m="contratos_franquia" data-source="periodos" data-field="contratos_franquia">—</div><div class="c11-cmp" data-draw="cmp" data-m="contratos_franquia"></div></div>
+      <div class="c11-card" id="k-cl-valor"><div class="c11-lbl">Valor dos contratos de franquia</div><div class="c11-val dash-skeleton" data-draw="v" data-m="valor_franquia" data-source="periodos" data-field="valor_franquia">—</div><div class="c11-cmp" data-draw="cmp" data-m="valor_franquia"></div></div>
+      <div class="c11-card" id="k-cl-contatos"><div class="c11-lbl">Contatos individuais</div><div class="c11-val dash-skeleton" data-draw="v" data-m="contatos" data-source="periodos" data-field="contatos">—</div><div class="c11-cmp" data-draw="cmp" data-m="contatos"></div></div>
+      <div class="c11-card" id="k-cl-consist"><div class="c11-lbl">Dias úteis com atividade</div><div class="c11-val dash-skeleton" data-draw="v" data-m="consistencia" data-source="periodos" data-field="consistencia">—</div><div class="c11-cmp" data-draw="cmp" data-m="consistencia"></div></div>
+    </div>
+  </section>
+
+  </div>
+
+  <section class="c11-panel" id="comparativo" data-embeddable>
+    <h2 class="c11-h">Comparativo</h2>
+    <div class="c11-controls">
+      <label class="c11-ctl">Comparar com
+        <select class="dash-select" id="sel-comp" data-draw="comp_sel" data-source="periodos" aria-label="Comparar com"></select>
+      </label>
+    </div>
+    <p class="c11-sub" data-draw="comp_sub">—</p>
+    <div class="c11-scroll" data-draw="comp" data-source="periodos"></div>
+  </section>
+
+  <div class="funil-section-header" style="border-left-color:var(--accent)"><span class="funil-dot" style="background:var(--accent)"></span><span class="funil-titulo">Atividade por closer</span><span class="funil-badge">média por dia útil</span></div>
+  <section class="c11-panel" id="atividade" data-embeddable>
+    <h2 class="c11-h">Atividade por closer</h2>
+    <p class="c11-sub" data-draw="ativ_sub" data-source="periodos">—</p>
+    <div class="c11-scroll">
+      <table class="c11-table">
+        <thead><tr><th>Closer</th><th class="n">Contatos por dia útil</th><th class="n">Dias úteis com atividade</th><th class="n">Dias extras</th><th class="n">Leads trabalhados</th><th class="n">Contatos</th><th class="n">CC1 realizadas</th><th class="n">FPQ enviadas</th><th class="n">CC2 realizadas</th><th class="n">Contratos de franquia</th><th>Ritmo</th></tr></thead>
+        <tbody data-draw="ativ" data-source="periodos"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="c11-panel" id="tendencia" data-embeddable>
+    <h2 class="c11-h">Evolução ao longo do ano</h2>
+    <div class="c11-controls">
+      <label class="c11-ctl">Indicador
+        <select class="dash-select" id="sel-metrica" data-draw="metrica" aria-label="Indicador"></select>
+      </label>
+    </div>
+    <div class="c11-chart" id="grafico-tendencia" data-draw="trend" data-source="periodos"></div>
+    <div class="c11-legend" id="legenda-tendencia">
+      <span><span class="c11-sw" data-draw="sw0"></span>Pessoa escolhida (o período escolhido fica em destaque)</span>
+      <span data-role="Closers" hidden><span class="c11-sw" style="background: var(--cds-chart-reference)"></span>Média dos closers inbound</span>
+      <span><span class="c11-sw" style="background: var(--color-warn)"></span>Meta, onde houver</span>
+    </div>
+  </section>
+
+  <div class="c11-two">
+    <section class="c11-panel" id="funil" data-embeddable>
+      <h2 class="c11-h">Funil do período</h2>
+      <div class="c11-funil" data-draw="funil" data-source="periodos"></div>
+    </section>
+    <section class="c11-panel" id="dia-a-dia" data-embeddable>
+      <h2 class="c11-h">Dia a dia no período</h2>
+      <p class="c11-sub" data-draw="diario_sub">—</p>
+      <div class="c11-chart" id="grafico-diario" data-draw="diario" data-source="dias"></div>
+      <div class="c11-legend"><span><span class="c11-sw" data-draw="sw0"></span>Dia útil</span><span><span class="c11-sw" style="background: var(--cds-chart-muted)"></span>Fim de semana ou feriado</span><span><span class="c11-sw" style="background: var(--cds-chart-status-critical)"></span>Dia útil sem atividade</span></div>
+    </section>
+  </div>
+
+
+  <details id="definicoes">
+    <summary>Como cada número é contado</summary>
+    <ul>
+      <li>Contatos individuais: WhatsApp, ligações, follow-ups e tentativas de cadência concluídos um a um. Quando 10 ou mais atividades da mesma pessoa são concluídas no mesmo minuto, elas contam como conclusão em lote e ficam fora dos contatos.</li>
+      <li>Leads com 1ª tentativa: negócios diferentes em que a pessoa concluiu a 1ª tentativa de contato no período, inclusive em lote.</li>
+      <li>CC1 agendadas: atividades de agendamento de CC1 concluídas, manuais ou pelo robô.</li>
+      <li>Agendamentos que viraram CC1: dos agendamentos feitos há mais de 14 dias, quantos tiveram uma CC1 realizada no mesmo negócio, por qualquer pessoa do time, em até 30 dias. Meta de 65%.</li>
+      <li>Agendadas por lead com 1ª tentativa: CC1 agendadas divididas pelos leads com 1ª tentativa. A meta combinada é agendar 30% dos leads novos, mas esse denominador inclui leads antigos que voltaram para a cadência, então a taxa fica abaixo do que seria só com leads novos.</li>
+      <li>Ligações com conversa: ligações atendidas cuja duração registrada foi de 1 minuto ou mais.</li>
+      <li>CC1 realizadas: reuniões concluídas. No-show: no-show por imprevisto, por desinteresse e CC1 não realizada, divididos pela soma com as CC1 realizadas.</li>
+      <li>FPQ recebidas: negócios diferentes com FPQ recebida no dia. CC2 realizada, COF enviada e CC3 seguem as atividades de mesmo nome.</li>
+      <li>Contratos de franquia: negócios ganhos com valor de R$ 10 mil ou mais e sem a palavra parceria no título, pela data do ganho. Ganhos sem valor ou de parceria ficam em parcerias e outros ganhos. Meta de 3 contratos por mês para cada closer, desde novembro.</li>
+      <li>Dias úteis com atividade: dias de segunda a sexta, fora feriados nacionais, com pelo menos um contato individual ou uma etapa do funil, contados desde o primeiro mês de trabalho da pessoa no time.</li>
+      <li>Consolidado closers: soma de Fred, Luciana, Leonardo Ribeiro e João Pedro no mesmo período. Taxas são recalculadas sobre as somas; contatos por dia útil é a soma do time por dia útil.</li>
+      <li>Comparativo: a pessoa escolhida contra outra pessoa, a média ou todos do grupo, no mesmo período. Em dourado, o melhor número entre as pessoas (no no-show, o menor).</li>
+      <li>Média closers inbound: média simples de Fred, Luciana e Leonardo Ribeiro no mesmo período, contando só quem já estava no time.</li>
+      <li>A semana e o mês atuais ainda estão em andamento. Os números são atualizados pelo robô do painel a cada 30 minutos.</li>
+      <li>Ritmo: para closers, contratos de franquia fechados contra os esperados até a data, pela meta de 3 por mês. No ritmo a partir de 100%, atenção de 70% a 99%, fora da meta abaixo de 70%. Onde mais perde: a passagem do funil com a maior diferença contra a média dos closers. Para o SDR, compara agendamento e realização com as metas.</li>
+      <li>Atividade por closer: os mesmos números do período escolhido em Visão e Período, um closer por linha. Dias extras são fins de semana ou feriados com atividade.</li>
+    </ul>
+  </details>
+  </div>
   </section>
 
   <section class="card">
@@ -131,6 +339,848 @@
   </section>
 </div>
 
+<script>
+// 1-1 na página restrita: monta os períodos (semana, mês, trimestre, semestre, ano) a partir
+// dos números por pessoa e dia que o robô grava no Cloudflare, e oferece aos desenhos da
+// versão teste o mesmo "dash" que eles usavam lá.
+window.dash = (function () {
+  const src = {}, calcs = {}, draws = {}, ons = [];
+  const api = {
+    colors: ['#d5ae77', '#38bdf8', '#22c55e', '#f97316'],
+    params: () => ({}), setParams: () => {},
+    data(id) {
+      if (id in src) return src[id];
+      const c = calcs[id];
+      if (!c) return {status: 'loading', data: []};
+      if (!c.v) {
+        const ins = c.inputs.map((i) => api.data(i));
+        const ruim = ins.find((x) => x.status !== 'ok');
+        if (ruim) return {status: ruim.status, data: []};
+        try { c.v = {status: 'ok', data: c.fn(...ins.map((x) => x.data))}; } catch (e) { console.error(e); c.v = {status: 'error', data: []}; }
+      }
+      return c.v;
+    },
+    calc(id, o) { calcs[id] = Object.assign({}, o, {v: null}); },
+    draw(n, fn) {
+      if (fn) draws[n] = fn;
+      const f = draws[n]; if (!f) return;
+      document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => { try { f(el); } catch (e) { console.error(e); } });
+    },
+    onData(fn) { ons.push(fn); },
+    _set(id, v) {
+      src[id] = v;
+      Object.values(calcs).forEach((c) => { c.v = null; });
+      ons.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
+      Object.keys(draws).forEach((n) => api.draw(n));
+    },
+  };
+  return api;
+})();
+
+window.UMaUM = (function () {
+  const CURTO = {'Fred Garcia': 'Fred', 'Luciana Issler': 'Luciana', 'João Pedro Severo': 'João Pedro', 'Jonatans Junior': 'Jonatans'};
+  const curto = (n) => CURTO[n] || n;
+  const MEDIA = 'Média closers inbound', CONS = 'Consolidado closers';
+  const SOMA = ['contatos', 'tentativas', 'em_lote', 'ligacoes', 'atendidas', 'conversas', 'leads_novos', 'cc1_agendadas', 'confirmacoes', 'qualificacoes',
+    'agend_maduros', 'agend_realizados', 'agend_noshow', 'cc1_realizada', 'no_show', 'fpq_enviada', 'fpq_recebida', 'cc2_realizada', 'cof_enviada', 'cc3_realizada',
+    'contrato_enviado', 'contratos_franquia', 'valor_franquia', 'outros_ganhos', 'leads_trabalhados'];
+  const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const dt = (s) => new Date(s + 'T12:00:00Z');
+  const iso = (d) => d.toISOString().slice(0, 10);
+  const add = (s, n) => { const d = dt(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+  const fimMes = (y, m) => iso(new Date(Date.UTC(y, m, 0, 12)));
+  const ddmm = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
+  const div = (a, b) => (b ? Math.round(a / b * 1000) / 1000 : null);
+  const r1 = (v) => Math.round(v * 10) / 10;
+
+  function intervalos(hoje) {
+    const ano = +hoje.slice(0, 4), out = [];
+    // semanas de segunda a domingo, desde a primeira segunda do ano
+    let s = ano + '-01-01'; while (dt(s).getUTCDay() !== 1) s = add(s, 1);
+    for (; s <= hoje; s = add(s, 7)) out.push({tipo: 'semana', periodo: s, rotulo: 'Semana de ' + ddmm(s), inicio: s, fim: add(s, 6)});
+    for (let m = 1; m <= +hoje.slice(5, 7); m++) {
+      const p = ano + '-' + String(m).padStart(2, '0');
+      out.push({tipo: 'mes', periodo: p, rotulo: MESES[m - 1] + '/' + String(ano).slice(2), inicio: p + '-01', fim: fimMes(ano, m)});
+    }
+    for (let q = 1; q <= Math.ceil(+hoje.slice(5, 7) / 3); q++) {
+      out.push({tipo: 'trimestre', periodo: ano + '-T' + q, rotulo: q + 'º trimestre', inicio: ano + '-' + String(q * 3 - 2).padStart(2, '0') + '-01', fim: fimMes(ano, q * 3)});
+    }
+    for (let h = 1; h <= (+hoje.slice(5, 7) > 6 ? 2 : 1); h++) {
+      out.push({tipo: 'semestre', periodo: ano + '-S' + h, rotulo: h + 'º semestre', inicio: ano + (h === 1 ? '-01-01' : '-07-01'), fim: ano + (h === 1 ? '-06-30' : '-12-31')});
+    }
+    out.push({tipo: 'ano', periodo: String(ano), rotulo: ano + ' até agora', inicio: ano + '-01-01', fim: ano + '-12-31'});
+    return out.map((p) => Object.assign(p, {em_andamento: p.fim >= hoje, fim: p.fim > hoje ? hoje : p.fim}));
+  }
+
+  function linha(base, ds) {
+    const r = Object.assign({}, base);
+    SOMA.forEach((k) => { r[k] = ds.reduce((t, d) => t + (Number(d[k]) || 0), 0); });
+    const uteis = ds.filter((d) => d.dia_util);
+    r.dias_uteis = uteis.length; r.dias_ativos = uteis.filter((d) => d.ativo).length; r.dias_extra = ds.filter((d) => !d.dia_util && d.ativo).length;
+    r.contatos_dia_util = uteis.length ? r1(r.contatos / uteis.length) : null;
+    r.consistencia = div(r.dias_ativos, r.dias_uteis);
+    taxas(r);
+    return r;
+  }
+  function taxas(r) {
+    r.taxa_noshow = div(r.no_show, r.cc1_realizada + r.no_show);
+    r.conv_cc1_fpq = div(r.fpq_enviada, r.cc1_realizada);
+    r.conv_fpq_cc2 = div(r.cc2_realizada, r.fpq_recebida);
+    r.taxa_agendamento = div(r.cc1_agendadas, r.leads_novos);
+    r.taxa_realizacao = div(r.agend_realizados, r.agend_maduros);
+  }
+
+  function periodos(dias) {
+    const hoje = dias.hoje;
+    const pessoas = (dias.pessoas || []).filter((p) => p.desde).map((p) => Object.assign({}, p, {pessoa: curto(p.pessoa)}));
+    const porPessoa = {};
+    (dias.linhas || []).forEach((d) => { const n = curto(d.pessoa); (porPessoa[n] = porPessoa[n] || []).push(d); });
+    const out = [];
+    intervalos(hoje).forEach((iv) => {
+      const doPeriodo = {};
+      pessoas.forEach((p) => {
+        if (p.desde > iv.fim) return;
+        const ini = p.desde > iv.inicio ? p.desde : iv.inicio;
+        const ds = (porPessoa[p.pessoa] || []).filter((d) => d.data >= ini && d.data <= iv.fim);
+        const r = linha(Object.assign({pessoa: p.pessoa, funcao: p.funcao, grupo: p.grupo, desde: p.desde}, iv), ds);
+        doPeriodo[p.pessoa] = r; out.push(r);
+      });
+      const closers = Object.values(doPeriodo).filter((r) => r.grupo === 'Closers');
+      if (closers.length) {
+        const c = {pessoa: CONS, funcao: 'Consolidado', grupo: 'Closers', desde: null};
+        Object.assign(c, iv);
+        SOMA.forEach((k) => { c[k] = closers.reduce((t, r) => t + r[k], 0); });
+        c.dias_uteis = closers.reduce((t, r) => t + r.dias_uteis, 0);
+        c.dias_ativos = closers.reduce((t, r) => t + r.dias_ativos, 0);
+        c.dias_extra = closers.reduce((t, r) => t + r.dias_extra, 0);
+        const uteisTime = Math.max(0, ...closers.map((r) => r.dias_uteis));
+        c.contatos_dia_util = uteisTime ? r1(c.contatos / uteisTime) : null;
+        c.consistencia = div(c.dias_ativos, c.dias_uteis);
+        taxas(c); out.push(c);
+      }
+      const inb = closers.filter((r) => r.funcao === 'Closer inbound');
+      if (inb.length) {
+        const m = {pessoa: MEDIA, funcao: 'Média', grupo: 'Closers', desde: null};
+        Object.assign(m, iv);
+        SOMA.concat(['dias_uteis', 'dias_ativos', 'dias_extra']).forEach((k) => { m[k] = r1(inb.reduce((t, r) => t + r[k], 0) / inb.length); });
+        const med = (k) => { const vs = inb.map((r) => r[k]).filter((v) => v !== null); return vs.length ? vs.reduce((a, c) => a + c, 0) / vs.length : null; };
+        m.contatos_dia_util = med('contatos_dia_util') === null ? null : r1(med('contatos_dia_util'));
+        m.consistencia = med('consistencia') === null ? null : Math.round(med('consistencia') * 1000) / 1000;
+        taxas(m); out.push(m);
+      }
+    });
+    return out;
+  }
+
+  function diasCurtos(dias) {
+    const f = {};
+    (dias.pessoas || []).forEach((p) => { f[curto(p.pessoa)] = p.funcao; });
+    const out = (dias.linhas || []).map((d) => Object.assign({}, d, {pessoa: curto(d.pessoa), funcao: f[curto(d.pessoa)]}));
+    // soma dos closers dia a dia, para o "dia a dia" do consolidado
+    const cons = {};
+    out.filter((d) => d.funcao === 'Closer inbound' || d.funcao === 'Closer outbound').forEach((d) => {
+      const c = cons[d.data] = cons[d.data] || {pessoa: CONS, funcao: 'Consolidado', data: d.data, dia_util: d.dia_util, ativo: false};
+      SOMA.forEach((k) => { c[k] = (c[k] || 0) + (Number(d[k]) || 0); });
+      c.ativo = c.ativo || !!d.ativo;
+    });
+    return out.concat(Object.values(cons));
+  }
+
+  function carregar(dias) {
+    if (!dias || !Array.isArray(dias.linhas)) {
+      dash._set('periodos', {status: 'error', data: []}); dash._set('dias', {status: 'error', data: []}); return;
+    }
+    dash._set('dias', {status: 'ok', data: diasCurtos(dias)});
+    dash._set('periodos', {status: 'ok', data: periodos(dias)});
+  }
+  return {carregar, periodos};
+})();
+
+
+(function () {
+  const S = window.C11 = window.C11 || {pessoa: null, tipo: 'semana', periodo: null, metrica: null};
+  const ORDEM = ['Jonatans', 'Nicolas Fraga', 'Fred', 'Luciana', 'Leonardo Ribeiro', 'João Pedro', 'Consolidado closers'];
+  const CONSOLIDADO = 'Consolidado closers';
+  const MEDIA = 'Média closers inbound';
+  const M = {
+    contatos: ['Contatos individuais', 'n'], leads_trabalhados: ['Leads trabalhados', 'n'], leads_novos: ['Leads com 1ª tentativa', 'n'],
+    cc1_agendadas: ['CC1 agendadas', 'n'], taxa_agendamento: ['Agendadas por lead com 1ª tentativa', 'p'],
+    agend_maduros: ['Agendamentos com prazo vencido', 'n'], agend_realizados: ['Agendamentos que viraram CC1', 'n'], agend_noshow: ['Agendamentos com no-show', 'n'],
+    taxa_realizacao: ['Agendamentos que viraram CC1 (%)', 'p'], conversas: ['Ligações com conversa de 1 min ou mais', 'n'],
+    atendidas: ['Ligações atendidas', 'n'], ligacoes: ['Ligações', 'n'], em_lote: ['Conclusões em lote', 'n'], consistencia: ['Dias úteis com atividade', 'p'],
+    contatos_dia_util: ['Contatos por dia útil', 'd'], cc1_realizada: ['CC1 realizadas', 'n'], no_show: ['No-shows', 'n'], taxa_noshow: ['No-show nas CC1', 'p'],
+    fpq_enviada: ['FPQ enviadas', 'n'], fpq_recebida: ['FPQ recebidas', 'n'], conv_cc1_fpq: ['CC1 que viraram FPQ enviada', 'p'],
+    cc2_realizada: ['CC2 realizadas', 'n'], conv_fpq_cc2: ['FPQ recebidas que viraram CC2', 'p'], cof_enviada: ['COF enviadas', 'n'],
+    cc3_realizada: ['CC3 realizadas', 'n'], contratos_franquia: ['Contratos de franquia', 'n'], valor_franquia: ['Valor dos contratos de franquia', 'r'],
+    outros_ganhos: ['Parcerias e outros ganhos', 'n']
+  };
+  const LISTA = {
+    SDR: ['contatos', 'leads_novos', 'cc1_agendadas', 'taxa_agendamento', 'taxa_realizacao', 'conversas', 'atendidas', 'contatos_dia_util', 'consistencia', 'em_lote'],
+    Closers: ['cc1_realizada', 'taxa_noshow', 'fpq_enviada', 'fpq_recebida', 'conv_cc1_fpq', 'cc2_realizada', 'conv_fpq_cc2', 'cof_enviada', 'contratos_franquia', 'valor_franquia', 'contatos', 'leads_trabalhados', 'contatos_dia_util', 'consistencia']
+  };
+  const META_REALIZACAO = 0.65, META_AGENDAMENTO = 0.30, META_CONTRATOS_MES = 3;
+  const nf = new Intl.NumberFormat('pt-BR'), df = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 1}),
+        pf = new Intl.NumberFormat('pt-BR', {style: 'percent', maximumFractionDigits: 0});
+  function fmt(m, v) {
+    if (v === null || v === undefined) return 'sem base';
+    const t = (M[m] || [0, 'n'])[1];
+    if (t === 'p') return pf.format(v);
+    if (t === 'd') return df.format(v);
+    if (t === 'r') return v >= 1000 ? 'R$ ' + df.format(v / 1000) + ' mil' : 'R$ ' + nf.format(v);
+    return nf.format(v);
+  }
+  const enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+  const where = (r) => 'pessoa=' + enc(r.pessoa) + '&tipo=' + enc(r.tipo) + '&periodo=' + enc(r.periodo);
+  function rows() { const d = dash.data('periodos'); return d.status === 'ok' ? d.data : []; }
+  function pessoas() { const all = new Set(rows().map((r) => r.pessoa)); return ORDEM.filter((p) => all.has(p)); }
+  function serie(p, tipo) { return rows().filter((r) => r.pessoa === p && r.tipo === tipo).sort((a, b) => a.periodo < b.periodo ? -1 : 1); }
+  function sync() {
+    const ps = pessoas(); if (!ps.length) return;
+    if (!S.pessoa || !ps.includes(S.pessoa)) S.pessoa = ps[0];
+    const ser = serie(S.pessoa, S.tipo);
+    if (!ser.find((r) => r.periodo === S.periodo)) S.periodo = ser.length ? ser[ser.length - 1].periodo : null;
+    const g = grupo();
+    if (!S.metrica || !LISTA[g].includes(S.metrica)) S.metrica = g === 'SDR' ? 'cc1_agendadas' : 'cc1_realizada';
+  }
+  function atual() { return rows().find((r) => r.pessoa === S.pessoa && r.tipo === S.tipo && r.periodo === S.periodo); }
+  function grupo() { const r = rows().find((x) => x.pessoa === S.pessoa); return r && r.grupo === 'SDR' ? 'SDR' : 'Closers'; }
+  function anterior() { const s = serie(S.pessoa, S.tipo); const i = s.findIndex((r) => r.periodo === S.periodo); return i > 0 ? s[i - 1] : null; }
+  function media() { return rows().find((r) => r.pessoa === MEDIA && r.tipo === S.tipo && r.periodo === S.periodo); }
+  function roles() {
+    const g = grupo();
+    document.querySelectorAll('#painel [data-role]').forEach((el) => { el.hidden = el.getAttribute('data-role') !== g; });
+  }
+  const NOMES = ['pessoa', 'periodo', 'metrica', 'v', 'cmp', 'nome', 'rotulo', 'trend', 'funil', 'diario', 'diario_sub', 'sw0', 'i_ritmo', 'ativ', 'ativ_sub', 'comp_sel', 'comp', 'comp_sub'];
+  function redraw() { sync(); roles(); NOMES.forEach((n) => dash.draw(n)); }
+  function setFaixa(on) {
+    document.querySelectorAll('#opt-faixa').forEach((o) => { o.hidden = !on; });
+    if (on) { S.tipo = 'faixa'; S.periodo = 'faixa'; } else if (S.tipo === 'faixa') { S.tipo = 'semana'; S.periodo = null; }
+    document.querySelectorAll('#sel-tipo').forEach((s) => { s.value = S.tipo; });
+    redraw();
+  }
+  window.C11fn = {S, M, LISTA, fmt, where, rows, pessoas, serie, sync, atual, grupo, anterior, media, redraw, setFaixa, MEDIA, CONSOLIDADO, ORDEM,
+                  META_REALIZACAO, META_AGENDAMENTO, META_CONTRATOS_MES, nf, df, pf};
+
+  dash.onData(() => { if (dash.data('periodos').status === 'ok') { sync(); roles(); } });
+
+  document.querySelectorAll('#sel-tipo').forEach((sel) => {
+    sel.addEventListener('change', () => { S.tipo = sel.value; S.periodo = null; redraw(); });
+  });
+
+  dash.draw('pessoa', (sel) => {
+    sync();
+    sel.replaceChildren(...pessoas().map((p) => new Option(p, p)));
+    sel.value = S.pessoa || '';
+    sel.onchange = () => { S.pessoa = sel.value; S.periodo = null; S.metrica = null; redraw(); };
+  });
+  dash.draw('periodo', (sel) => {
+    sync();
+    const s = serie(S.pessoa, S.tipo).slice().reverse();
+    sel.replaceChildren(...s.map((r) => new Option(r.rotulo + (r.sem_dados ? ' (sem dados no período)' : r.em_andamento ? ' (em andamento)' : ''), r.periodo)));
+    sel.value = S.periodo || '';
+    sel.onchange = () => { S.periodo = sel.value; redraw(); };
+  });
+  dash.draw('metrica', (sel) => {
+    sync();
+    sel.replaceChildren(...LISTA[grupo()].map((m) => new Option(M[m][0], m)));
+    sel.value = S.metrica || '';
+    sel.onchange = () => { S.metrica = sel.value; dash.draw('trend'); dash.draw('diario'); dash.draw('diario_sub'); };
+  });
+  dash.draw('sw0', (el) => { el.style.background = '#d5ae77'; });
+  dash.draw('nome', (el) => { sync(); el.textContent = S.pessoa || '—'; });
+  dash.draw('rotulo', (el) => {
+    sync(); const r = atual();
+    el.textContent = r ? r.rotulo.charAt(0).toLowerCase() + r.rotulo.slice(1) + (r.sem_dados ? ' (sem dados no período)' : r.em_andamento ? ' (em andamento)' : '') : '—';
+  });
+  dash.draw('v', (el) => {
+    const st = dash.data('periodos').status;
+    if (st !== 'loading') el.classList.remove('dash-skeleton');
+    if (st !== 'ok') { el.textContent = '—'; el.removeAttribute('data-where'); return; }
+    sync(); const r = atual(); const m = el.getAttribute('data-m');
+    if (!r) { el.textContent = '—'; el.removeAttribute('data-where'); return; }
+    el.setAttribute('data-where', where(r));
+    el.textContent = fmt(m, r[m]);
+  });
+  dash.draw('cmp', (el) => {
+    const m = el.getAttribute('data-m');
+    el.replaceChildren();
+    if (dash.data('periodos').status !== 'ok') return;
+    sync(); const r = atual(); if (!r) return;
+    function linha(txt, row, cls) {
+      const d = document.createElement('div'); d.append(txt + ' ');
+      const s = document.createElement('span');
+      s.setAttribute('data-source', 'periodos'); s.setAttribute('data-field', m); s.setAttribute('data-where', where(row));
+      s.textContent = fmt(m, row[m]); if (cls) s.className = cls; d.append(s); el.append(d);
+    }
+    const a = anterior(); if (a) linha('Período anterior:', a);
+    const md = media(); if (grupo() === 'Closers' && md && r.pessoa !== MEDIA && r.pessoa !== CONSOLIDADO) linha('Média closers inbound:', md);
+    let meta = null;
+    if (m === 'taxa_realizacao') meta = META_REALIZACAO;
+    if (m === 'taxa_agendamento') meta = META_AGENDAMENTO;
+    if (m === 'contratos_franquia' && S.tipo === 'mes' && r.periodo >= '2026-11') meta = r.pessoa === CONSOLIDADO ? rows().filter((x) => x.tipo === 'mes' && x.periodo === r.periodo && (x.funcao === 'Closer inbound' || x.funcao === 'Closer outbound')).reduce((t, x) => t + (x.funcao === 'Closer outbound' ? 1 : META_CONTRATOS_MES), 0) : META_CONTRATOS_MES;
+    if (meta !== null && r[m] !== null) {
+      const d = document.createElement('div');
+      d.textContent = 'Meta: ' + fmt(m, meta) + (r[m] >= meta ? ' (atingida)' : ' (abaixo)');
+      d.className = r[m] >= meta ? 'c11-good' : 'c11-bad'; el.append(d);
+    }
+  });
+})();
+
+
+(function () {
+  const F = window.C11fn, S = F.S;
+  function tip(wrap) {
+    let t = wrap.querySelector('.c11-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'c11-tip'; t.hidden = true; wrap.append(t); }
+    return t;
+  }
+  function curto(r) {
+    if (r.tipo === 'semana') return r.periodo.slice(8, 10) + '/' + r.periodo.slice(5, 7);
+    return r.rotulo.replace(' até agora', '').replace('/26', '');
+  }
+  dash.draw('trend', (el) => {
+    el.replaceChildren();
+    const st = dash.data('periodos').status;
+    if (st === 'error') { el.textContent = 'Não foi possível carregar os números.'; return; }
+    if (st !== 'ok') { el.textContent = '—'; return; }
+    F.sync();
+    const m = S.metrica, s = F.serie(S.pessoa, S.tipo), med = F.grupo() === 'Closers' ? F.serie(F.MEDIA, S.tipo) : [];
+    if (!s.length) { el.textContent = 'Sem dados para esta pessoa.'; return; }
+    const W = Math.max(280, el.clientWidth), H = 240, mg = {t: 12, r: 12, b: 26, l: 44};
+    const x = d3.scaleBand().domain(s.map((r) => r.periodo)).range([mg.l, W - mg.r]).padding(0.2);
+    let meta = null;
+    if (m === 'taxa_realizacao') meta = F.META_REALIZACAO;
+    if (m === 'taxa_agendamento') meta = F.META_AGENDAMENTO;
+    if (m === 'contratos_franquia' && S.tipo === 'mes') meta = F.META_CONTRATOS_MES;
+    const vals = s.map((r) => r[m] || 0).concat(med.filter((r) => x(r.periodo) !== undefined).map((r) => r[m] || 0));
+    if (meta !== null) vals.push(meta);
+    const y = d3.scaleLinear().domain([0, d3.max(vals) || 1]).nice().range([H - mg.b, mg.t]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', F.M[m][0] + ' de ' + S.pessoa + ' por ' + S.tipo);
+    const pct = F.M[m][1] === 'p';
+    svg.append('g').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => pct ? F.pf.format(v) : (F.M[m][1] === 'r' ? F.df.format(v / 1000) + ' mil' : F.nf.format(v))))
+      .call((g) => g.selectAll('.tick line').clone().attr('x2', W - mg.l - mg.r).style('stroke', 'var(--cds-chart-grid)'));
+    const passo = Math.max(1, Math.ceil(s.length / Math.floor((W - mg.l) / 44)));
+    svg.append('g').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).tickFormat((p, i) => i % passo ? '' : curto(s.find((r) => r.periodo === p))).tickSizeOuter(0));
+    svg.append('g').selectAll('rect').data(s).join('rect')
+      .attr('x', (r) => x(r.periodo)).attr('width', x.bandwidth())
+      .attr('y', (r) => y(r[m] || 0)).attr('height', (r) => y(0) - y(r[m] || 0))
+      .style('fill', '#d5ae77').style('opacity', (r) => r.periodo === S.periodo ? 1 : 0.45).style('cursor', 'pointer')
+      .on('click', (ev, r) => { S.periodo = r.periodo; F.redraw(); });
+    const medIn = med.filter((r) => x(r.periodo) !== undefined && r[m] !== null);
+    if (medIn.length) {
+      svg.append('path').datum(medIn).attr('fill', 'none').style('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 2).attr('stroke-dasharray', '4 3')
+        .attr('d', d3.line().x((r) => x(r.periodo) + x.bandwidth() / 2).y((r) => y(r[m])));
+    }
+    if (meta !== null) {
+      svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y(meta)).attr('y2', y(meta)).style('stroke', 'var(--color-warn)').attr('stroke-width', 1.5);
+    }
+    const t = tip(el);
+    svg.append('g').selectAll('rect').data(s).join('rect')
+      .attr('x', (r) => x(r.periodo) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', mg.t).attr('height', H - mg.t - mg.b)
+      .style('fill', 'transparent').style('cursor', 'pointer')
+      .on('click', (ev, r) => { S.periodo = r.periodo; F.redraw(); })
+      .on('pointermove', (ev, r) => {
+        const md = medIn.find((q) => q.periodo === r.periodo);
+        t.textContent = r.rotulo + ': ' + F.fmt(m, r[m]) + (md ? ' · média closers ' + F.fmt(m, md[m]) : '');
+        t.hidden = false;
+        const [px, py] = d3.pointer(ev, el);
+        t.style.left = Math.min(px + 10, el.clientWidth - t.offsetWidth - 4) + 'px'; t.style.top = Math.max(0, py - 30) + 'px';
+      })
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+
+  dash.draw('funil', (el) => {
+    el.replaceChildren();
+    const st = dash.data('periodos').status;
+    if (st === 'error') { el.textContent = 'Não foi possível carregar os números.'; return; }
+    if (st !== 'ok') { el.textContent = '—'; return; }
+    F.sync(); const r = F.atual(); if (!r) { el.textContent = '—'; return; }
+    const etapas = F.grupo() === 'SDR'
+      ? [['leads_novos', null], ['cc1_agendadas', 'taxa_agendamento'], ['agend_maduros', null], ['agend_realizados', 'taxa_realizacao'], ['agend_noshow', null]]
+      : [['cc1_realizada', null], ['fpq_enviada', 'conv_cc1_fpq'], ['fpq_recebida', null], ['cc2_realizada', 'conv_fpq_cc2'], ['cof_enviada', null], ['contratos_franquia', null]];
+    const mx = d3.max(etapas, (e) => r[e[0]] || 0) || 1;
+    etapas.forEach(([m, conv]) => {
+      if (conv) {
+        const c = document.createElement('div'); c.className = 'c11-fconv';
+        c.append('Conversão: ');
+        const s = document.createElement('span'); s.setAttribute('data-source', 'periodos'); s.setAttribute('data-field', conv); s.setAttribute('data-where', F.where(r));
+        s.textContent = F.fmt(conv, r[conv]); c.append(s); el.append(c);
+      }
+      const row = document.createElement('div'); row.className = 'c11-frow';
+      const l = document.createElement('div'); l.textContent = F.M[m][0];
+      const w = document.createElement('div'); w.className = 'c11-fwrap';
+      const b = document.createElement('div'); b.className = 'c11-fbar';
+      b.style.width = Math.max(1, 100 * (r[m] || 0) / mx) * 0.8 + '%'; b.style.background = '#d5ae77';
+      const v = document.createElement('span'); v.setAttribute('data-source', 'periodos'); v.setAttribute('data-field', m); v.setAttribute('data-where', F.where(r));
+      v.textContent = F.fmt(m, r[m]);
+      w.append(b, v); row.append(l, w); el.append(row);
+    });
+  });
+
+  function diaMetric() { const m = S.metrica; return ['n'].includes((F.M[m] || [0, 'x'])[1]) && m !== 'leads_trabalhados' ? m : 'contatos'; }
+  dash.draw('diario_sub', (el) => {
+    F.sync(); const m = diaMetric();
+    el.textContent = F.M[m][0] + ' por dia' + (m !== S.metrica ? ' (o indicador escolhido não se soma por dia, então o gráfico mostra contatos)' : '') + '.';
+  });
+  dash.draw('diario', (el) => {
+    el.replaceChildren();
+    const st = dash.data('dias').status, st2 = dash.data('periodos').status;
+    if (st === 'error') { el.textContent = 'Não foi possível carregar os números diários.'; return; }
+    if (st !== 'ok' || st2 !== 'ok') { el.textContent = '—'; return; }
+    F.sync(); const r = F.atual(); if (!r) { el.textContent = '—'; return; }
+    const m = diaMetric();
+    const ds = dash.data('dias').data.filter((d) => d.pessoa === S.pessoa && d.data >= r.inicio && d.data <= r.fim).sort((a, b) => a.data < b.data ? -1 : 1);
+    if (!ds.length) { el.textContent = 'Sem dias registrados neste período.'; return; }
+    const W = Math.max(280, el.clientWidth), H = 220, mg = {t: 12, r: 8, b: 26, l: 40};
+    const x = d3.scaleBand().domain(ds.map((d) => d.data)).range([mg.l, W - mg.r]).padding(0.15);
+    const y = d3.scaleLinear().domain([0, d3.max(ds, (d) => d[m]) || 1]).nice().range([H - mg.b, mg.t]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', F.M[m][0] + ' por dia de ' + S.pessoa);
+    svg.append('g').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => F.nf.format(v)))
+      .call((g) => g.selectAll('.tick line').clone().attr('x2', W - mg.l - mg.r).style('stroke', 'var(--cds-chart-grid)'));
+    const passo = Math.max(1, Math.ceil(ds.length / Math.floor((W - mg.l) / 40)));
+    const fd = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
+    svg.append('g').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).tickFormat((s, i) => i % passo ? '' : fd(s)).tickSizeOuter(0));
+    const zeroH = 4;
+    svg.append('g').selectAll('rect').data(ds).join('rect')
+      .attr('x', (d) => x(d.data)).attr('width', x.bandwidth())
+      .attr('y', (d) => d.dia_util && !d.ativo ? y(0) - zeroH : y(d[m] || 0))
+      .attr('height', (d) => d.dia_util && !d.ativo ? zeroH : y(0) - y(d[m] || 0))
+      .style('fill', (d) => d.dia_util && !d.ativo ? 'var(--cds-chart-status-critical)' : (d.dia_util ? '#d5ae77' : 'var(--cds-chart-muted)'));
+    const t = tip(el);
+    const dias = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+    svg.append('g').selectAll('rect').data(ds).join('rect')
+      .attr('x', (d) => x(d.data)).attr('width', x.bandwidth()).attr('y', mg.t).attr('height', H - mg.t - mg.b).style('fill', 'transparent')
+      .on('pointermove', (ev, d) => {
+        const wd = dias[new Date(d.data + 'T12:00:00Z').getUTCDay()];
+        t.textContent = wd + ' ' + fd(d.data) + ': ' + F.fmt(m, d[m]) + (d.dia_util && !d.ativo ? ' · dia útil sem atividade' : '') + (!d.dia_util ? ' · fim de semana ou feriado' : '');
+        t.hidden = false;
+        const [px, py] = d3.pointer(ev, el);
+        t.style.left = Math.min(px + 10, el.clientWidth - t.offsetWidth - 4) + 'px'; t.style.top = Math.max(0, py - 30) + 'px';
+      })
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+})();
+
+(function () {
+  dash.calc('ritmo', {
+    title: 'Ritmo contra a meta',
+    description: 'Para cada pessoa e período, contratos contra a meta proporcional aos dias úteis já passados, projeção no ritmo atual e etapa do funil mais abaixo da referência.',
+    inputs: ['periodos'],
+    fn: (periodos) => {
+      const META_AGENDAMENTO = 0.30, META_REALIZACAO = 0.65, MEDIA = 'Média closers inbound';
+      const FERIADOS = ['2026-01-01', '2026-02-16', '2026-02-17', '2026-04-03', '2026-04-21', '2026-05-01', '2026-06-04', '2026-09-07', '2026-10-12', '2026-11-02', '2026-11-20', '2026-12-25'];
+      const dt = (s) => new Date(s + 'T12:00:00Z');
+      const iso = (d) => d.toISOString().slice(0, 10);
+      const add = (s, n) => { const d = dt(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+      const bd = (a, b) => { let n = 0; if (!a || !b || a > b) return 0; const d = dt(a), e = dt(b);
+        while (d <= e) { const w = d.getUTCDay(), s = iso(d); if (w > 0 && w < 6 && !FERIADOS.includes(s)) n++; d.setUTCDate(d.getUTCDate() + 1); } return n; };
+      const fimMes = (s) => { const d = dt(s.slice(0, 7) + '-01'); d.setUTCMonth(d.getUTCMonth() + 1); d.setUTCDate(0); return iso(d); };
+      const fimPeriodo = (r) => {
+        if (r.tipo === 'faixa') return r.fim;
+        if (r.tipo === 'semana') return add(r.inicio, 6);
+        const meses = {mes: 0, trimestre: 2, semestre: 5, ano: 11}[r.tipo];
+        const d = dt(r.inicio.slice(0, 7) + '-01'); d.setUTCMonth(d.getUTCMonth() + meses); return fimMes(iso(d));
+      };
+      const div = (a, b) => (b ? a / b : null);
+      const media = {}; periodos.filter((r) => r.pessoa === MEDIA).forEach((r) => { media[r.tipo + '|' + r.periodo] = r; });
+      const r1 = (v) => (v === null ? null : Math.round(v * 10) / 10);
+      const out = [];
+      periodos.filter((r) => r.pessoa !== MEDIA && r.funcao !== 'Consolidado').forEach((r) => {
+        let pct = null, esperado = null, meta_total = null, projecao = null, real = null;
+        let gargalo = null, gargalo_pessoa = null, gargalo_ref = null, gargalo_ref_tipo = null;
+        if (r.grupo === 'Closers') {
+          real = r.contratos_franquia;
+          const ini = r.desde && r.desde > r.inicio ? r.desde : r.inicio;
+          const fimP = fimPeriodo(r);
+          const ate = r.em_andamento ? add(r.fim, -1) : r.fim;
+          esperado = 0; meta_total = 0;
+          let m = ini.slice(0, 7) + '-01';
+          while (m <= fimP) {
+            const mf = fimMes(m), tot = bd(m, mf);
+            const meta = r.funcao === 'Closer outbound' ? 1 : (m >= '2026-11-01' ? 3 : 2);
+            const a = ini > m ? ini : m;
+            if (tot) {
+              esperado += meta * bd(a, ate < mf ? ate : mf) / tot;
+              meta_total += meta * bd(a, fimP < mf ? fimP : mf) / tot;
+            }
+            const d = dt(m); d.setUTCMonth(d.getUTCMonth() + 1); m = iso(d);
+          }
+          pct = esperado > 0 ? real / esperado : null;
+          if (r.em_andamento && esperado > 0) projecao = real * meta_total / esperado;
+          const md = media[r.tipo + '|' + r.periodo];
+          if (md) {
+            const etapas = [
+              ['comparecimento nas CC1', r.cc1_realizada, r.cc1_realizada + r.no_show, md.cc1_realizada, md.cc1_realizada + md.no_show],
+              ['CC1 que viraram FPQ enviada', r.fpq_enviada, r.cc1_realizada, md.fpq_enviada, md.cc1_realizada],
+              ['FPQ enviada que voltou recebida', r.fpq_recebida, r.fpq_enviada, md.fpq_recebida, md.fpq_enviada],
+              ['FPQ recebida que virou CC2', r.cc2_realizada, r.fpq_recebida, md.cc2_realizada, md.fpq_recebida],
+              ['CC2 que virou contrato', r.contratos_franquia, r.cc2_realizada, md.contratos_franquia, md.cc2_realizada]
+            ];
+            let pior = null;
+            etapas.forEach(([nome, a, b, ma, mb]) => {
+              const p = div(a, b), q = div(ma, mb);
+              if (b < 3 || p === null || !q) return;
+              const razao = p / q;
+              if (razao < 0.85 && (!pior || razao < pior.razao)) pior = {nome, p: Math.min(p, 1), q: Math.min(q, 1), razao};
+            });
+            if (pior) { gargalo = pior.nome; gargalo_pessoa = Math.round(pior.p * 1000) / 1000; gargalo_ref = Math.round(pior.q * 1000) / 1000; gargalo_ref_tipo = 'média'; }
+          }
+        } else {
+          const op = [r.taxa_agendamento === null ? null : ['agendamento de leads novos', r.taxa_agendamento, META_AGENDAMENTO, r.taxa_agendamento / META_AGENDAMENTO],
+                      r.taxa_realizacao === null ? null : ['agendamentos que viraram CC1', r.taxa_realizacao, META_REALIZACAO, r.taxa_realizacao / META_REALIZACAO]].filter(Boolean);
+          if (op.length) {
+            op.sort((a, b) => a[3] - b[3]);
+            pct = op[0][3];
+            if (op[0][3] < 1) { gargalo = op[0][0]; gargalo_pessoa = op[0][1]; gargalo_ref = op[0][2]; gargalo_ref_tipo = 'meta'; }
+          }
+        }
+        const status = pct === null ? 'Sem base' : pct >= 1 ? 'No ritmo' : pct >= 0.7 ? 'Atenção' : 'Fora da meta';
+        out.push({pessoa: r.pessoa, tipo: r.tipo, periodo: r.periodo, grupo: r.grupo, funcao: r.funcao, em_andamento: r.em_andamento,
+                  status, pct: pct === null ? null : Math.round(pct * 1000) / 1000, real, esperado: r1(esperado), meta_total: r1(meta_total),
+                  projecao: r1(projecao), gargalo, gargalo_pessoa, gargalo_ref, gargalo_ref_tipo});
+      });
+      const soma = {};
+      out.filter((o) => o.grupo === 'Closers').forEach((o) => {
+        const k = o.tipo + '|' + o.periodo;
+        const a = soma[k] = soma[k] || {tipo: o.tipo, periodo: o.periodo, em_andamento: false, real: 0, esperado: 0, meta_total: 0, projecao: null};
+        a.real += o.real || 0; a.esperado += o.esperado || 0; a.meta_total += o.meta_total || 0;
+        a.em_andamento = a.em_andamento || o.em_andamento;
+        if (o.projecao !== null) a.projecao = (a.projecao || 0) + o.projecao;
+      });
+      Object.values(soma).forEach((a) => {
+        const pct = a.esperado > 0 ? a.real / a.esperado : null;
+        const status = pct === null ? 'Sem base' : pct >= 1 ? 'No ritmo' : pct >= 0.7 ? 'Atenção' : 'Fora da meta';
+        out.push({pessoa: 'Consolidado closers', tipo: a.tipo, periodo: a.periodo, grupo: 'Closers', funcao: 'Consolidado', em_andamento: a.em_andamento,
+                  status, pct: pct === null ? null : Math.round(pct * 1000) / 1000, real: a.real, esperado: r1(a.esperado), meta_total: r1(a.meta_total),
+                  projecao: r1(a.projecao), gargalo: null, gargalo_pessoa: null, gargalo_ref: null, gargalo_ref_tipo: null});
+      });
+      return out;
+    }
+  });
+
+
+})();
+(function () {
+  const F = window.C11fn, S = F.S;
+  const CLOSERS = ['Fred', 'Luciana', 'Leonardo Ribeiro', 'João Pedro'];
+  const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const E = window.C11E = window.C11E || {mes: null, secao: 'tudo'};
+  const nf = F.nf, df = F.df, pf = F.pf;
+  const enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+  const wP = (r) => 'pessoa=' + enc(r.pessoa) + '&tipo=' + enc(r.tipo) + '&periodo=' + enc(r.periodo);
+  const wE = (r) => 'pessoa=' + enc(r.pessoa) + '&periodo=' + enc(r.periodo);
+  const reais = (v) => (v === null || v === undefined) ? '—' : 'R$ ' + nf.format(v);
+  const rotMes = (m) => MESES[+m.slice(5, 7) - 1] + '/' + m.slice(2, 4);
+  function span(txt, cls) { const s = document.createElement('span'); s.textContent = txt; if (cls) s.className = cls; return s; }
+  function mark(el, src, field, w) { el.setAttribute('data-source', src); el.setAttribute('data-field', field); if (w) el.setAttribute('data-where', w); return el; }
+  function td(cls) { const t = document.createElement('td'); if (cls) t.className = cls; return t; }
+  const tom = (st) => 'c11-chip ' + (st === 'No ritmo' ? 'c11-good' : st === 'Atenção' ? 'c11-warn' : st === 'Fora da meta' ? 'c11-bad' : 'c11-muted');
+  function rit() { const d = dash.data('ritmo'); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; }
+  function esc() { const d = dash.data('escada'); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; }
+  function parc() { const d = dash.data('parcerias'); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; }
+  function meses() { return Array.from(new Set(F.rows().filter((r) => r.tipo === 'mes').map((r) => r.periodo))).sort(); }
+  function syncMes() { const ms = meses(); if (!E.mes || !ms.includes(E.mes)) E.mes = ms[ms.length - 1] || null; }
+  function vazio(el, cols, src) {
+    const st = dash.data(src).status;
+    const msg = st === 'error' ? 'Não foi possível carregar os números.' : '—';
+    if (cols) { const tr = document.createElement('tr'); const c = td(); c.colSpan = cols; c.textContent = msg; tr.append(c); el.append(tr); }
+    else el.textContent = msg;
+  }
+
+  const CMP = window.C11CMP = window.C11CMP || {com: '__todos'};
+  function grupoPessoas() {
+    const g = F.grupo();
+    const all = F.rows();
+    return F.ORDEM.filter((p) => all.some((r) => r.pessoa === p && (r.grupo === 'SDR' ? 'SDR' : 'Closers') === g));
+  }
+  dash.draw('comp_sel', (sel) => {
+    F.sync();
+    const outros = grupoPessoas().filter((p) => p !== S.pessoa);
+    const ops = [new Option('Todos do grupo', '__todos')].concat(outros.map((p) => new Option(p, p)));
+    if (F.grupo() === 'Closers' && S.pessoa !== F.MEDIA) ops.push(new Option(F.MEDIA, F.MEDIA));
+    sel.replaceChildren(...ops);
+    if (CMP.com !== '__todos' && !ops.some((o) => o.value === CMP.com)) CMP.com = '__todos';
+    sel.value = CMP.com;
+    sel.onchange = () => { CMP.com = sel.value; dash.draw('comp'); };
+  });
+  function colunas() {
+    if (CMP.com !== '__todos') return [S.pessoa, CMP.com];
+    const ps = grupoPessoas();
+    const cols = [S.pessoa].concat(ps.filter((p) => p !== S.pessoa && p !== F.CONSOLIDADO));
+    if (F.grupo() === 'Closers') { cols.push(F.MEDIA); if (ps.includes(F.CONSOLIDADO)) cols.push(F.CONSOLIDADO); }
+    return cols.filter((p, i) => cols.indexOf(p) === i);
+  }
+  dash.draw('comp_sub', (el) => {
+    F.sync(); const r = F.atual();
+    if (!r) { el.textContent = '—'; return; }
+    el.textContent = 'Período: ' + r.rotulo + (r.em_andamento ? ' (em andamento)' : '') + '. Em dourado, o melhor número entre as pessoas; a média e o consolidado ficam de fora dessa marcação.';
+  });
+  dash.draw('comp', (box) => {
+    box.replaceChildren();
+    if (dash.data('periodos').status !== 'ok') { vazio(box, 0, 'periodos'); return; }
+    const table = document.createElement('table'); table.className = 'c11-table';
+    const head = document.createElement('thead'), tb = document.createElement('tbody');
+    table.append(head, tb); box.append(table);
+    F.sync();
+    const cols = colunas();
+    const lin = cols.map((p) => F.rows().find((r) => r.pessoa === p && r.tipo === S.tipo && r.periodo === S.periodo) || null);
+    {
+      const tr = document.createElement('tr');
+      const th0 = document.createElement('th'); th0.textContent = 'Indicador'; tr.append(th0);
+      cols.forEach((p) => { const th = document.createElement('th'); th.className = 'n'; th.textContent = p; tr.append(th); });
+      head.replaceChildren(tr);
+    }
+    if (cols.length < 2) { const tr = document.createElement('tr'); const c = td(); c.colSpan = 2; c.textContent = 'Só há uma pessoa nesse grupo.'; tr.append(c); tb.append(tr); return; }
+    const fora = (p) => p === F.MEDIA || p === F.CONSOLIDADO;
+    F.LISTA[F.grupo()].forEach((m) => {
+      const tr = document.createElement('tr');
+      const c0 = td(); c0.textContent = F.M[m][0]; tr.append(c0);
+      const vals = lin.map((r, i) => (r && r[m] !== null && r[m] !== undefined && !fora(cols[i])) ? r[m] : null).filter((v) => v !== null);
+      const menor = m === 'taxa_noshow';
+      const melhor = vals.length > 1 ? (menor ? Math.min(...vals) : Math.max(...vals)) : null;
+      const empate = melhor !== null && vals.every((v) => v === melhor);
+      lin.forEach((r, i) => {
+        const c = td('n');
+        if (!r) { c.textContent = '—'; tr.append(c); return; }
+        mark(c, 'periodos', m, wP(r));
+        c.textContent = F.fmt(m, r[m]);
+        if (fora(cols[i])) c.classList.add('c11-muted');
+        else if (melhor !== null && !empate && r[m] === melhor) c.classList.add('c11-best');
+        if (i === 0) c.classList.add('c11-first');
+        tr.append(c);
+      });
+      tb.append(tr);
+    });
+  });
+
+  dash.draw('i_ritmo', (el) => {
+    el.replaceChildren();
+    if (dash.data('ritmo').status !== 'ok' || dash.data('periodos').status !== 'ok') { el.textContent = '—'; return; }
+    F.sync();
+    const v = rit().find((x) => x.pessoa === S.pessoa && x.tipo === S.tipo && x.periodo === S.periodo);
+    if (!v) { el.textContent = '—'; return; }
+    el.append('Ritmo: ', mark(span(v.status, tom(v.status)), 'ritmo', 'status', wP(v)));
+    if (v.grupo === 'Closers') {
+      el.append(', ', mark(span(nf.format(v.real)), 'ritmo', 'real', wP(v)), ' contratos para ', mark(span(df.format(v.esperado)), 'ritmo', 'esperado', wP(v)), ' esperados até agora');
+      if (v.projecao !== null) el.append('; no ritmo atual fecha ', mark(span(df.format(v.projecao)), 'ritmo', 'projecao', wP(v)), ' de ', mark(span(df.format(v.meta_total)), 'ritmo', 'meta_total', wP(v)));
+    }
+    if (v.gargalo) el.append('. Onde mais perde: ', mark(span(v.gargalo), 'ritmo', 'gargalo', wP(v)), ' (', mark(span(pf.format(v.gargalo_pessoa)), 'ritmo', 'gargalo_pessoa', wP(v)), ' contra ', mark(span(pf.format(v.gargalo_ref)), 'ritmo', 'gargalo_ref', wP(v)), v.gargalo_ref_tipo === 'meta' ? ' da meta)' : ' da média)');
+    el.append('.');
+  });
+
+  dash.draw('ativ_sub', (el) => {
+    F.sync(); const r = F.atual();
+    el.textContent = r ? 'Período: ' + r.rotulo + (r.em_andamento ? ' (em andamento)' : '') + '. A linha de ' + (S.pessoa || '') + ' fica em destaque quando é closer.' : '—';
+  });
+  dash.draw('ativ', (tb) => {
+    tb.replaceChildren();
+    if (dash.data('periodos').status !== 'ok') { vazio(tb, 11, 'periodos'); return; }
+    F.sync();
+    const rs = F.rows().filter((r) => r.tipo === S.tipo && r.periodo === S.periodo && r.grupo === 'Closers');
+    const ordem = CLOSERS.concat([F.MEDIA]);
+    const lista = ordem.map((p) => rs.find((r) => r.pessoa === p)).filter(Boolean);
+    if (!lista.length) { vazio(tb, 11, 'periodos'); return; }
+    lista.forEach((r) => {
+      const tr = document.createElement('tr'), w = wP(r);
+      if (r.pessoa === S.pessoa) tr.className = 'c11-sel';
+      if (r.pessoa === F.MEDIA) tr.className = 'c11-media';
+      const c0 = td(); c0.textContent = r.pessoa; tr.append(c0);
+      const num = (campo, txt) => { const c = td('n'); c.append(mark(span(txt), 'periodos', campo, w)); tr.append(c); };
+      num('contatos_dia_util', df.format(r.contatos_dia_util || 0));
+      const cc = td('n');
+      if (r.consistencia === null || r.consistencia === undefined) cc.textContent = 'sem base';
+      else cc.append(mark(span(pf.format(r.consistencia)), 'periodos', 'consistencia', w), ' (', mark(span(df.format(r.dias_ativos)), 'periodos', 'dias_ativos', w), ' de ', mark(span(df.format(r.dias_uteis)), 'periodos', 'dias_uteis', w), ')');
+      tr.append(cc);
+      num('dias_extra', df.format(r.dias_extra || 0));
+      num('leads_trabalhados', df.format(r.leads_trabalhados || 0));
+      num('contatos', df.format(r.contatos || 0));
+      num('cc1_realizada', df.format(r.cc1_realizada || 0));
+      num('fpq_enviada', df.format(r.fpq_enviada || 0));
+      num('cc2_realizada', df.format(r.cc2_realizada || 0));
+      num('contratos_franquia', df.format(r.contratos_franquia || 0));
+      const cr = td();
+      const v = rit().find((x) => x.pessoa === r.pessoa && x.tipo === r.tipo && x.periodo === r.periodo);
+      if (v) cr.append(mark(span(v.status, tom(v.status)), 'ritmo', 'status', wP(v))); else cr.textContent = '—';
+      tr.append(cr);
+      tb.append(tr);
+    });
+  });
+
+  dash.draw('e_mes', (sel) => {
+    syncMes();
+    const ms = meses().slice().reverse();
+    sel.replaceChildren(...ms.map((m) => new Option(rotMes(m), m)));
+    sel.value = E.mes || '';
+    sel.onchange = () => { E.mes = sel.value; ['esc_tab', 'esc_soma', 'esc_ger', 'esc_prop'].forEach((n) => dash.draw(n)); };
+  });
+  const ordemCl = (a, b) => CLOSERS.indexOf(a.pessoa) - CLOSERS.indexOf(b.pessoa);
+  dash.draw('esc_tab', (tb) => {
+    tb.replaceChildren(); syncMes();
+    const rs = esc().filter((r) => r.periodo === E.mes).sort(ordemCl);
+    if (!rs.length) { vazio(tb, 7, 'escada'); return; }
+    rs.forEach((r) => {
+      const tr = document.createElement('tr'), w = wE(r);
+      const c0 = td(); c0.textContent = r.pessoa + (r.funcao === 'Closer outbound' ? ' (outbound)' : ''); tr.append(c0);
+      const c1 = td('n'); c1.append(mark(span(nf.format(r.franquias)), 'escada', 'franquias', w)); tr.append(c1);
+      const c2 = td('n');
+      if (r.variavel_atual === null) c2.textContent = 'regra anterior';
+      else c2.append(mark(span(reais(r.variavel_atual)), 'escada', 'variavel_atual', w));
+      tr.append(c2);
+      const c3 = td();
+      if (r.falta_proximo === null) c3.textContent = '—';
+      else c3.append(mark(span(nf.format(r.falta_proximo)), 'escada', 'falta_proximo', w), r.falta_proximo === 1 ? ' franquia' : ' franquias');
+      tr.append(c3);
+      const c4 = td('n'); c4.append(mark(span(nf.format(r.parcerias)), 'escada', 'parcerias', w), ' = ', mark(span(reais(r.com_parcerias)), 'escada', 'com_parcerias', w)); tr.append(c4);
+      const c5 = td('n'); c5.append(mark(span(nf.format(r.jobs)), 'escada', 'jobs', w), ' = ', mark(span(reais(r.com_jobs)), 'escada', 'com_jobs', w)); tr.append(c5);
+      const c6 = td('n');
+      if (r.total_atual === null) c6.textContent = '—';
+      else c6.append(mark(span(reais(r.total_atual), r.total_atual > 0 ? 'c11-good' : ''), 'escada', 'total_atual', w));
+      tr.append(c6);
+      tb.append(tr);
+    });
+  });
+  dash.draw('esc_soma', (box) => {
+    box.replaceChildren(); syncMes();
+    const d = dash.data('comissao_parcerias');
+    if (d.status !== 'ok') { box.textContent = d.status === 'error' ? 'Não foi possível somar a comissão de parceiros.' : 'Somando a comissão de parceiros…'; return; }
+    const a = (Array.isArray(d.data) ? d.data : []).find((r) => r.periodo === E.mes) || {periodo: E.mes, contratos: 0, com_contratos: 0, jobs: 0, com_jobs_closers: 0, com_gerente: 0, total: 0};
+    const w = 'periodo=' + enc(a.periodo || '');
+    const item = (lbl, campo, txt, cls, sub) => {
+      const it = document.createElement('div'); it.className = 'score-item';
+      const l = document.createElement('div'); l.className = 'lbl'; l.textContent = lbl;
+      const v = document.createElement('div'); v.className = 'val' + (cls ? ' ' + cls : '');
+      const s = span(txt); if (a.periodo && d.data.find((r) => r.periodo === a.periodo)) mark(s, 'comissao_parcerias', campo, w); v.append(s);
+      it.append(l, v);
+      if (sub) { const sb = document.createElement('div'); sb.className = 'score-sub'; sb.textContent = sub; it.append(sb); }
+      return it;
+    };
+    box.append(
+      item('Contratos de parceiro', 'com_contratos', reais(a.com_contratos), '', nf.format(a.contratos) + (a.contratos === 1 ? ' contrato x R$ 20' : ' contratos x R$ 20')),
+      item('Primeiro job (closers)', 'com_jobs_closers', reais(a.com_jobs_closers), '', nf.format(a.jobs) + (a.jobs === 1 ? ' job x R$ 100' : ' jobs x R$ 100')),
+      item('Primeiro job (gerente)', 'com_gerente', reais(a.com_gerente), '', nf.format(a.jobs) + (a.jobs === 1 ? ' job x R$ 100' : ' jobs x R$ 100')),
+      item('Total de parceiros no mês', 'total', reais(a.total), 'accent', E.mes ? rotMes(E.mes) : '')
+    );
+  });
+  dash.draw('esc_ger', (el) => {
+    el.replaceChildren(); syncMes();
+    const d = dash.data('gerente_jobs');
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const g = (Array.isArray(d.data) ? d.data : []).find((r) => r.periodo === E.mes);
+    if (!g) { el.textContent = 'Gerente: nenhum primeiro job de parceiro marcado em ' + (E.mes ? rotMes(E.mes) : '—') + '.'; return; }
+    const w = 'periodo=' + enc(g.periodo);
+    el.append('Gerente: ', mark(span(nf.format(g.jobs)), 'gerente_jobs', 'jobs', w), g.jobs === 1 ? ' primeiro job de parceiro, ' : ' primeiros jobs de parceiros, ', mark(span(reais(g.valor)), 'gerente_jobs', 'valor', w), ' no mês.');
+  });
+  dash.draw('esc_prop', (tb) => {
+    tb.replaceChildren(); syncMes();
+    const rs = esc().filter((r) => r.periodo === E.mes).sort(ordemCl);
+    if (!rs.length) { vazio(tb, 6, 'escada'); return; }
+    rs.forEach((r) => {
+      const tr = document.createElement('tr'), w = wE(r);
+      const c0 = td(); c0.textContent = r.pessoa; tr.append(c0);
+      const c1 = td('n'); c1.append(mark(span(reais(r.venda)), 'escada', 'venda', w)); tr.append(c1);
+      const c2 = td('n'); c2.append(mark(span(reais(r.meta_venda)), 'escada', 'meta_venda', w)); tr.append(c2);
+      const c3 = td('n'); c3.append(mark(span(pf.format(r.pct_meta), r.pct_meta >= 1 ? 'c11-good' : r.pct_meta >= 0.7 ? 'c11-warn' : 'c11-bad'), 'escada', 'pct_meta', w)); tr.append(c3);
+      const c4 = td('n'); c4.append(mark(span(reais(r.variavel_proposta)), 'escada', 'variavel_proposta', w)); tr.append(c4);
+      const c5 = td('n'); c5.append(mark(span(reais(r.total_proposta)), 'escada', 'total_proposta', w)); tr.append(c5);
+      tb.append(tr);
+    });
+  });
+
+  let erroSalvar = false;
+  async function salvar(id, campos) {
+    let ok = true;
+    try {
+      const db = await claude.use('db');
+      const p = parc().find((x) => x.id === id) || {};
+      const linha = {parceiro: p.parceiro || '', closer: p.closer || '', mes: p.mes || null, ganho: p.ganho || null, conta: p.conta !== false,
+                     job: p.job === true, job_mes: p.job_mes || null, origem: p.origem || ''};
+      await db.doc('data/time/parcerias/' + id).set(Object.assign(linha, campos));
+    } catch (e) { ok = false; }
+    erroSalvar = !ok;
+    document.querySelectorAll('#parc-erro').forEach((p) => { p.hidden = ok; });
+  }
+  function mesAtual() {
+    const p = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit'}).formatToParts(new Date());
+    return p.find((x) => x.type === 'year').value + '-' + p.find((x) => x.type === 'month').value;
+  }
+  function opcoesMes() {
+    const ms = new Set(meses().filter((m) => m >= '2026-09')); ms.add(mesAtual());
+    return Array.from(ms).sort().reverse();
+  }
+  dash.draw('parc_lista', (tb) => {
+    tb.replaceChildren(); syncMes();
+    const d = dash.data('parcerias');
+    if (d.status !== 'ok') { vazio(tb, 6, 'parcerias'); return; }
+    const filtro = document.querySelector('#sel-parc-mes');
+    const quais = filtro ? filtro.value : 'todos';
+    const rs = parc().filter((p) => quais === 'todos' || p.mes === quais || p.job_mes === quais)
+      .sort((a, b) => (a.mes === b.mes ? CLOSERS.indexOf(a.closer) - CLOSERS.indexOf(b.closer) : a.mes < b.mes ? 1 : -1));
+    if (!rs.length) { const tr = document.createElement('tr'); const c = td(); c.colSpan = 6; c.textContent = 'Nenhum parceiro neste mês.'; tr.append(c); tb.append(tr); return; }
+    rs.forEach((p) => {
+      const tr = document.createElement('tr'), w = 'id=' + enc(p.id);
+      const c0 = td(); c0.append(mark(span(p.parceiro || '—'), 'parcerias', 'parceiro', w));
+      if (p.origem) { const o = span(' · ' + p.origem, 'c11-muted'); c0.append(o); }
+      tr.append(c0);
+      const c1 = td(); c1.append(mark(span(p.closer || '—'), 'parcerias', 'closer', w)); tr.append(c1);
+      const c2 = td(); c2.append(mark(span(p.mes ? rotMes(p.mes) : '—'), 'parcerias', 'mes', w)); tr.append(c2);
+      const c3 = td();
+      const lc = document.createElement('label'); lc.className = 'c11-check';
+      const cb1 = document.createElement('input'); cb1.type = 'checkbox'; cb1.checked = p.conta !== false;
+      cb1.setAttribute('aria-label', 'Conta como parceria: ' + (p.parceiro || ''));
+      cb1.onchange = () => salvar(p.id, {conta: cb1.checked});
+      lc.append(cb1, ' R$ 20'); c3.append(lc); tr.append(c3);
+      const c4 = td();
+      const lj = document.createElement('label'); lj.className = 'c11-check';
+      const cb2 = document.createElement('input'); cb2.type = 'checkbox'; cb2.checked = p.job === true;
+      cb2.setAttribute('aria-label', 'Fechou o primeiro job: ' + (p.parceiro || ''));
+      cb2.onchange = () => salvar(p.id, cb2.checked ? {job: true, job_mes: p.job_mes || mesAtual()} : {job: false});
+      lj.append(cb2, ' + R$ 100'); c4.append(lj); tr.append(c4);
+      const c5 = td();
+      if (p.job === true) {
+        const sm = document.createElement('select'); sm.className = 'dash-select c11-mini'; sm.setAttribute('aria-label', 'Mês do primeiro job de ' + (p.parceiro || ''));
+        const ops = opcoesMes(); if (p.job_mes && !ops.includes(p.job_mes)) ops.unshift(p.job_mes);
+        sm.replaceChildren(...ops.map((m) => new Option(rotMes(m), m)));
+        sm.value = p.job_mes || mesAtual();
+        sm.onchange = () => salvar(p.id, {job_mes: sm.value});
+        c5.append(sm);
+      } else c5.textContent = '—';
+      tr.append(c5);
+      tb.append(tr);
+    });
+  });
+  dash.draw('parc_mes', (sel) => {
+    const atual = sel.value || 'todos';
+    const ms = opcoesMes();
+    sel.replaceChildren(new Option('Todos os meses', 'todos'), ...ms.map((m) => new Option(rotMes(m), m)));
+    sel.value = ms.includes(atual) || atual === 'todos' ? atual : 'todos';
+    sel.onchange = () => dash.draw('parc_lista');
+  });
+
+  document.querySelectorAll('#form-parc').forEach((form) => {
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const nome = form.querySelector('#parc-nome'), closer = form.querySelector('#parc-closer'), mes = form.querySelector('#parc-mesadd');
+      const n = (nome.value || '').trim();
+      if (!n) { nome.focus(); return; }
+      let ok = true;
+      try {
+        const db = await claude.use('db');
+        await db.collection('data/time/parcerias').add({parceiro: n, closer: closer.value, mes: mes.value, conta: true, job: false, origem: 'incluído no painel'});
+      } catch (e) { ok = false; }
+      document.querySelectorAll('#parc-erro').forEach((p) => { p.hidden = ok; });
+      if (ok) nome.value = '';
+    });
+  });
+  dash.draw('parc_mesadd', (sel) => {
+    const atual = sel.value;
+    const ms = opcoesMes();
+    sel.replaceChildren(...ms.map((m) => new Option(rotMes(m), m)));
+    sel.value = ms.includes(atual) ? atual : mesAtual();
+  });
+})();
+
+</script>
 <script>
 (function () {
   const API = '/api/restrito/';
@@ -328,7 +1378,23 @@
       desenhar();
     } catch (e) { avisar('Não foi possível carregar os dados.'); }
   }
+  async function carregarUm() {
+    const av = document.getElementById('um-aviso');
+    try {
+      const r = await fetch(API + 'dias', {cache: 'no-store'});
+      const j = await r.json();
+      if (!r.ok || !j.dias) {
+        av.textContent = r.ok ? 'Os números do 1-1 ainda não chegaram. O robô grava aqui na próxima atualização do painel, depois que o Cloudflare estiver configurado.' : (j.erro || 'Não foi possível carregar o 1-1.');
+        av.hidden = false; UMaUM.carregar(null); return;
+      }
+      av.hidden = true;
+      const lido = document.getElementById('um-lido');
+      if (lido) lido.textContent = 'Dados do Pipedrive lidos em ' + new Date(j.dias.gerado_em + ':00-03:00').toLocaleString('pt-BR', {timeZone: 'America/Sao_Paulo'}) + '.';
+      UMaUM.carregar(j.dias);
+    } catch (e) { av.textContent = 'Não foi possível carregar o 1-1.'; av.hidden = false; }
+  }
   carregar();
+  carregarUm();
 })();
 </script>
 </body>
