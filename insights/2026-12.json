@@ -1,14 +1,14 @@
 {
-  "atualizado_em": "13/12/2026 18:06",
+  "atualizado_em": "14/12/2026 08:06",
   "autor": "Claude, a partir dos dados do painel",
-  "analise": "Placar de dezembro com 9 de 23 dias úteis passados: 0 franquias pagas, R$ 0 de venda e R$ 0 de caixa de franquia; os 5 contratos fechados no mês são Partners, que são gratuitos. Pelo painel, o mês não bate a meta de 15: a previsão tem 5 franquias com fechamento em dezembro, mas 4 estão com data vencida (Iule Miranda, Sergio de Paula, Cyro Neto e Bruna Bresani) e só Guilherme Carvalho está consistente (R$ 93,25 mil, 50%, 28/12, equivalente a 0,5 franquia ponderada); mesmo com as 5 fechando, faltariam 10. O topo do Inbound está acima da média de setembro a novembro: leads (486 projetam 1.242, contra 1.114), CC1 realizadas (25 projetam 63,9, contra 46,3), FPQ (7 projetam 17,9, contra 17,3) e CC2 (5 projetam 12,8, contra 10,7), com no-show de 35,9%, contra 44,6% em novembro. A quebra está na qualificação, com 24 leads qualificados projetando 61,3, 24% abaixo da média de 80,3, e o agendamento do SDR em 6,4% (26 de 404 leads), contra meta de 30%; e no fechamento, com 13 contratos enviados no mês e nenhuma franquia assinada, contra média de 4,7 franquias pagas por mês.",
+  "analise": "Placar de dezembro com 10 de 23 dias úteis passados: 0 franquias pagas, R$ 0 de venda e R$ 0 de caixa de franquia; os 5 contratos fechados no mês são Partners, que são gratuitos. Pelo painel, o mês não bate a meta de 15: a previsão tem 5 franquias com fechamento em dezembro, 4 delas com data vencida (Iule Miranda, Sergio de Paula, Cyro Neto e Bruna Bresani), e só Guilherme Carvalho está consistente (R$ 93,25 mil, 50%, 28/12, equivalente a 0,5 franquia ponderada); mesmo com as 5 fechando, faltariam 10. O topo do Inbound segue acima da média de setembro a novembro: leads (543 projetam 1.249, contra 1.114), CC1 realizadas (25 projetam 57,5, contra 46,3) e CC2 (5 projetam 11,5, contra 10,7), com no-show de 35,9%, contra 44,6% em novembro; FPQ (7 projetam 16,1) ficam 7% abaixo da média de 17,3. A quebra está na qualificação, com 24 leads qualificados projetando 55,2, 31% abaixo da média de 80,3, e o agendamento do SDR em 5,6% (26 de 462 leads), contra meta de 30%; e no fechamento, com 13 contratos enviados no mês, nenhuma CC3 realizada e nenhuma franquia assinada, contra média de 4,7 franquias pagas por mês.",
   "destaques": [
-    "Inbound: 486 leads em 9 dias úteis, ritmo de 1.242 no mês, 11,5% acima da média de 1.114 de setembro a novembro.",
-    "Leads qualificados Inbound: 24 no mês, ritmo de 61,3, 24% abaixo da média de 80,3; agendamento do SDR em 6,4% (26 de 404 leads), contra meta de 30%.",
-    "CC1 Inbound: 25 realizadas e 7 futuras; o ritmo projeta 63,9 no mês, 38% acima da média de 46,3, com no-show de 35,9%, o menor dos últimos 4 meses (50,8% em setembro).",
+    "Inbound: 543 leads em 10 dias úteis, ritmo de 1.249 no mês, 12% acima da média de 1.114 de setembro a novembro.",
+    "Leads qualificados Inbound: 24 no mês, ritmo de 55,2, 31% abaixo da média de 80,3; agendamento do SDR em 5,6% (26 de 462 leads), contra meta de 30%.",
+    "CC1 Inbound: 25 realizadas e 7 futuras; o ritmo projeta 57,5 no mês, 24% acima da média de 46,3, com no-show de 35,9%, o menor dos últimos 4 meses (50,8% em setembro).",
     "Contratos: 13 enviados no mês (8 Inbound, 4 Outbound, 1 Rebarba; 8 de João Pedro Severo e 5 de Fred Garcia) e 5 fechados, todos Partner; nenhuma franquia paga, contra média de 4,7 por mês de setembro a novembro.",
     "Previsão: 6 negócios abertos com data vencida, 4 deles franquias (Iule Miranda, Sergio de Paula, Cyro Neto e Bruna Bresani), e 3 franquias sem valor (Sergio de Paula, Roseanne Thaisy e Mariane dos Santos Souza, esta também sem probabilidade); dos R$ 101,8 mil ponderados em franquias de dezembro, 74% estão em Guilherme Carvalho e Bruna Bresani.",
-    "Campanhas: [ADVOGADOS] gerou 5 CC1 com 112 leads e [LISTA LAL E-BOOK] [2], 3 CC1 com 65 leads; [CONTADOR] teve 93 leads e nenhuma CC1, e [LAL QUENTES PIPE], 59 leads e 1 CC1."
+    "Campanhas: [ADVOGADOS] gerou 5 CC1 com 127 leads e [LISTA LAL E-BOOK] [2], 3 CC1 com 73 leads; [CONTADOR] teve 110 leads e nenhuma CC1, e [LAL QUENTES PIPE], 59 leads e 1 CC1."
   ],
   "acoes": [
     {
@@ -24,12 +24,12 @@
     {
       "acao": "Revisar os 3 negócios postergados para janeiro: Cristiane (R$ 38,25 mil, 70%, 06/01), Roseanne Thaisy (sem valor, 5%, 13/01) e Mariane dos Santos Souza (sem valor e sem probabilidade, 20/01): preencher valor e probabilidade ou marcar como perdidos",
       "responsavel": "Leonardo Ribeiro",
-      "prazo": "14/12"
+      "prazo": "15/12"
     },
     {
       "acao": "Registrar no CRM a situação dos 13 contratos enviados no mês (8 de João Pedro Severo, 5 de Fred Garcia) até assinatura ou perda, com tipo (franquia ou Partner) e valor",
       "responsavel": "João Pedro Severo e Fred Garcia",
-      "prazo": "14/12"
+      "prazo": "15/12"
     },
     {
       "acao": "Registrar no CRM o resultado dos 4 Partners previstos: Adoilson Pereira e Sonia Cristina Santos (data 11/12, vencida), Bernardo Bordignon e Brício Alves Santos Neto (14/12)",
@@ -44,7 +44,7 @@
   ],
   "decisoes_yuri": [
     "Meta de dezembro: manter 15 franquias ou ajustar à média recente (4,7 franquias pagas por mês de setembro a novembro), sabendo que a previsão consistente tem 1 negócio e 0,5 franquia ponderada.",
-    "Capacidade de agendamento: reforçar o agendamento ou manter a estrutura atual, em que Jonatans Junior agendou 6,4% de 404 leads (meta de 30%) e Nicolas Fraga, 0 de 16, com 1.242 leads Inbound projetados para dezembro.",
+    "Capacidade de agendamento: reforçar o agendamento ou manter a estrutura atual, em que Jonatans Junior agendou 5,6% de 462 leads (meta de 30%) e Nicolas Fraga, 0 de 16, com 1.249 leads Inbound projetados para dezembro.",
     "Negócios Corporate: envolver a diretoria nas negociações de Guilherme Carvalho (R$ 93,25 mil, 50%, 28/12) e Bruna Bresani (R$ 94,75 mil, 30%, data vencida), que somam R$ 75,05 mil ponderados, 74% do ponderado de franquias de dezembro, ou deixar com a closer."
   ]
 }
