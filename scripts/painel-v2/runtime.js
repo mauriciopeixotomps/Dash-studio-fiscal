@@ -1,0 +1,112 @@
+// Painel v2 (14/12/2026): menu "Ver" para abrir uma parte de cada vez, período no
+// topo (hoje, ontem, esta semana, semana passada ou datas) que recorta a página
+// inteira, tabela dos SDRs na visão geral, títulos do relatório sem "(c/ valor)"
+// e "(grátis)", e exportar só o que está na tela.
+(function () {
+  const wrap = document.querySelector('.wrap');
+  if (!wrap || typeof window.sfRender !== 'function' || !window.SF_D0) return;
+  const SHELL = wrap.innerHTML;
+  const D0 = window.SF_D0;
+
+  // ---------- Ver ----------
+  const selPag = document.querySelector('#sel-pag');
+  const cap = (s) => String(s || '').charAt(0) + String(s || '').slice(1).toLowerCase();
+  const partes = [['geral', 'Visão geral']].concat((D0.funis || []).map((f) => [f.sufixo, cap(f.titulo)])).concat([['tudo', 'Tudo na mesma página']]);
+  if (selPag) selPag.replaceChildren(...partes.map(([v, l]) => new Option(l, v)));
+  let atual = (D0.funis || []).length > 1 ? 'geral' : 'tudo';
+  function aplicarPag() {
+    wrap.querySelectorAll('[data-pag]').forEach((el) => { el.hidden = atual !== 'tudo' && !el.getAttribute('data-pag').split(' ').includes(atual); });
+    if (selPag) selPag.value = atual;
+  }
+  if (selPag) selPag.addEventListener('change', () => { atual = selPag.value; aplicarPag(); window.scrollTo(0, 0); });
+
+  // ---------- Período ----------
+  const dt = (s) => new Date(s + 'T12:00:00Z');
+  const iso = (d) => d.toISOString().slice(0, 10);
+  const add = (s, n) => { const d = dt(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+  const hoje = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+  const ddmm = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
+  const valida = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
+  function faixaDe(v) {
+    const h = hoje(), seg = add(h, -((dt(h).getUTCDay() + 6) % 7));
+    if (v === 'hoje') return {ini: h, fim: h, nome: 'Hoje'};
+    if (v === 'ontem') { const o = add(h, -1); return {ini: o, fim: o, nome: 'Ontem'}; }
+    if (v === 'esta') return {ini: seg, fim: h, nome: 'Esta semana'};
+    if (v === 'passada') return {ini: add(seg, -7), fim: add(seg, -1), nome: 'Semana passada'};
+    return null;
+  }
+  const rotulo = (f) => { const r = f.ini === f.fim ? ddmm(f.ini) : ddmm(f.ini) + ' a ' + ddmm(f.fim); return f.nome ? f.nome + ' (' + r + ')' : r; };
+  const sel = document.querySelector('#sel-faixa'), box = document.querySelector('#faixa-datas');
+  const ei = document.querySelector('#faixa-ini'), ef = document.querySelector('#faixa-fim'), ok = document.querySelector('#faixa-ok');
+  const aviso = document.querySelector('#faixa-aviso');
+  if (ei) { ei.min = D0.periodo_inicio; ei.max = D0.periodo_fim; }
+  if (ef) { ef.min = D0.periodo_inicio; ef.max = D0.periodo_fim; }
+  function datasDigitadas() {
+    const a = ei.value, b = ef.value;
+    const bom = valida(a) && valida(b) && a <= b;
+    ei.className = bom || !a ? '' : 'sf-ruim'; ef.className = bom || !b ? '' : 'sf-ruim';
+    return bom ? {ini: a, fim: b, nome: ''} : null;
+  }
+  function aplicarFaixa(f) {
+    window.SF_FAIXA = f ? {ini: f.ini, fim: f.fim, rotulo: rotulo(f)} : null;
+    render();
+  }
+  if (sel) sel.addEventListener('change', () => {
+    const v = sel.value;
+    if (box) box.hidden = v !== 'pers';
+    if (v === 'pers') {
+      if (!ei.value && !ef.value) { const f = faixaDe('passada'); ei.value = f.ini < D0.periodo_inicio ? D0.periodo_inicio : f.ini; ef.value = f.fim < D0.periodo_inicio ? D0.periodo_inicio : f.fim; }
+      const f = datasDigitadas(); if (f) aplicarFaixa(f);
+      return;
+    }
+    aplicarFaixa(v === 'mes' ? null : faixaDe(v));
+  });
+  if (ok) ok.addEventListener('click', () => { const f = datasDigitadas(); if (f) aplicarFaixa(f); else (ei.value ? ef : ei).focus(); });
+  [ei, ef].forEach((x) => x && x.addEventListener('change', datasDigitadas));
+
+  // ---------- Desenho ----------
+  function limparRotulos(D) {
+    (D.funis || []).forEach((f) => ['relatorio_metrics', 'relatorio_metrics_geral'].forEach((k) => {
+      if (Array.isArray(f.dados && f.dados[k])) f.dados[k].forEach((m) => { if (typeof m[1] === 'string') m[1] = m[1].replace(/\s*\((c\/ valor|grátis)\)/, ''); });
+    }));
+    ['relatorio_metrics', 'relatorio_metrics_geral'].forEach((k) => {
+      if (Array.isArray(D[k])) D[k].forEach((m) => { if (typeof m[1] === 'string') m[1] = m[1].replace(/\s*\((c\/ valor|grátis)\)/, ''); });
+    });
+  }
+  function render() {
+    const F = window.SF_FAIXA;
+    let D = JSON.parse(JSON.stringify(D0));
+    limparRotulos(D);
+    const fora = !!F && (F.fim < D.periodo_inicio || F.ini > D.periodo_fim);
+    if (F && !fora && window.SFfiltrar) { try { D = window.SFfiltrar(D, F.ini, F.fim); } catch (e) { console.error(e); } }
+    wrap.innerHTML = SHELL;
+    try { window.sfRender(D); } catch (e) { console.error(e); }
+    const geral = wrap.querySelector('#geral-container'), funis = wrap.querySelector('#funis-container');
+    if (fora) {
+      const msg = '<div class="card" data-pag="' + partes.map((p) => p[0]).join(' ') + '"><h2>Período fora deste mês</h2><p style="color:var(--text-dim)">Esta página mostra ' + D.mes_label + '. Para outros meses, use o Histórico ou o Período personalizado no topo.</p></div>';
+      if (geral) geral.innerHTML = msg;
+      if (funis) funis.innerHTML = '';
+    }
+    if (F && !fora) wrap.querySelectorAll('.dia-badge').forEach((x) => { x.textContent = '— ' + F.rotulo; });
+    if (geral) geral.setAttribute('data-pag', 'geral');
+    const secs = wrap.querySelectorAll('#funis-container > section');
+    if (!fora) (D.funis || []).forEach((f, i) => { if (secs[i]) secs[i].setAttribute('data-pag', f.sufixo); });
+    // Time de agendamento (SDRs) também na visão geral, logo abaixo do Placar
+    const agIn = wrap.querySelector('#card-agendadores-inbound'), plG = wrap.querySelector('#card-placar-geral');
+    if (!fora && agIn && plG) {
+      const ag = agIn.cloneNode(true);
+      ag.id = 'card-agendadores-geral';
+      ag.querySelectorAll('[id]').forEach((x) => { x.id = x.id.replace(/-inbound$/, '-geral'); });
+      const h2 = ag.querySelector('h2');
+      if (h2 && h2.firstChild && h2.firstChild.nodeType === 3) h2.firstChild.textContent = 'Time de agendamento (SDRs) ';
+      plG.after(ag);
+    }
+    const st = wrap.querySelector('#subtitle');
+    if (st && F) st.textContent += ' · vendo ' + F.rotulo;
+    if (aviso) aviso.textContent = F ? 'Mostrando ' + F.rotulo + '. Metas aparecem proporcionais ao período; leads qualificados e agendados só no mês inteiro.' : '';
+    aplicarPag();
+  }
+  window.SFrender = render;
+  window.addEventListener('beforeprint', () => { if (window.__sfBeforePrint) window.__sfBeforePrint(); });
+  render();
+})();

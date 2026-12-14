@@ -1,25 +1,38 @@
-// Protege resumo.html, /insights/* e /reunioes/* com uma senha simples (HTTP
-// Basic Auth) — o resto do painel continua aberto, sem login. A senha fica
-// numa variável de ambiente "Secret" do projeto Cloudflare Pages
-// (RESUMO_SENHA, Settings > Variables and secrets), nunca no código.
-const PROTEGIDO = [/^\/resumo(\.html)?$/, /^\/insights\//, /^\/reunioes\//];
+// Senhas simples (HTTP Basic Auth), guardadas como "Secret" no projeto Cloudflare
+// Pages (Settings > Variables and secrets), nunca no código:
+//  - RESUMO_SENHA: resumo.html, /insights/* e /reunioes/* (só a senha do resumo abre);
+//  - PAINEL_SENHA: todo o resto do painel. Também abre com a senha do resumo.
+//    Enquanto PAINEL_SENHA não existir no Cloudflare, o painel continua aberto como antes.
+const RESUMO = [/^\/resumo(\.html)?$/, /^\/insights\//, /^\/reunioes\//];
+
+function senhaDigitada(request) {
+  const cabecalho = request.headers.get('Authorization') || '';
+  if (!cabecalho.startsWith('Basic ')) return null;
+  try {
+    const decodificado = atob(cabecalho.slice(6));
+    return decodificado.slice(decodificado.indexOf(':') + 1);
+  } catch (e) {
+    return null; // credencial malformada
+  }
+}
+
+function pedeSenha(texto, realm) {
+  return new Response(texto, {
+    status: 401,
+    headers: { 'WWW-Authenticate': `Basic realm="${realm}"` },
+  });
+}
 
 export async function onRequest({ request, next, env }) {
   const url = new URL(request.url);
-  if (!PROTEGIDO.some((re) => re.test(url.pathname))) return next();
+  const senha = senhaDigitada(request);
 
-  const cabecalho = request.headers.get('Authorization') || '';
-  if (cabecalho.startsWith('Basic ') && env.RESUMO_SENHA) {
-    try {
-      const decodificado = atob(cabecalho.slice(6));
-      const senha = decodificado.slice(decodificado.indexOf(':') + 1);
-      if (senha === env.RESUMO_SENHA) return next();
-    } catch (e) {
-      // credencial malformada — cai no 401 abaixo
-    }
+  if (RESUMO.some((re) => re.test(url.pathname))) {
+    if (env.RESUMO_SENHA && senha === env.RESUMO_SENHA) return next();
+    return pedeSenha('Acesso restrito ao Resumo executivo.', 'Resumo executivo');
   }
-  return new Response('Acesso restrito ao Resumo executivo.', {
-    status: 401,
-    headers: { 'WWW-Authenticate': 'Basic realm="Resumo executivo"' },
-  });
+
+  if (!env.PAINEL_SENHA) return next();
+  if (senha !== null && (senha === env.PAINEL_SENHA || (env.RESUMO_SENHA && senha === env.RESUMO_SENHA))) return next();
+  return pedeSenha('Acesso restrito ao painel do time.', 'Painel Studio Fiscal');
 }

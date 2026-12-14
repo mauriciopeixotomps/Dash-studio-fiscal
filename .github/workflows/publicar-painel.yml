@@ -31,6 +31,7 @@ jobs:
         run: |
           node scripts/aplicar-ajustes.js .
           node scripts/publicar-site.js .
+          node scripts/painel-v2.js .
 
       - name: Commit, se algo mudou
         run: |
@@ -45,6 +46,7 @@ jobs:
             git reset --hard origin/main
             node scripts/aplicar-ajustes.js .
             node scripts/publicar-site.js .
+            node scripts/painel-v2.js .
             if [ -z "$(git status --porcelain -- '*.html' reunioes insights)" ]; then echo "Já estava ajustado."; exit 0; fi
             git add -A -- '*.html' reunioes/index.json insights
             git commit -m "Ajustes do painel: botão, reuniões e correções do resumo"

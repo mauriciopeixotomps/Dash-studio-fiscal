@@ -52,6 +52,8 @@ jobs:
           # functions/ (Pages Functions — protege resumo.html/insights/reunioes com
           # senha, ver functions/_middleware.js) precisa ir junto, na raiz do deploy.
           cp -r functions _site/functions
+          # painel v2 (menu Ver, período no topo etc.), caso a página tenha vindo do robô sem ele
+          node scripts/painel-v2.js _site
 
       - name: Deploy no Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

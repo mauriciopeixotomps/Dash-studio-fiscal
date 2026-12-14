@@ -1,0 +1,20 @@
+<nav class="sf-nav" id="sf-nav">
+  <label for="sel-pag">Ver</label>
+  <select id="sel-pag" aria-label="Parte do painel"></select>
+  <label for="sel-faixa">Período</label>
+  <select id="sel-faixa" aria-label="Período dos números">
+    <option value="mes">Mês inteiro</option>
+    <option value="hoje">Hoje</option>
+    <option value="ontem">Ontem</option>
+    <option value="esta">Esta semana</option>
+    <option value="passada">Semana passada</option>
+    <option value="pers">Personalizado</option>
+  </select>
+  <span class="sf-datas" id="faixa-datas" hidden>
+    <input type="date" id="faixa-ini" aria-label="Primeiro dia do período">
+    <span class="sf-a">a</span>
+    <input type="date" id="faixa-fim" aria-label="Último dia do período">
+    <button type="button" class="sf-btn" id="faixa-ok">Ver período</button>
+  </span>
+  <span class="sf-aviso" id="faixa-aviso"></span>
+</nav>
