@@ -150,6 +150,8 @@
     <div class="scoreboard" id="soma"></div>
     <table><thead><tr><th>Closer</th><th class="n">Franquias</th><th class="n">Caixa</th><th class="n">UPs</th><th class="n">Variável de UPs</th><th>Falta para a próxima UP</th><th class="n">Parcerias</th><th class="n">1º job</th><th class="n">Total estimado</th></tr></thead><tbody id="tab-escada"></tbody></table>
     <p class="sub" id="gerente" style="margin-top:12px"></p>
+    <h2 style="margin-top:22px">SDRs <span class="hint" id="sdr-txt"></span></h2>
+    <table><thead><tr><th>SDR</th><th class="n">Leads recebidos</th><th class="n">CC1 agendadas</th><th class="n">CC1 realizadas</th><th class="n">UP</th><th class="n">Variável</th><th>Falta para a UP</th></tr></thead><tbody id="tab-sdr"></tbody></table>
     <div id="proposta-box" hidden>
       <h2 style="margin-top:22px">Proposta de OTE em análise <span class="hint">— ainda não aprovada</span></h2>
       <table><thead><tr><th>Closer</th><th class="n">Venda em franquias</th><th class="n">Meta de venda</th><th class="n">% da meta</th><th class="n">Variável proposta</th><th class="n">Total com parcerias</th></tr></thead><tbody id="tab-proposta"></tbody></table>
@@ -330,6 +332,10 @@
         <label>Caixa por UP (R$)<input type="number" step="1" name="gerente_caixa_up"></label>
         <label>R$ por UP paga<input type="number" step="1" name="gerente_valor_up"></label>
         <label>Paga a partir da UP nº<input type="number" step="1" name="gerente_a_partir"></label>
+        <h3>SDR (qualificador): 1 UP com as duas conversões</h3>
+        <label>% mínimo de leads recebidos em CC1 agendada<input type="number" step="1" name="sdr_pct_agendamento"></label>
+        <label>% mínimo de CC1 agendadas em realizada<input type="number" step="1" name="sdr_pct_realizada"></label>
+        <label>R$ da UP<input type="number" step="1" name="sdr_valor"></label>
         <h3>Parcerias</h3>
         <label>Parcerias contam a partir de (dia)<input type="date" name="parceria_desde"></label>
         <label>R$ por contrato de parceria<input type="number" step="1" name="parceria_valor"></label>
@@ -1264,6 +1270,49 @@ window.UMaUM = (function () {
     Object.values(marcas).forEach((m) => { if (m.mes) s.add(m.mes); if (m.job_mes) s.add(m.job_mes); });
     return Array.from(s).filter((m) => m >= '2026-01').sort().reverse();
   }
+  // SDRs: números da página do mês, a mesma do painel (leads recebidos, agendadas, realizadas)
+  const MESES_PT = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const sdrCache = {};
+  async function sdrsDoMes(mes) {
+    if (sdrCache[mes]) return sdrCache[mes];
+    const nome = MESES_PT[Number(mes.slice(5, 7)) - 1] + '-' + mes.slice(0, 4) + '.html';
+    let lista = [];
+    try {
+      const r = await fetch(nome, {cache: 'no-store'});
+      if (r.ok) {
+        const m = (await r.text()).match(/const D = (\{[\s\S]*?\});\s*\n/);
+        if (m) {
+          const d = JSON.parse(m[1]);
+          lista = d.agendadores || [];
+          if (!lista.length) for (const f of (d.funis || [])) if (f.dados && (f.dados.agendadores || []).length) { lista = f.dados.agendadores; break; }
+        }
+      }
+    } catch (e) { lista = null; }
+    sdrCache[mes] = lista;
+    return lista;
+  }
+  async function desenharSdr(mes, vig) {
+    const tb = document.getElementById('tab-sdr');
+    const num = (k, d) => (R[k] === '' || R[k] === undefined || R[k] === null || isNaN(Number(R[k]))) ? d : Number(R[k]);
+    const pa = num('sdr_pct_agendamento', 0) / 100, pr = num('sdr_pct_realizada', 0) / 100, v = num('sdr_valor', 0);
+    document.getElementById('sdr-txt').textContent = pa && pr ? '— 1 UP com ' + Math.round(pa * 100) + '% de agendamento e ' + Math.round(pr * 100) + '% de realização' : '— falta cadastrar a regra';
+    tb.innerHTML = '<tr><td colspan="7" class="dim">Carregando…</td></tr>';
+    const lista = await sdrsDoMes(mes);
+    if (mes !== mesSel) return;
+    if (lista === null) { tb.innerHTML = '<tr><td colspan="7" class="dim">Não consegui abrir a página do mês.</td></tr>'; return; }
+    const ls = lista.filter((a) => (a.leads_recebidos || 0) > 0 || (a.agendamentos || 0) > 0);
+    if (!ls.length) { tb.innerHTML = '<tr><td colspan="7" class="dim">Sem SDRs neste mês.</td></tr>'; return; }
+    tb.innerHTML = ls.map((a) => {
+      const L = a.leads_recebidos || 0, A = a.agendamentos || 0, Re = a.realizadas || 0;
+      const metaA = Math.ceil(pa * L), metaR = Math.ceil(pr * Math.max(A, metaA));
+      const ok = vig && pa && pr && L > 0 && A >= metaA && A > 0 && Re / A >= pr;
+      const fA = Math.max(0, metaA - A), fR = Math.max(0, metaR - Re);
+      const falta = ok ? '—' : [fA ? fA + ' agendamentos' : '', fR ? fR + ' realizadas' : ''].filter(Boolean).join(' + ') || '—';
+      const pct = (x, y) => y ? ' (' + Math.round(100 * x / y) + '%)' : '';
+      return '<tr><td>' + esc(a.nome) + '</td><td class="n">' + L + '</td><td class="n">' + A + pct(A, L) + '</td><td class="n">' + Re + pct(Re, A) +
+        '</td><td class="n">' + (vig ? (ok ? 1 : 0) : '—') + '</td><td class="n ' + (ok ? 'good' : '') + '">' + (vig ? reais(ok ? v : 0) : 'regra anterior') + '</td><td>' + (vig ? falta : '—') + '</td></tr>';
+    }).join('');
+  }
   function desenharEscada() {
     const sel = document.getElementById('sel-mes');
     const ms = meses();
@@ -1307,6 +1356,7 @@ window.UMaUM = (function () {
         '</td><td>' + faltaTxt(u) + '</td><td class="n">—</td><td class="n">' + jobsG + ' = ' + reais(vGer * jobsG) + '</td><td class="n ' + (u.variavel + vGer * jobsG > 0 ? 'good' : '') + '">' + reais(u.variavel + vGer * jobsG) + '</td></tr>');
     }
     document.getElementById('tab-escada').innerHTML = linhas.join('') || '<tr><td colspan="9" class="dim">Sem closers.</td></tr>';
+    desenharSdr(mesSel, vig);
     document.getElementById('proposta-box').hidden = !temProposta();
     document.getElementById('tab-proposta').innerHTML = prop.join('');
     const contr = ps.filter((p) => p.mes === mesSel && p.conta).length, jobs = ps.filter((p) => p.job && p.job_mes === mesSel).length;
