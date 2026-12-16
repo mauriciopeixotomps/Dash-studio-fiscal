@@ -2587,12 +2587,37 @@ window.SFritmoSDR = function (wrap, D0) {
       if (Array.isArray(D[k])) D[k].forEach((m) => { if (typeof m[1] === 'string') m[1] = m[1].replace(/\s*\((c\/ valor|grátis)\)/, ''); });
     });
   }
+  function copiaParaGeral(orig, novoId) {
+    const c = orig.cloneNode(true);
+    c.id = novoId;
+    c.removeAttribute('data-pag');
+    c.querySelectorAll('[id]').forEach((x) => { x.id = x.id.replace(/-inbound$/, '-geral'); });
+    const h2 = c.querySelector('h2');
+    if (h2 && h2.firstChild && h2.firstChild.nodeType === 3) h2.firstChild.textContent = h2.firstChild.textContent.replace(/\s*$/, '') + ' (Inbound) ';
+    return c;
+  }
+  const graficosGeral = [];
+  function redesenharGraficos(box) {
+    if (!window.Chart) return;
+    box.querySelectorAll('canvas').forEach((cv) => {
+      const orig = document.getElementById(cv.id.replace(/-geral$/, '-inbound'));
+      const ch = orig && window.Chart.getChart(orig);
+      if (!ch) return;
+      const novo = document.createElement('canvas');
+      novo.id = cv.id;
+      cv.replaceWith(novo);
+      try {
+        graficosGeral.push(new window.Chart(novo, { type: ch.config.type, data: ch.config.data, options: ch.config.options, plugins: ch.config.plugins }));
+      } catch (e) { console.error(e); }
+    });
+  }
   function render() {
     const F = window.SF_FAIXA;
     let D = JSON.parse(JSON.stringify(D0));
     limparRotulos(D);
     const fora = !!F && (F.fim < D.periodo_inicio || F.ini > D.periodo_fim);
     if (F && !fora && window.SFfiltrar) { try { D = window.SFfiltrar(D, F.ini, F.fim); } catch (e) { console.error(e); } }
+    graficosGeral.splice(0).forEach((g) => { try { g.destroy(); } catch (e) {} });
     wrap.innerHTML = SHELL;
     try { window.sfRender(D); } catch (e) { console.error(e); }
     const geral = wrap.querySelector('#geral-container'), funis = wrap.querySelector('#funis-container');
@@ -2619,13 +2644,32 @@ window.SFritmoSDR = function (wrap, D0) {
     if (!fora && plG && window.SFritmoSDR) {
       try { const rs = window.SFritmoSDR(wrap, D0); if (rs) plG.after(rs); } catch (e) { console.error(e); }
     }
+    // Ritmo por indicador e Mapa de calor do Inbound também na visão geral (16/12/2026):
+    // cópia dos quadros do funil Inbound, com os gráficos redesenhados na cópia.
+    if (!fora && plG) {
+      const ondeRitmo = wrap.querySelector('#card-agendadores-geral') || plG;
+      const ritIn = wrap.querySelector('#card-ritmo-inbound');
+      if (ritIn) {
+        const rc = copiaParaGeral(ritIn, 'card-ritmo-geral');
+        ondeRitmo.after(rc);
+        redesenharGraficos(rc);
+      }
+      const hmIn = wrap.querySelector('#heatmap-cc1-inbound');
+      const hmCard = hmIn && hmIn.closest('.card');
+      const geralBox = wrap.querySelector('#geral-container');
+      if (hmCard && geralBox) {
+        const hc = copiaParaGeral(hmCard, 'card-heatmap-geral');
+        hc.style.removeProperty('flex');
+        geralBox.appendChild(hc);
+      }
+    }
     const st = wrap.querySelector('#subtitle');
     if (st && F) st.textContent += ' · vendo ' + F.rotulo;
     if (aviso) aviso.textContent = F ? 'Mostrando ' + F.rotulo + '. Metas aparecem proporcionais ao período; leads qualificados e agendados só no mês inteiro.' : '';
     aplicarPag();
   }
   window.SFrender = render;
-  window.addEventListener('beforeprint', () => { if (window.__sfBeforePrint) window.__sfBeforePrint(); });
+  window.addEventListener('beforeprint', () => { if (window.__sfBeforePrint) window.__sfBeforePrint(); graficosGeral.forEach((g) => g.resize()); });
   render();
 })();
 
