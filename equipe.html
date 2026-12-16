@@ -148,7 +148,7 @@
     <div class="ctl"><label>Mês<select id="sel-mes"></select></label></div>
     <h3 class="sub" style="margin-bottom:8px">Comissão de parceiros no mês</h3>
     <div class="scoreboard" id="soma"></div>
-    <table><thead><tr><th>Closer</th><th class="n">Franquias</th><th class="n">Variável de franquias</th><th>Falta para a próxima faixa</th><th class="n">Parcerias</th><th class="n">1º job</th><th class="n">Total estimado</th></tr></thead><tbody id="tab-escada"></tbody></table>
+    <table><thead><tr><th>Closer</th><th class="n">Franquias</th><th class="n">Caixa</th><th class="n">UPs</th><th class="n">Variável de UPs</th><th>Falta para a próxima UP</th><th class="n">Parcerias</th><th class="n">1º job</th><th class="n">Total estimado</th></tr></thead><tbody id="tab-escada"></tbody></table>
     <p class="sub" id="gerente" style="margin-top:12px"></p>
     <div id="proposta-box" hidden>
       <h2 style="margin-top:22px">Proposta de OTE em análise <span class="hint">— ainda não aprovada</span></h2>
@@ -313,12 +313,23 @@
       <form class="regras" id="form-regras">
         <h3>Regra em vigor</h3>
         <label>Em vigor desde (mês)<input type="month" name="vigente_desde"></label>
+        <label>Fonte das regras<input type="text" name="fonte"></label>
         <label>Franquia: valor mínimo do contrato (R$)<input type="number" step="1" name="franquia_min"></label>
-        <label>Inbound: R$ por UP<input type="number" step="1" name="inbound_valor_up"></label>
-        <label>Inbound: UP a partir da franquia nº<input type="number" step="1" name="inbound_a_partir"></label>
-        <label>Outbound: R$ por franquia<input type="number" step="1" name="outbound_valor"></label>
         <label>Closers de outbound (nomes, separados por vírgula)<input type="text" name="closers_outbound"></label>
         <label>Fora da escada (nomes, separados por vírgula)<input type="text" name="closers_fora"></label>
+        <h3>Closer inbound: 1 UP = 1 franquia + caixa</h3>
+        <label>Caixa por UP (R$)<input type="number" step="1" name="inbound_caixa_up"></label>
+        <label>R$ por UP paga<input type="number" step="1" name="inbound_valor_up"></label>
+        <label>Paga a partir da UP nº<input type="number" step="1" name="inbound_a_partir"></label>
+        <h3>Closer outbound: 1 UP = 1 franquia + caixa</h3>
+        <label>Caixa por UP (R$)<input type="number" step="1" name="outbound_caixa_up"></label>
+        <label>R$ por UP paga<input type="number" step="1" name="outbound_valor_up"></label>
+        <label>Paga a partir da UP nº<input type="number" step="1" name="outbound_a_partir"></label>
+        <h3>Gerente de expansão: UP do time</h3>
+        <label>Franquias por UP<input type="number" step="1" name="gerente_franquias_up"></label>
+        <label>Caixa por UP (R$)<input type="number" step="1" name="gerente_caixa_up"></label>
+        <label>R$ por UP paga<input type="number" step="1" name="gerente_valor_up"></label>
+        <label>Paga a partir da UP nº<input type="number" step="1" name="gerente_a_partir"></label>
         <h3>Parcerias</h3>
         <label>Parcerias contam a partir de (dia)<input type="date" name="parceria_desde"></label>
         <label>R$ por contrato de parceria<input type="number" step="1" name="parceria_valor"></label>
@@ -1227,9 +1238,17 @@ window.UMaUM = (function () {
   // ---------- Escada ----------
   function franquiasDoMes(closerId, mes) {
     const min = Number(R.franquia_min) || 0;
-    const fs = (D.ganhos || []).filter((g) => g.closer_id === closerId && g.ganho.slice(0, 7) === mes && g.valor >= min && !/parceria/i.test(g.titulo));
-    return {n: fs.length, venda: fs.reduce((t, g) => t + g.valor, 0)};
+    const fs = (D.ganhos || []).filter((g) => (closerId === null || g.closer_id === closerId) && g.ganho.slice(0, 7) === mes && g.valor >= min && !/parceria/i.test(g.titulo));
+    return {n: fs.length, venda: fs.reduce((t, g) => t + g.valor, 0), caixa: fs.reduce((t, g) => t + (Number(g.caixa) || 0), 0)};
   }
+  // UP: franquias e caixa ao mesmo tempo (Circulares 002/2026 e 013/2026)
+  function ups(f, porUp, caixaUp, valorUp, aPartir) {
+    const n = Math.min(Math.floor(f.n / porUp), caixaUp > 0 ? Math.floor(f.caixa / caixaUp) : 0);
+    const variavel = n >= aPartir ? valorUp * (n - aPartir + 1) : 0;
+    const prox = Math.max(n + 1, aPartir);
+    return {n, variavel, faltaF: Math.max(0, prox * porUp - f.n), faltaC: Math.max(0, prox * caixaUp - f.caixa)};
+  }
+  const faltaTxt = (u) => [u.faltaF ? u.faltaF + (u.faltaF === 1 ? ' franquia' : ' franquias') : '', u.faltaC ? reais(u.faltaC) + ' de caixa' : ''].filter(Boolean).join(' + ') || '—';
   function fator(p) {
     const piso = Number(R.piso), a1 = Number(R.ac1), a2 = Number(R.ac2), a3 = Number(R.ac3);
     if (p < piso) return 0;
@@ -1254,20 +1273,22 @@ window.UMaUM = (function () {
     const ps = parceiros();
     const vig = mesSel >= (R.vigente_desde || '9999');
     const out = lista(R.closers_outbound), fora = lista(R.closers_fora);
-    const vUp = Number(R.inbound_valor_up) || 0, aPartir = Number(R.inbound_a_partir) || 1, vOut = Number(R.outbound_valor) || 0;
-    const vParc = Number(R.parceria_valor) || 0, vJob = Number(R.job_closer) || 0, vGer = Number(R.job_gerente) || 0;
-    document.getElementById('regra-txt').textContent = vig ? '— regra em vigor' : '— antes da regra em vigor';
+    const num = (k, d) => (R[k] === '' || R[k] === undefined || R[k] === null || isNaN(Number(R[k]))) ? d : Number(R[k]);
+    const vParc = num('parceria_valor', 0), vJob = num('job_closer', 0), vGer = num('job_gerente', 0);
+    document.getElementById('regra-txt').textContent = vig ? '— ' + (R.fonte || 'regra em vigor') : '— antes da regra em vigor';
     const linhas = [], prop = [];
-    (D.closers || []).filter((c) => !temNome(fora, c.nome)).forEach((c) => {
+    const fil = (D.closers || []).filter((c) => !temNome(fora, c.nome));
+    fil.forEach((c) => {
       const outb = temNome(out, c.nome);
       const f = franquiasDoMes(c.id, mesSel);
+      const pre = outb ? 'outbound_' : 'inbound_';
+      const u = ups(f, 1, num(pre + 'caixa_up', 0), num(pre + 'valor_up', 0), num(pre + 'a_partir', 1));
       const nParc = ps.filter((p) => p.closer === c.nome && p.mes === mesSel && p.conta).length;
       const nJob = ps.filter((p) => p.closer === c.nome && p.job && p.job_mes === mesSel).length;
-      const varAtual = vig ? (outb ? vOut * f.n : (f.n >= aPartir ? vUp * (f.n - aPartir + 1) : 0)) : null;
-      const falta = vig ? (outb ? 1 : (f.n < aPartir ? aPartir - f.n : 1)) : null;
       const extra = vParc * nParc + vJob * nJob;
-      linhas.push('<tr><td>' + esc(c.nome) + (outb ? ' <span class="dim">(outbound)</span>' : '') + '</td><td class="n">' + f.n + '</td><td class="n">' + (varAtual === null ? 'regra anterior' : reais(varAtual)) + '</td><td>' +
-        (falta === null ? '—' : falta + (falta === 1 ? ' franquia' : ' franquias')) + '</td><td class="n">' + nParc + ' = ' + reais(vParc * nParc) + '</td><td class="n">' + nJob + ' = ' + reais(vJob * nJob) +
+      const varAtual = vig ? u.variavel : null;
+      linhas.push('<tr><td>' + esc(c.nome) + (outb ? ' <span class="dim">(outbound)</span>' : '') + '</td><td class="n">' + f.n + '</td><td class="n">' + reais(f.caixa) + '</td><td class="n">' + (vig ? u.n : '—') +
+        '</td><td class="n">' + (varAtual === null ? 'regra anterior' : reais(varAtual)) + '</td><td>' + (vig ? faltaTxt(u) : '—') + '</td><td class="n">' + nParc + ' = ' + reais(vParc * nParc) + '</td><td class="n">' + nJob + ' = ' + reais(vJob * nJob) +
         '</td><td class="n ' + ((varAtual || 0) + extra > 0 ? 'good' : '') + '">' + (varAtual === null ? '—' : reais(varAtual + extra)) + '</td></tr>');
       if (temProposta()) {
         const meta = Number(outb ? R.meta_outbound : R.meta_inbound), vm = Number(outb ? R.var_outbound : R.var_inbound);
@@ -1276,7 +1297,16 @@ window.UMaUM = (function () {
           '</td><td class="n">' + reais(vp) + '</td><td class="n">' + reais(vp + extra) + '</td></tr>');
       }
     });
-    document.getElementById('tab-escada').innerHTML = linhas.join('') || '<tr><td colspan="7" class="dim">Sem closers.</td></tr>';
+    // Gerente: UP do time (soma das franquias e do caixa dos closers da escada)
+    if (vig && num('gerente_franquias_up', 0) > 0) {
+      const t = {n: 0, venda: 0, caixa: 0};
+      fil.forEach((c) => { const f = franquiasDoMes(c.id, mesSel); t.n += f.n; t.venda += f.venda; t.caixa += f.caixa; });
+      const u = ups(t, num('gerente_franquias_up', 1), num('gerente_caixa_up', 0), num('gerente_valor_up', 0), num('gerente_a_partir', 1));
+      const jobsG = ps.filter((p) => p.job && p.job_mes === mesSel).length;
+      linhas.push('<tr class="tot"><td>Gerente de expansão (time)</td><td class="n">' + t.n + '</td><td class="n">' + reais(t.caixa) + '</td><td class="n">' + u.n + '</td><td class="n">' + reais(u.variavel) +
+        '</td><td>' + faltaTxt(u) + '</td><td class="n">—</td><td class="n">' + jobsG + ' = ' + reais(vGer * jobsG) + '</td><td class="n ' + (u.variavel + vGer * jobsG > 0 ? 'good' : '') + '">' + reais(u.variavel + vGer * jobsG) + '</td></tr>');
+    }
+    document.getElementById('tab-escada').innerHTML = linhas.join('') || '<tr><td colspan="9" class="dim">Sem closers.</td></tr>';
     document.getElementById('proposta-box').hidden = !temProposta();
     document.getElementById('tab-proposta').innerHTML = prop.join('');
     const contr = ps.filter((p) => p.mes === mesSel && p.conta).length, jobs = ps.filter((p) => p.job && p.job_mes === mesSel).length;
