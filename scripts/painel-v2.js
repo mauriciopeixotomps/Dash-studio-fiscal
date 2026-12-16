@@ -6,6 +6,7 @@
 //  - menu "Ver" no topo para abrir uma parte de cada vez (visão geral ou um funil);
 //  - período no topo (hoje, ontem, esta semana, semana passada ou datas) que recorta a página;
 //  - tabela "Time de agendamento (SDRs)" também na visão geral;
+//  - quadro "Ritmo da meta dos SDRs" na visão geral (16/12/2026);
 //  - sem o card do treinamento de dezembro;
 //  - relatório por closer sem "(c/ valor)" e "(grátis)" nos títulos;
 //  - tabelas sem rolagem lateral;
@@ -20,8 +21,22 @@ const PAGINAS = fs.existsSync(site) ? fs.readdirSync(site).filter((f) => f.endsW
 const dir = path.join(__dirname, 'painel-v2');
 const ler = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
 
+// Páginas que já tinham o painel v2 antes de 16/12/2026: acrescenta o quadro
+// "Ritmo da meta dos SDRs" (script, estilo e o runtime novo que o chama).
+function atualizarRitmo(html) {
+  if (html.includes('window.SFritmoSDR')) return null;
+  const tag = '<script id="painel-v2">';
+  const i = html.indexOf(tag);
+  const j = i < 0 ? -1 : html.indexOf('</script>', i);
+  const e = html.indexOf('</style>');
+  if (i < 0 || j < 0 || e < 0) return null;
+  let s = html.slice(0, i) + '<script>\n' + ler('ritmo-sdr.js') + '\n</script>\n' + tag + '\n' + ler('runtime.js') + '\n' + html.slice(j);
+  s = s.slice(0, e) + '\n' + ler('ritmo-sdr.css') + s.slice(e);
+  return s;
+}
+
 function aplicar(html) {
-  if (html.includes('id="painel-v2"')) return null; // já aplicado
+  if (html.includes('id="painel-v2"')) return atualizarRitmo(html); // já aplicado: só acrescenta o ritmo dos SDRs
   let s = html;
   const troca = (a, b, n = 1) => {
     const k = s.split(a).length - 1;
@@ -54,11 +69,11 @@ function aplicar(html) {
   // 4. estilo, menu e código do painel v2
   const fimEstilo = s.indexOf('</style>');
   if (fimEstilo < 0) throw new Error('</style> não encontrado');
-  s = s.slice(0, fimEstilo) + '\n' + ler('estilo.css') + s.slice(fimEstilo);
+  s = s.slice(0, fimEstilo) + '\n' + ler('estilo.css') + '\n' + ler('ritmo-sdr.css') + s.slice(fimEstilo);
   troca('<body>\n<div class="wrap">', '<body>\n' + ler('nav.html') + '<div class="wrap">');
   const fimBody = s.lastIndexOf('</body>');
   if (fimBody < 0) throw new Error('</body> não encontrado');
-  s = s.slice(0, fimBody) + '<script>\n' + ler('filtrar.js') + '\n</script>\n<script id="painel-v2">\n' + ler('runtime.js') + '\n</script>\n' + s.slice(fimBody);
+  s = s.slice(0, fimBody) + '<script>\n' + ler('filtrar.js') + '\n</script>\n<script>\n' + ler('ritmo-sdr.js') + '\n</script>\n<script id="painel-v2">\n' + ler('runtime.js') + '\n</script>\n' + s.slice(fimBody);
   return s;
 }
 

@@ -118,6 +118,10 @@
       if (h2 && h2.firstChild && h2.firstChild.nodeType === 3) h2.firstChild.textContent = 'Time de agendamento (SDRs) ';
       plG.after(ag);
     }
+    // Ritmo da meta dos SDRs (mês inteiro, não muda com o período escolhido), logo abaixo do Placar
+    if (!fora && plG && window.SFritmoSDR) {
+      try { const rs = window.SFritmoSDR(wrap, D0); if (rs) plG.after(rs); } catch (e) { console.error(e); }
+    }
     const st = wrap.querySelector('#subtitle');
     if (st && F) st.textContent += ' · vendo ' + F.rotulo;
     if (aviso) aviso.textContent = F ? 'Mostrando ' + F.rotulo + '. Metas aparecem proporcionais ao período; leads qualificados e agendados só no mês inteiro.' : '';
