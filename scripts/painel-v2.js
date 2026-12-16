@@ -24,7 +24,7 @@ const ler = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
 // Páginas que já tinham o painel v2 antes de 16/12/2026: acrescenta o quadro
 // "Ritmo da meta dos SDRs" (script, estilo e o runtime novo que o chama).
 function atualizarRitmo(html) {
-  if (html.includes('window.SFritmoSDR')) return null;
+  if (html.includes('window.SFritmoSDR')) return atualizarRuntime(html);
   const tag = '<script id="painel-v2">';
   const i = html.indexOf(tag);
   const j = i < 0 ? -1 : html.indexOf('</script>', i);
@@ -33,6 +33,17 @@ function atualizarRitmo(html) {
   let s = html.slice(0, i) + '<script>\n' + ler('ritmo-sdr.js') + '\n</script>\n' + tag + '\n' + ler('runtime.js') + '\n' + html.slice(j);
   s = s.slice(0, e) + '\n' + ler('ritmo-sdr.css') + s.slice(e);
   return s;
+}
+
+// Páginas que já têm o painel v2 completo: troca o código do painel v2 pela versão
+// atual de runtime.js, se mudou (ex.: Ritmo por indicador e Mapa de calor na visão geral, 16/12/2026).
+function atualizarRuntime(html) {
+  const tag = '<script id="painel-v2">';
+  const i = html.indexOf(tag);
+  const j = i < 0 ? -1 : html.indexOf('</script>', i);
+  if (i < 0 || j < 0) return null;
+  const novo = html.slice(0, i) + tag + '\n' + ler('runtime.js') + '\n' + html.slice(j);
+  return novo === html ? null : novo;
 }
 
 function aplicar(html) {
