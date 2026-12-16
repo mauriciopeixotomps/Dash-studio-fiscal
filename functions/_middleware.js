@@ -26,6 +26,8 @@ function pedeSenha(texto, realm) {
 
 export async function onRequest({ request, next, env }) {
   const url = new URL(request.url);
+  // Porta do robô: confere o token do GitHub dentro de functions/api/robo, sem senha.
+  if (/^\/api\/robo\//.test(url.pathname)) return next();
   const senha = senhaDigitada(request);
 
   if (RESUMO.some((re) => re.test(url.pathname))) {
