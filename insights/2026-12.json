@@ -1,14 +1,14 @@
 {
-  "atualizado_em": "16/12/2026 13:01",
+  "atualizado_em": "16/12/2026 18:01",
   "autor": "Claude, a partir dos dados do painel",
-  "analise": "Placar de dezembro com 12 de 23 dias úteis passados: 0 franquias pagas, R$ 0 de venda e R$ 0 de caixa de franquia; os 7 contratos fechados no mês são Partners, gratuitos. Pelo painel, o mês não bate a meta de 15: a previsão tem 5 franquias com fechamento até dezembro, 3 delas com data vencida (Iule Miranda, Sergio de Paula e Cyro Neto), e só 2 consistentes, Sandra De Lazari (R$ 45 mil, 70%, fechamento previsto para hoje, 16/12) e Guilherme Carvalho (R$ 93,25 mil, 50%, 28/12), que somam 1,2 franquia ponderada; mesmo com as 5 fechando, faltariam 10. No Inbound, o volume segue acima da média de setembro a novembro (623 leads projetam 1.194,1, contra 1.114; 27 CC1 realizadas projetam 51,8, contra 46,3; 6 CC2 projetam 11,5, contra 10,7), FPQ está na média (9, projetando 17,3) e o no-show está em 46%, acima dos 44,6% de novembro. A quebra está na qualificação, com 38 leads qualificados projetando 72,8, 9% abaixo da média de 80,3, e no agendamento do SDR em 14,3% (35 de 245 leads), contra meta de 30%; e, principalmente, no fechamento: 12 contratos enviados no mês, nenhuma CC3 realizada (média de 3,7 por mês) e nenhuma franquia assinada, contra média de 4,7 franquias pagas por mês.",
+  "analise": "Placar de dezembro com 12 de 23 dias úteis passados: 0 franquias pagas, R$ 0 de venda e R$ 0 de caixa de franquia; os 7 contratos fechados no mês são Partners, gratuitos. Pelo painel, o mês não bate a meta de 15: a previsão tem 5 franquias com fechamento até dezembro, 3 delas com data vencida (Iule Miranda, Sergio de Paula e Cyro Neto), e só 2 consistentes, Sandra De Lazari (R$ 43,6 mil, 70%, 17/12) e Guilherme Carvalho (R$ 93,25 mil, 50%, 28/12), que somam 1,2 franquia ponderada; mesmo com as 5 fechando, faltariam 10. O topo do Inbound não é o problema: 632 leads projetam 1.211,3 no mês, contra média de 1.114 de setembro a novembro; os leads qualificados (42, projetando 80,5) estão na média de 80,3; CC1 (28, projetando 53,7) e FPQ (11, projetando 21,1) estão 16% e 22% acima da média; o no-show está em 45,1%, ante 44,6% em novembro, e o agendamento do SDR em 14,5% (37 de 256 leads), contra meta de 30%. A quebra está no fechamento: 12 contratos enviados no mês, nenhuma CC3 realizada (média de 3,7 por mês, com 1 futura no Inbound) e nenhuma franquia assinada, contra média de 4,7 franquias pagas por mês.",
   "destaques": [
-    "Inbound: 623 leads em 12 dias úteis, ritmo de 1.194,1 no mês, 7% acima da média de 1.114 de setembro a novembro.",
-    "Leads qualificados Inbound: 38 no mês, ritmo de 72,8, 9% abaixo da média de 80,3; agendamento do SDR em 14,3% (35 de 245 leads), contra meta de 30%.",
-    "CC1 Inbound: 27 realizadas e 9 futuras; o ritmo projeta 51,8 no mês, 12% acima da média de 46,3, com no-show de 46%, acima dos 44,6% de novembro.",
-    "Contratos: 12 enviados no mês (7 Inbound, 4 Outbound, 1 Rebarba; 8 de João Pedro Severo e 4 de Fred Garcia) e 7 fechados, todos Partner; nenhuma franquia paga, contra média de 4,7 por mês de setembro a novembro.",
-    "Previsão: 7 negócios abertos com data vencida, 3 franquias (Iule Miranda, Sergio de Paula e Cyro Neto) e 4 Partners; 2 franquias sem valor (Sergio de Paula e Roseanne Thaisy); dos R$ 104,9 mil ponderados em franquias de dezembro, 74% estão em Guilherme Carvalho (44%) e Sandra De Lazari (30%).",
-    "Mídia: as 5 piores campanhas somam 182 leads e nenhuma CC1, sendo 126 só de [CONTADOR]; Outbound, canal em rampa, tem 20 leads, 10 CC1 realizadas com no-show de 44,4% e 4 contratos enviados."
+    "Inbound: 632 leads em 12 dias úteis, ritmo de 1.211,3 no mês, 9% acima da média de 1.114 de setembro a novembro.",
+    "Leads qualificados Inbound: 42 no mês, ritmo de 80,5, na média de 80,3; agendamento do SDR em 14,5% (37 de 256 leads), contra meta de 30%.",
+    "CC1 Inbound: 28 realizadas e 12 futuras, ritmo de 53,7 no mês (16% acima da média de 46,3); FPQ em 11, ritmo de 21,1 (22% acima da média de 17,3); no-show de 45,1%.",
+    "Contratos: 12 enviados no mês (7 Inbound, 4 Outbound, 1 Rebarba; 8 de João Pedro Severo e 4 de Fred Garcia) e 7 fechados, todos Partner; nenhuma CC3 realizada e nenhuma franquia paga, contra média de 4,7 por mês.",
+    "Previsão: 7 negócios abertos com data vencida (3 franquias e 4 Partners); 2 franquias sem valor (Sergio de Paula e Roseanne Thaisy); dos R$ 103,9 mil ponderados em franquias de dezembro, 74% estão em Guilherme Carvalho (45%) e Sandra De Lazari (29%).",
+    "Mídia: as 5 piores campanhas somam 67 leads e nenhuma CC1; Outbound, canal em rampa, tem 22 leads, 10 CC1 realizadas com no-show de 44,4% e 4 contratos enviados."
   ],
   "acoes": [
     {
@@ -17,9 +17,9 @@
       "prazo": "17/12"
     },
     {
-      "acao": "Registrar no CRM o resultado de Sandra De Lazari (PLATINUM, R$ 45 mil, 70%, fechamento previsto para hoje, 16/12): ganho, nova data ou perda",
+      "acao": "Registrar no CRM o resultado de Sandra De Lazari (PLATINUM, R$ 43,6 mil, 70%, fechamento previsto para 17/12): ganho, nova data ou perda",
       "responsavel": "Luciana Issler",
-      "prazo": "17/12"
+      "prazo": "18/12"
     },
     {
       "acao": "Registrar no CRM o resultado dos 4 Partners previstos, todos com data vencida: Adoilson Pereira e Sonia Cristina Santos (11/12), Bernardo Bordignon e Brício Alves Santos Neto (14/12)",
@@ -37,14 +37,14 @@
       "prazo": "17/12"
     },
     {
-      "acao": "Confirmar presença das 11 CC1 futuras (9 Inbound, 1 Outbound, 1 Rebarba) na véspera de cada reunião, dado o no-show de 46% no Inbound e 44,4% no Outbound",
+      "acao": "Confirmar presença das 14 CC1 futuras (12 Inbound, 1 Outbound, 1 Rebarba) na véspera de cada reunião, dado o no-show de 45,1% no Inbound e 44,4% no Outbound",
       "responsavel": "Jonatans Junior e closers",
       "prazo": "contínuo em dezembro"
     }
   ],
   "decisoes_yuri": [
     "Meta de dezembro: manter 15 franquias ou ajustar à média recente (4,7 franquias pagas por mês de setembro a novembro), sabendo que a previsão consistente tem 2 negócios e 1,2 franquia ponderada, com 11 dias úteis restantes.",
-    "Capacidade de agendamento: reforçar o agendamento ou manter a estrutura atual, em que Jonatans Junior agendou 14,3% de 245 leads e Nicolas Fraga, 2,5% de 81 (meta de 30%), com 1.194,1 leads Inbound projetados para dezembro.",
-    "Mídia: cortar as 5 piores campanhas (182 leads somados, nenhuma CC1, sendo 126 de [CONTADOR]) e concentrar verba em [ADVOGADOS] (157 leads, 5 CC1) e [LISTA LAL E-BOOK] [2] (80 leads, 5 CC1), ou manter a distribuição atual."
+    "Capacidade de agendamento: reforçar o agendamento ou manter a estrutura atual, em que Jonatans Junior agendou 14,5% de 256 leads e Nicolas Fraga, 4,9% de 81 (meta de 30%), com 1.211,3 leads Inbound projetados para dezembro.",
+    "Mídia: cortar as 5 piores campanhas (67 leads somados, nenhuma CC1) e concentrar verba em [LISTA LAL E-BOOK] [2] (81 leads, 6 CC1) e [ADVOGADOS] (161 leads, 5 CC1), ou manter a distribuição atual."
   ]
 }
