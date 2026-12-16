@@ -473,6 +473,27 @@
 .wrap [id^="previsao-table"] .badge { white-space: nowrap; }
 .wrap .card-row .card { min-width: 0; }
 @media print { .sf-nav { display: none !important; } }
+
+/* Ritmo da meta dos SDRs (16/12/2026) */
+#card-ritmo-sdr .rs-atual { font-size: 12px; color: var(--text-dim); margin: -6px 0 14px; }
+#card-ritmo-sdr .rs-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+#card-ritmo-sdr .rs-sdr { background: var(--card-hi); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+#card-ritmo-sdr .rs-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; margin-bottom: 10px; }
+#card-ritmo-sdr .rs-chip { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+#card-ritmo-sdr .rs-ok { color: var(--green); background: rgba(34,197,94,.12); }
+#card-ritmo-sdr .rs-atras { color: var(--orange); background: rgba(249,115,22,.14); }
+#card-ritmo-sdr .rs-grande { font-size: 40px; font-weight: 800; line-height: 1.1; color: var(--accent); }
+#card-ritmo-sdr .rs-grande span { font-size: 16px; font-weight: 500; color: var(--text); }
+#card-ritmo-sdr .rs-grande.rs-verde { font-size: 20px; }
+#card-ritmo-sdr .rs-verde { color: var(--green); }
+#card-ritmo-sdr .rs-sub { font-size: 12px; color: var(--text-dim); margin: 2px 0 12px; }
+#card-ritmo-sdr .rs-barra { position: relative; height: 12px; background: var(--card); border-radius: 6px; overflow: visible; }
+#card-ritmo-sdr .rs-feito { height: 100%; border-radius: 6px; }
+#card-ritmo-sdr .rs-marca { position: absolute; top: -4px; width: 3px; height: 20px; background: var(--text); border-radius: 2px; transform: translateX(-1px); }
+#card-ritmo-sdr .rs-legenda { font-size: 12px; color: var(--text-dim); margin: 8px 0 12px; }
+#card-ritmo-sdr .rs-linha2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; border-top: 1px solid var(--border); padding-top: 10px; }
+#card-ritmo-sdr .rs-como { margin-top: 12px; font-size: 12px; color: var(--text-dim); }
+#card-ritmo-sdr .rs-como summary { cursor: pointer; }
 </style>
 </head>
 <body>
@@ -2397,6 +2418,82 @@ window.SFfiltrar = function (D0, ini, fim) {
 };
 
 </script>
+<script>
+// Ritmo da meta dos SDRs (16/12/2026, pedido do Maurício): um quadro por SDR no topo
+// da visão geral, refeito a cada atualização do robô, com quanto falta por dia útil
+// e se ele está à frente ou atrás do ritmo da meta do mês.
+// Meta (Circular 002, config.py): agendar 30% dos leads recebidos e realizar 65% dos
+// agendamentos. Como os leads chegam ao longo do mês, a meta do mês usa os leads
+// projetados: leads até hoje / dias úteis passados x dias úteis do mês.
+// "Ritmo de hoje" = 30% dos leads recebidos até agora (o mesmo "Faltam" da tabela).
+window.SFritmoSDR = function (wrap, D0) {
+  if (!wrap || !D0 || !D0.ritmo) return null;
+  const f = (D0.funis || []).find((x) => x.dados && Array.isArray(x.dados.agendadores) && x.dados.agendadores.length);
+  if (!f) return null;
+  const gerado = String(D0.gerado_em || '');
+  // Só no mês em andamento: em mês fechado não há "por dia" a fazer.
+  const hoje = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+  if (!gerado || hoje > D0.periodo_fim || hoje < D0.periodo_inicio) return null;
+  const meta = f.dados.agendadores_meta || {};
+  const pAg = (meta.meta_agendamento_pct || 30) / 100, pRe = (meta.meta_realizada_pct || 65) / 100;
+  const tot = D0.ritmo.dias_uteis_total || 0, pas = D0.ritmo.dias_uteis_passados || 0;
+  if (!tot || !pas) return null;
+  // Dias úteis que ainda dá para trabalhar, contando hoje (o dia de hoje está em "passados").
+  const resta = Math.max(1, tot - pas + 1);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const plural = (n, s, p) => n + ' ' + (n === 1 ? s : p);
+
+  function conta(feito, metaMes, esperado) {
+    const falta = Math.max(0, metaMes - feito);
+    const dif = Math.round(feito - esperado);
+    return {feito, meta: metaMes, esperado, falta, porDia: Math.ceil(falta / resta), dif};
+  }
+  function chip(dif, nome) {
+    if (dif >= 0) return '<span class="rs-chip rs-ok">' + (dif > 0 ? plural(dif, nome + ' à frente', nome + 's à frente') : 'No ritmo') + '</span>';
+    return '<span class="rs-chip rs-atras">' + plural(-dif, nome, nome + 's') + ' atrás do ritmo</span>';
+  }
+  function barra(c) {
+    const max = Math.max(c.meta, c.feito, 1);
+    const w = Math.min(100, 100 * c.feito / max), m = Math.min(100, 100 * c.esperado / max);
+    const cor = c.feito >= c.esperado ? 'var(--green)' : 'var(--orange)';
+    return '<div class="rs-barra"><div class="rs-feito" style="width:' + w.toFixed(1) + '%;background:' + cor + '"></div>' +
+      '<div class="rs-marca" style="left:' + m.toFixed(1) + '%" title="Onde deveria estar hoje"></div></div>';
+  }
+
+  const blocos = f.dados.agendadores.map((a) => {
+    const leads = a.leads_recebidos || 0;
+    const proj = leads / pas * tot;
+    const metaAg = Math.round(pAg * proj), metaRe = Math.round(pRe * metaAg);
+    const ag = conta(a.agendamentos || 0, metaAg, pAg * leads);
+    const re = conta(a.realizadas || 0, metaRe, pRe * pAg * leads);
+    const fim = ag.falta === 0
+      ? '<div class="rs-grande rs-verde">Meta de agendamentos batida</div>'
+      : '<div class="rs-grande">' + ag.porDia + '<span> agendamentos por dia</span></div>' +
+        '<div class="rs-sub">para bater a meta do mês: faltam ' + ag.falta + ' em ' + plural(resta, 'dia útil', 'dias úteis') + ', contando hoje</div>';
+    return '<div class="rs-sdr">' +
+      '<div class="rs-topo"><b>' + esc(a.nome) + '</b>' + chip(ag.dif, 'agendamento') + '</div>' +
+      fim +
+      barra(ag) +
+      '<div class="rs-legenda">' + ag.feito + ' de ' + ag.meta + ' agendamentos · a marca é onde deveria estar hoje (' + Math.round(ag.esperado) + ')</div>' +
+      '<div class="rs-linha2"><span>Realizadas: ' + re.feito + ' de ' + re.meta + '</span>' +
+        (re.falta ? '<span>' + re.porDia + ' por dia</span>' : '<span class="rs-verde">batida</span>') + chip(re.dif, 'realizada') + '</div>' +
+      '</div>';
+  });
+
+  const hora = gerado.length >= 16 ? gerado.slice(8, 10) + '/' + gerado.slice(5, 7) + ' às ' + gerado.slice(11, 16) : '';
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.id = 'card-ritmo-sdr';
+  card.innerHTML = '<h2>Ritmo da meta dos SDRs <span class="hint">— meta: agendar ' + Math.round(pAg * 100) + '% dos leads do mês e realizar ' +
+    Math.round(pRe * 100) + '% dos agendamentos. Dia ' + pas + ' de ' + tot + ' dias úteis.</span></h2>' +
+    (hora ? '<div class="rs-atual">Atualizado em ' + hora + '</div>' : '') +
+    '<div class="rs-grade">' + blocos.join('') + '</div>' +
+    '<details class="rs-como"><summary>Como a conta é feita</summary><p>A meta do mês usa os leads projetados: leads recebidos até agora, divididos pelos dias úteis já passados, vezes os dias úteis do mês. ' +
+    'A marca na barra é onde o SDR deveria estar hoje (' + Math.round(pAg * 100) + '% dos leads que ele já recebeu). "Por dia" divide o que falta pelos dias úteis que sobram, contando hoje.</p></details>';
+  return card;
+};
+
+</script>
 <script id="painel-v2">
 // Painel v2 (14/12/2026): menu "Ver" para abrir uma parte de cada vez, período no
 // topo (hoje, ontem, esta semana, semana passada ou datas) que recorta a página
@@ -2517,6 +2614,10 @@ window.SFfiltrar = function (D0, ini, fim) {
       const h2 = ag.querySelector('h2');
       if (h2 && h2.firstChild && h2.firstChild.nodeType === 3) h2.firstChild.textContent = 'Time de agendamento (SDRs) ';
       plG.after(ag);
+    }
+    // Ritmo da meta dos SDRs (mês inteiro, não muda com o período escolhido), logo abaixo do Placar
+    if (!fora && plG && window.SFritmoSDR) {
+      try { const rs = window.SFritmoSDR(wrap, D0); if (rs) plG.after(rs); } catch (e) { console.error(e); }
     }
     const st = wrap.querySelector('#subtitle');
     if (st && F) st.textContent += ' · vendo ' + F.rotulo;
