@@ -444,9 +444,79 @@
   @media print {
     .funil-section-header { break-after: avoid; page-break-after: avoid; break-inside: avoid; }
   }
+
+/* Painel v2 (14/12/2026): menu Ver e período no topo, tabelas sem rolagem lateral. */
+.sf-nav { position: sticky; top: 0; z-index: 20; max-width: 1280px; margin: -24px auto 22px; padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sf-nav label { font-size: 13px; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+#sel-pag, #sel-faixa, .sf-datas input, .sf-btn { background: var(--card-hi); border: 1px solid var(--border); color: var(--accent); font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+.sf-datas { display: inline-flex; align-items: center; gap: 6px; }
+.sf-datas[hidden] { display: none; }
+.sf-datas input { color: var(--text); color-scheme: dark; }
+.sf-datas input.sf-ruim { border-color: var(--red); }
+.sf-a { color: var(--text-dim); font-size: 13px; }
+.sf-aviso { flex-basis: 100%; font-size: 12px; color: var(--text-dim); }
+.sf-aviso:empty { display: none; }
+#treinamento-container { display: none !important; }
+.wrap .relatorio-table-wrap, .wrap .heatmap-wrap, .wrap [style*="overflow-x:auto"], .wrap [style*="overflow-x: auto"] { max-height: none !important; overflow-x: auto !important; overflow-y: visible !important; }
+.wrap .relatorio-table-wrap table, .wrap [id^="previsao-table"], .wrap [style*="overflow-x:auto"] > table { table-layout: auto; width: 100%; }
+.wrap .relatorio-table-wrap th, .wrap [id^="previsao-table"] th, .wrap [style*="overflow-x:auto"] th {
+  white-space: normal !important; overflow-wrap: normal; word-break: normal; text-transform: none; letter-spacing: 0;
+  font-size: 11px; line-height: 1.3; font-weight: 600; padding: 6px 6px 8px; vertical-align: bottom; text-align: left; }
+.wrap .relatorio-table-wrap td, .wrap [id^="previsao-table"] td, .wrap [style*="overflow-x:auto"] td {
+  white-space: normal !important; overflow-wrap: break-word; word-break: normal; font-size: 12px; line-height: 1.35; padding: 6px 6px; }
+.wrap .relatorio-table-wrap table th:first-child, .wrap .relatorio-table-wrap table td:first-child { position: static; min-width: 92px; }
+.wrap [id^="previsao-table"] th, .wrap [id^="previsao-table"] td { font-size: 11px; padding: 6px 5px; }
+.wrap [id^="previsao-table"] tbody td:nth-child(1), .wrap [id^="previsao-table"] tbody td:nth-child(7), .wrap [id^="previsao-table"] tbody td:nth-child(8),
+.wrap [id^="previsao-table"] tbody td:nth-child(9), .wrap [id^="previsao-table"] tbody td:nth-child(10), .wrap [id^="previsao-table"] tbody td:nth-child(11),
+.wrap [id^="previsao-table"] tbody td:nth-child(13), .wrap [id^="previsao-table"] tbody td:nth-child(14), .wrap [id^="previsao-table"] tbody td:nth-child(15),
+.wrap [id^="previsao-table"] tfoot td:not(:first-child) { white-space: nowrap !important; }
+.wrap [id^="previsao-table"] .badge { white-space: nowrap; }
+.wrap .card-row .card { min-width: 0; }
+@media print { .sf-nav { display: none !important; } }
+
+/* Ritmo da meta dos SDRs (16/12/2026) */
+#card-ritmo-sdr .rs-atual { font-size: 12px; color: var(--text-dim); margin: -6px 0 14px; }
+#card-ritmo-sdr .rs-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+#card-ritmo-sdr .rs-sdr { background: var(--card-hi); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+#card-ritmo-sdr .rs-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; margin-bottom: 10px; }
+#card-ritmo-sdr .rs-chip { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+#card-ritmo-sdr .rs-ok { color: var(--green); background: rgba(34,197,94,.12); }
+#card-ritmo-sdr .rs-atras { color: var(--orange); background: rgba(249,115,22,.14); }
+#card-ritmo-sdr .rs-grande { font-size: 40px; font-weight: 800; line-height: 1.1; color: var(--accent); }
+#card-ritmo-sdr .rs-grande span { font-size: 16px; font-weight: 500; color: var(--text); }
+#card-ritmo-sdr .rs-grande.rs-verde { font-size: 20px; }
+#card-ritmo-sdr .rs-verde { color: var(--green); }
+#card-ritmo-sdr .rs-sub { font-size: 12px; color: var(--text-dim); margin: 2px 0 12px; }
+#card-ritmo-sdr .rs-barra { position: relative; height: 12px; background: var(--card); border-radius: 6px; overflow: visible; }
+#card-ritmo-sdr .rs-feito { height: 100%; border-radius: 6px; }
+#card-ritmo-sdr .rs-marca { position: absolute; top: -4px; width: 3px; height: 20px; background: var(--text); border-radius: 2px; transform: translateX(-1px); }
+#card-ritmo-sdr .rs-legenda { font-size: 12px; color: var(--text-dim); margin: 8px 0 12px; }
+#card-ritmo-sdr .rs-linha2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; border-top: 1px solid var(--border); padding-top: 10px; }
+#card-ritmo-sdr .rs-como { margin-top: 12px; font-size: 12px; color: var(--text-dim); }
+#card-ritmo-sdr .rs-como summary { cursor: pointer; }
 </style>
 </head>
 <body>
+<nav class="sf-nav" id="sf-nav">
+  <label for="sel-pag">Ver</label>
+  <select id="sel-pag" aria-label="Parte do painel"></select>
+  <label for="sel-faixa">Período</label>
+  <select id="sel-faixa" aria-label="Período dos números">
+    <option value="mes">Mês inteiro</option>
+    <option value="hoje">Hoje</option>
+    <option value="ontem">Ontem</option>
+    <option value="esta">Esta semana</option>
+    <option value="passada">Semana passada</option>
+    <option value="pers">Personalizado</option>
+  </select>
+  <span class="sf-datas" id="faixa-datas" hidden>
+    <input type="date" id="faixa-ini" aria-label="Primeiro dia do período">
+    <span class="sf-a">a</span>
+    <input type="date" id="faixa-fim" aria-label="Último dia do período">
+    <button type="button" class="sf-btn" id="faixa-ok">Ver período</button>
+  </span>
+  <span class="sf-aviso" id="faixa-aviso"></span>
+</nav>
 <div class="wrap">
   <header>
     <div>
@@ -459,6 +529,8 @@
       <div id="paginas-irmas-nav" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
       <select id="historico-select" style="display:none;"></select>
       <a class="page-nav-link" href="personalizado.html">📅 Período personalizado</a>
+      <a class="page-nav-link" href="resumo.html">📋 Resumo executivo</a>
+      <a class="page-nav-link" href="equipe.html">👥 1-1 e escada</a>
       <button class="export-btn" id="export-pdf-btn" title="Abre a caixa de impressão do navegador — escolha 'Salvar como PDF'">🖨 Exportar PDF</button>
       <button class="export-btn" id="export-image-btn" title="Baixa a página inteira como imagem PNG">📷 Exportar imagem</button>
     </div>
@@ -471,6 +543,8 @@
 
 <script>
 const D = {"mes_label": "Dezembro 2026", "periodo_inicio": "2026-12-01", "periodo_fim": "2026-12-31", "gerado_em": "2026-12-18T17:33", "ritmo": {"dias_uteis_total": 23, "dias_uteis_passados": 14}, "treinamento_dez": {"meta_por_closer": 5, "meta_total": 20, "total": 1, "bonus_total": 1, "hoje": "2026-12-18", "closers": [{"nome": "Leonardo Ribeiro", "foto": "https://usericons.pipedrive.com/profile_120x120_22760768_5329c507a3b64e959d03f5aea84e92a7.jpg", "tem_meta": true, "total": 0, "ganhos": 0, "novos_hoje": 0, "negocios": []}, {"nome": "João Pedro Severo", "foto": "https://usericons.pipedrive.com/profile_120x120_27575273_2f5a2da7edd2aa6e731abc246ec6c9a5.jpg", "tem_meta": true, "total": 0, "ganhos": 0, "novos_hoje": 0, "negocios": []}, {"nome": "Fred Garcia", "foto": "https://usericons.pipedrive.com/profile_120x120_23882023_7a0d02ab9e79475246f7e835ffbcd52a.jpg", "tem_meta": true, "total": 0, "ganhos": 0, "novos_hoje": 0, "negocios": []}, {"nome": "Luciana Issler", "foto": "https://usericons.pipedrive.com/profile_120x120_25500365_d2313a12bf3bfa0b46a219c8371cb14e.jpg", "tem_meta": true, "total": 1, "ganhos": 1, "novos_hoje": 0, "negocios": [{"titulo": "Dr.Sergio Brandt | Oral &  Facial Surgery", "status": "won", "desde": "2026-11-30"}]}, {"nome": "Jonatans Junior", "foto": "https://usericons.pipedrive.com/profile_120x120_24560514_fa51b2dfd5e321ced50ab6857beeba69.jpg", "tem_meta": false, "total": 1, "ganhos": 1, "novos_hoje": 0, "negocios": [{"titulo": "Andreza Sirtuli | ADVOGADA DE FAMILIA", "status": "won", "desde": "2026-12-07"}]}]}, "ganhos": [], "placar_hint": "— Realizado direto do Pipedrive, só deste funil (mesmo escopo do Metas do mês); Previsto vem da planilha de previsão", "metas_hint": "— contratos aqui contam só os Ganhos deste funil com dono entre os closers atuais (mesmo número do Placar do mês)", "meta_contratos": null, "meta_leads": null, "tem_meta": false, "closers": [{"nome": "Leonardo Ribeiro", "foto": "https://usericons.pipedrive.com/profile_120x120_22760768_5329c507a3b64e959d03f5aea84e92a7.jpg", "cc1_realizada": 0, "cc1_futura": 0, "fpq_realizada": 0, "cc2_realizada": 0, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 0, "leads": 0, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 0, "conversao": {"cc1_para_fpq": null, "fpq_para_cc2": null, "cc2_para_cc3": null}, "pct_no_show": null, "diario": {"leads": {}, "cc1_realizada": {}, "cc1_futura": {}, "fpq_realizada": {}, "cc2_realizada": {}, "cc2_futura": {}, "cc3_realizada": {}, "cc3_futura": {}, "contrato_enviado": {}, "contratos": {}, "contratos_franquia": {}, "contratos_partner": {}, "no_show": {}, "venda": {}, "caixa": {}}}, {"nome": "João Pedro Severo", "foto": "https://usericons.pipedrive.com/profile_120x120_27575273_2f5a2da7edd2aa6e731abc246ec6c9a5.jpg", "cc1_realizada": 0, "cc1_futura": 0, "fpq_realizada": 0, "cc2_realizada": 0, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 0, "leads": 0, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 0, "conversao": {"cc1_para_fpq": null, "fpq_para_cc2": null, "cc2_para_cc3": null}, "pct_no_show": null, "diario": {"leads": {}, "cc1_realizada": {}, "cc1_futura": {}, "fpq_realizada": {}, "cc2_realizada": {}, "cc2_futura": {}, "cc3_realizada": {}, "cc3_futura": {}, "contrato_enviado": {}, "contratos": {}, "contratos_franquia": {}, "contratos_partner": {}, "no_show": {}, "venda": {}, "caixa": {}}}, {"nome": "Fred Garcia", "foto": "https://usericons.pipedrive.com/profile_120x120_23882023_7a0d02ab9e79475246f7e835ffbcd52a.jpg", "cc1_realizada": 0, "cc1_futura": 1, "fpq_realizada": 0, "cc2_realizada": 0, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 1, "leads": 0, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 0, "conversao": {"cc1_para_fpq": null, "fpq_para_cc2": null, "cc2_para_cc3": null}, "pct_no_show": null, "diario": {"leads": {}, "cc1_realizada": {}, "cc1_futura": {"2026-12-08": 1}, "fpq_realizada": {}, "cc2_realizada": {}, "cc2_futura": {}, "cc3_realizada": {}, "cc3_futura": {}, "contrato_enviado": {}, "contratos": {}, "contratos_franquia": {}, "contratos_partner": {}, "no_show": {}, "venda": {}, "caixa": {}}}, {"nome": "Luciana Issler", "foto": "https://usericons.pipedrive.com/profile_120x120_25500365_d2313a12bf3bfa0b46a219c8371cb14e.jpg", "cc1_realizada": 0, "cc1_futura": 0, "fpq_realizada": 0, "cc2_realizada": 0, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 0, "leads": 0, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 0, "conversao": {"cc1_para_fpq": null, "fpq_para_cc2": null, "cc2_para_cc3": null}, "pct_no_show": null, "diario": {"leads": {}, "cc1_realizada": {}, "cc1_futura": {}, "fpq_realizada": {}, "cc2_realizada": {}, "cc2_futura": {}, "cc3_realizada": {}, "cc3_futura": {}, "contrato_enviado": {}, "contratos": {}, "contratos_franquia": {}, "contratos_partner": {}, "no_show": {}, "venda": {}, "caixa": {}}}, {"nome": "Jonatans Junior", "foto": "https://usericons.pipedrive.com/profile_120x120_24560514_fa51b2dfd5e321ced50ab6857beeba69.jpg", "cc1_realizada": 0, "cc1_futura": 0, "fpq_realizada": 0, "cc2_realizada": 0, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 0, "leads": 0, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 0, "conversao": {"cc1_para_fpq": null, "fpq_para_cc2": null, "cc2_para_cc3": null}, "pct_no_show": null, "diario": {"leads": {}, "cc1_realizada": {}, "cc1_futura": {}, "fpq_realizada": {}, "cc2_realizada": {}, "cc2_futura": {}, "cc3_realizada": {}, "cc3_futura": {}, "contrato_enviado": {}, "contratos": {}, "contratos_franquia": {}, "contratos_partner": {}, "no_show": {}, "venda": {}, "caixa": {}}}], "consolidado": {"cc1_realizada": 0, "cc1_futura": 1, "fpq_realizada": 0, "cc2_realizada": 0, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 1, "leads": 4, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 0, "conversao": {"cc1_para_fpq": null, "fpq_para_cc2": null, "cc2_para_cc3": null}, "pct_no_show": null, "leads_funil": 4, "leads_atribuidos_closers": 0}, "pace": {"leads": {"label": "Negócios iniciados", "meta": null, "estimado": false, "daily": {"2026-12-01": 1, "2026-12-04": 1, "2026-12-09": 2}, "ideal_cumulative": {}}, "cc1": {"label": "CC1 realizada", "meta": null, "estimado": true, "daily": {}, "ideal_cumulative": {}, "futura": 1}, "fpq": {"label": "FPQ recebida", "meta": null, "estimado": true, "daily": {}, "ideal_cumulative": {}}, "cc2": {"label": "CC2 realizada", "meta": null, "estimado": true, "daily": {}, "ideal_cumulative": {}}, "cc3": {"label": "CC3 realizada", "meta": null, "estimado": true, "daily": {}, "ideal_cumulative": {}}, "contrato_enviado": {"label": "Contrato enviado", "meta": null, "estimado": true, "daily": {}, "ideal_cumulative": {}}, "contratos": {"label": "Contratos fechados", "meta": null, "estimado": false, "daily": {}, "ideal_cumulative": {}}}, "perdidos": {"total": 1, "pela_qualificadora": 0, "apos_repasse": 1, "por_motivo": [{"motivo": "Mudança de Prioridades", "total": 1, "qualificadora": 0, "expansao": 1}], "detalhe": [{"data": "2026-12-16", "motivo": "Mudança de Prioridades", "pela_qualificadora": false, "closer_nome": "Leonardo Ribeiro", "criado_no_mes": false}]}, "ranking": {"campanhas": {"melhores": [], "piores": [{"nome": "[LEAD][ABO][FORM NATIVO] [1]", "leads": 1, "cc1": 0, "conversao": 0.0}, {"nome": "ABO [FORMULARIO DIRETO][FRANQUIA]", "leads": 1, "cc1": 0, "conversao": 0.0}, {"nome": "[LEAD][ABO][FORM NATIVO] [ADVOGADOS]", "leads": 1, "cc1": 0, "conversao": 0.0}]}, "criativos": {"melhores": [], "piores": []}, "detalhe_leads": [{"data": "2026-12-01", "utm_campanha": "[LEAD][ABO][FORM NATIVO] [1]", "utm_criativo": null}, {"data": "2026-12-04", "utm_campanha": "[LEAD][ABO][FORM NATIVO] [ADVOGADOS]", "utm_criativo": null}, {"data": "2026-12-09", "utm_campanha": "ABO [FORMULARIO DIRETO][FRANQUIA]", "utm_criativo": null}, {"data": "2026-12-09", "utm_campanha": null, "utm_criativo": null}], "detalhe_cc1": []}, "heatmap_cc1": {"dias": ["Segunda", "Terça", "Quarta", "Quinta", "Sexta"], "horas": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "matriz": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], "detalhe": []}, "fpqs_recebidas": [], "previsao": [], "scoreboard": {"contratos_previstos_franquia": 0, "contratos_previstos_partner": 0, "contratos_previstos": 0, "venda_prevista_total": 0, "caixa_prevista_total": 0, "contratos_fechados": 0, "contratos_fechados_franquia": 0, "contratos_fechados_partner": 0, "venda_realizada_total": 0.0, "venda_realizada_franquia": 0.0, "venda_realizada_partner": 0.0, "caixa_realizado_total": 0.0, "caixa_realizado_franquia": 0.0, "caixa_realizado_partner": 0.0}, "perdidos_hint": "— negócios perdidos no funil Rebarba Studio Fiscal Franquia no mês", "relatorio_hint": "— diário, semanal e consolidado do mês. Reativação de negócios perdidos do funil Studio Fiscal Franquia. \"Leads\" conta negócios criados no mês já com um closer como dono", "relatorio_metrics": [["leads", "Leads"], ["cc1_realizada", "CC1 realizada"], ["cc1_futura", "CC1 a acontecer"], ["fpq_realizada", "FPQ recebida"], ["cc2_realizada", "CC2 realizada"], ["cc2_futura", "CC2 a acontecer"], ["cc3_realizada", "CC3 realizada"], ["cc3_futura", "CC3 a acontecer"], ["contrato_enviado", "Contrato enviado"], ["contratos", "Contratos fechados"], ["contratos_franquia", "Contratos Franquia (c/ valor)"], ["contratos_partner", "Contratos Partner (grátis)"], ["no_show", "No-show"]], "pagina_titulo": "Equipe de Vendas — Rebarba (reativação)", "paginas_irmas": [{"url": "index.html", "label": "Studio Fiscal (painel unificado)"}, {"url": "outbound.html", "label": "Outbound"}], "historico": [{"url": "rebarba.html", "label": "Dezembro 2026 (atual)"}, {"url": "rebarba-novembro-2026.html", "label": "Novembro 2026"}, {"url": "rebarba-outubro-2026.html", "label": "Outubro 2026"}, {"url": "rebarba-setembro-2026.html", "label": "Setembro 2026"}, {"url": "rebarba-agosto-2026.html", "label": "Agosto 2026"}], "mes_outro_url": "rebarba-novembro-2026.html", "mes_outro_label": "Ver Novembro (fechado) →", "funis": [{"sufixo": "rebarba", "cor": "#22c55e", "titulo": "REBARBA", "badge": "reativação", "dados": {"mes_label": "Dezembro 2026", "periodo_inicio": "2026-12-01", "periodo_fim": "2026-12-31", "gerado_em": "2026-12-18T17:33", "ritmo": {"dias_uteis_total": 23, "dias_uteis_passados": 14}, "treinamento_dez": {"meta_por_closer": 5, "meta_total": 20, "total": 1, "bonus_total": 1, "hoje": "2026-12-18", "closers": [{"nome": "Leonardo Ribeiro", "foto": "https://usericons.pipedrive.com/profile_120x120_22760768_5329c507a3b64e959d03f5aea84e92a7.jpg", "tem_meta": true, "total": 0, "ganhos": 0, "novos_hoje": 0, "negocios": []}, {"nome": "João Pedro Severo", "foto": "https://usericons.pipedrive.com/profile_120x120_27575273_2f5a2da7edd2aa6e731abc246ec6c9a5.jpg", "tem_meta": true, "total": 0, "ganhos": 0, "novos_hoje": 0, "negocios": []}, {"nome": "Fred Garcia", "foto": "https://usericons.pipedrive.com/profile_120x120_23882023_7a0d02ab9e79475246f7e835ffbcd52a.jpg", "tem_meta": true, "total": 0, "ganhos": 0, "novos_hoje": 0, "negocios": []}, {"nome": "Luciana Issler", "foto": "https://usericons.pipedrive.com/profile_120x120_25500365_d2313a12bf3bfa0b46a219c8371cb14e.jpg", "tem_meta": true, "total": 1, "ganhos": 1, "novos_hoje": 0, "negocios": [{"titulo": "Dr.Sergio Brandt | Oral &  Facial Surgery", "status": "won", "desde": "2026-11-30"}]}, {"nome": "Jonatans Junior", "foto": "https://usericons.pipedrive.com/profile_120x120_24560514_fa51b2dfd5e321ced50ab6857beeba69.jpg", "tem_meta": false, "total": 1, "ganhos": 1, "novos_hoje": 0, "negocios": [{"titulo": "Andreza Sirtuli | ADVOGADA DE FAMILIA", "status": "won", "desde": "2026-12-07"}]}]}, "ganhos": [], "placar_hint": "— Realizado direto do Pipedrive, só deste funil (mesmo escopo do Metas do mês); Previsto vem da planilha de previsão", "metas_hint": "— contratos aqui contam só os Ganhos deste funil com dono entre os closers atuais (mesmo número do Placar do mês)", "meta_contratos": null, "meta_leads": null, "tem_meta": false, "closers": [{"nome": "Leonardo Ribeiro", "foto": "https://usericons.pipedrive.com/profile_120x120_22760768_5329c507a3b64e959d03f5aea84e92a7.jpg", "cc1_realizada": 0, "cc1_futura": 0, "fpq_realizada": 0, "cc2_realizada": 0, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 0, "leads": 0, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 0, "conversao": {"cc1_para_fpq": null, "fpq_para_cc2": null, "cc2_para_cc3": null}, "pct_no_show": null, "diario": {"leads": {}, "cc1_realizada": {}, "cc1_futura": {}, "fpq_realizada": {}, "cc2_realizada": {}, "cc2_futura": {}, "cc3_realizada": {}, "cc3_futura": {}, "contrato_enviado": {}, "contratos": {}, "contratos_franquia": {}, "contratos_partner": {}, "no_show": {}, "venda": {}, "caixa": {}}}, {"nome": "João Pedro Severo", "foto": "https://usericons.pipedrive.com/profile_120x120_27575273_2f5a2da7edd2aa6e731abc246ec6c9a5.jpg", "cc1_realizada": 0, "cc1_futura": 0, "fpq_realizada": 0, "cc2_realizada": 0, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 0, "leads": 0, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 0, "conversao": {"cc1_para_fpq": null, "fpq_para_cc2": null, "cc2_para_cc3": null}, "pct_no_show": null, "diario": {"leads": {}, "cc1_realizada": {}, "cc1_futura": {}, "fpq_realizada": {}, "cc2_realizada": {}, "cc2_futura": {}, "cc3_realizada": {}, "cc3_futura": {}, "contrato_enviado": {}, "contratos": {}, "contratos_franquia": {}, "contratos_partner": {}, "no_show": {}, "venda": {}, "caixa": {}}}, {"nome": "Fred Garcia", "foto": "https://usericons.pipedrive.com/profile_120x120_23882023_7a0d02ab9e79475246f7e835ffbcd52a.jpg", "cc1_realizada": 0, "cc1_futura": 1, "fpq_realizada": 0, "cc2_realizada": 0, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 1, "leads": 0, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 0, "conversao": {"cc1_para_fpq": null, "fpq_para_cc2": null, "cc2_para_cc3": null}, "pct_no_show": null, "diario": {"leads": {}, "cc1_realizada": {}, "cc1_futura": {"2026-12-08": 1}, "fpq_realizada": {}, "cc2_realizada": {}, "cc2_futura": {}, "cc3_realizada": {}, "cc3_futura": {}, "contrato_enviado": {}, "contratos": {}, "contratos_franquia": {}, "contratos_partner": {}, "no_show": {}, "venda": {}, "caixa": {}}}, {"nome": "Luciana Issler", "foto": "https://usericons.pipedrive.com/profile_120x120_25500365_d2313a12bf3bfa0b46a219c8371cb14e.jpg", "cc1_realizada": 0, "cc1_futura": 0, "fpq_realizada": 0, "cc2_realizada": 0, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 0, "leads": 0, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 0, "conversao": {"cc1_para_fpq": null, "fpq_para_cc2": null, "cc2_para_cc3": null}, "pct_no_show": null, "diario": {"leads": {}, "cc1_realizada": {}, "cc1_futura": {}, "fpq_realizada": {}, "cc2_realizada": {}, "cc2_futura": {}, "cc3_realizada": {}, "cc3_futura": {}, "contrato_enviado": {}, "contratos": {}, "contratos_franquia": {}, "contratos_partner": {}, "no_show": {}, "venda": {}, "caixa": {}}}, {"nome": "Jonatans Junior", "foto": "https://usericons.pipedrive.com/profile_120x120_24560514_fa51b2dfd5e321ced50ab6857beeba69.jpg", "cc1_realizada": 0, "cc1_futura": 0, "fpq_realizada": 0, "cc2_realizada": 0, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 0, "leads": 0, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 0, "conversao": {"cc1_para_fpq": null, "fpq_para_cc2": null, "cc2_para_cc3": null}, "pct_no_show": null, "diario": {"leads": {}, "cc1_realizada": {}, "cc1_futura": {}, "fpq_realizada": {}, "cc2_realizada": {}, "cc2_futura": {}, "cc3_realizada": {}, "cc3_futura": {}, "contrato_enviado": {}, "contratos": {}, "contratos_franquia": {}, "contratos_partner": {}, "no_show": {}, "venda": {}, "caixa": {}}}], "consolidado": {"cc1_realizada": 0, "cc1_futura": 1, "fpq_realizada": 0, "cc2_realizada": 0, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 1, "leads": 4, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 0, "conversao": {"cc1_para_fpq": null, "fpq_para_cc2": null, "cc2_para_cc3": null}, "pct_no_show": null, "leads_funil": 4, "leads_atribuidos_closers": 0}, "pace": {"leads": {"label": "Negócios iniciados", "meta": null, "estimado": false, "daily": {"2026-12-01": 1, "2026-12-04": 1, "2026-12-09": 2}, "ideal_cumulative": {}}, "cc1": {"label": "CC1 realizada", "meta": null, "estimado": true, "daily": {}, "ideal_cumulative": {}, "futura": 1}, "fpq": {"label": "FPQ recebida", "meta": null, "estimado": true, "daily": {}, "ideal_cumulative": {}}, "cc2": {"label": "CC2 realizada", "meta": null, "estimado": true, "daily": {}, "ideal_cumulative": {}}, "cc3": {"label": "CC3 realizada", "meta": null, "estimado": true, "daily": {}, "ideal_cumulative": {}}, "contrato_enviado": {"label": "Contrato enviado", "meta": null, "estimado": true, "daily": {}, "ideal_cumulative": {}}, "contratos": {"label": "Contratos fechados", "meta": null, "estimado": false, "daily": {}, "ideal_cumulative": {}}}, "perdidos": {"total": 1, "pela_qualificadora": 0, "apos_repasse": 1, "por_motivo": [{"motivo": "Mudança de Prioridades", "total": 1, "qualificadora": 0, "expansao": 1}], "detalhe": [{"data": "2026-12-16", "motivo": "Mudança de Prioridades", "pela_qualificadora": false, "closer_nome": "Leonardo Ribeiro", "criado_no_mes": false}]}, "ranking": {"campanhas": {"melhores": [], "piores": [{"nome": "[LEAD][ABO][FORM NATIVO] [1]", "leads": 1, "cc1": 0, "conversao": 0.0}, {"nome": "ABO [FORMULARIO DIRETO][FRANQUIA]", "leads": 1, "cc1": 0, "conversao": 0.0}, {"nome": "[LEAD][ABO][FORM NATIVO] [ADVOGADOS]", "leads": 1, "cc1": 0, "conversao": 0.0}]}, "criativos": {"melhores": [], "piores": []}, "detalhe_leads": [{"data": "2026-12-01", "utm_campanha": "[LEAD][ABO][FORM NATIVO] [1]", "utm_criativo": null}, {"data": "2026-12-04", "utm_campanha": "[LEAD][ABO][FORM NATIVO] [ADVOGADOS]", "utm_criativo": null}, {"data": "2026-12-09", "utm_campanha": "ABO [FORMULARIO DIRETO][FRANQUIA]", "utm_criativo": null}, {"data": "2026-12-09", "utm_campanha": null, "utm_criativo": null}], "detalhe_cc1": []}, "heatmap_cc1": {"dias": ["Segunda", "Terça", "Quarta", "Quinta", "Sexta"], "horas": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "matriz": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], "detalhe": []}, "fpqs_recebidas": [], "previsao": [], "scoreboard": {"contratos_previstos_franquia": 0, "contratos_previstos_partner": 0, "contratos_previstos": 0, "venda_prevista_total": 0, "caixa_prevista_total": 0, "contratos_fechados": 0, "contratos_fechados_franquia": 0, "contratos_fechados_partner": 0, "venda_realizada_total": 0.0, "venda_realizada_franquia": 0.0, "venda_realizada_partner": 0.0, "caixa_realizado_total": 0.0, "caixa_realizado_franquia": 0.0, "caixa_realizado_partner": 0.0}, "perdidos_hint": "— negócios perdidos no funil Rebarba Studio Fiscal Franquia no mês", "relatorio_hint": "— diário, semanal e consolidado do mês. Reativação de negócios perdidos do funil Studio Fiscal Franquia. \"Leads\" conta negócios criados no mês já com um closer como dono", "relatorio_metrics": [["leads", "Leads"], ["cc1_realizada", "CC1 realizada"], ["cc1_futura", "CC1 a acontecer"], ["fpq_realizada", "FPQ recebida"], ["cc2_realizada", "CC2 realizada"], ["cc2_futura", "CC2 a acontecer"], ["cc3_realizada", "CC3 realizada"], ["cc3_futura", "CC3 a acontecer"], ["contrato_enviado", "Contrato enviado"], ["contratos", "Contratos fechados"], ["contratos_franquia", "Contratos Franquia (c/ valor)"], ["contratos_partner", "Contratos Partner (grátis)"], ["no_show", "No-show"]]}}]};
+window.SF_D0 = D;
+function sfRender(D) {
 
 function fmtMoney(v) {
   if (v === null || v === undefined || isNaN(v)) return '—';
@@ -858,13 +932,13 @@ document.getElementById('export-image-btn').addEventListener('click', async () =
     // de crescer pro tamanho natural do que tem dentro (confirmado testando:
     // scrollWidth ficava certo mas a largura renderizada real não acompanhava).
     wrap.style.maxWidth = 'none';
-    wrap.style.width = 'max-content';
+    wrap.style.width = wrap.offsetWidth + 'px';
     const scrollEls = document.querySelectorAll(
       '.relatorio-table-wrap, .heatmap-wrap, [style*="overflow-x:auto"], [style*="overflow-x: auto"]'
     );
     const prev = Array.from(scrollEls).map(el => ({ maxHeight: el.style.maxHeight, overflowX: el.style.overflowX, width: el.style.width }));
-    scrollEls.forEach(el => { el.style.maxHeight = 'none'; el.style.overflowX = 'visible'; el.style.width = 'max-content'; });
-    const fullWidth = Math.max(1400, wrap.scrollWidth + 80);
+    scrollEls.forEach(el => { el.style.maxHeight = 'none'; el.style.overflowX = 'visible'; });
+    const fullWidth = Math.max(1280, wrap.scrollWidth + 48);
     const canvas = await html2canvas(wrap, {
       backgroundColor: getComputedStyle(document.body).backgroundColor,
       useCORS: true,
@@ -878,7 +952,7 @@ document.getElementById('export-image-btn').addEventListener('click', async () =
     const dataUrl = canvas.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = dataUrl;
-    a.download = `${(D.pagina_titulo || 'dashboard').replace(/[^a-zA-Z0-9]+/g, '_')}_${D.mes_label.replace(/\s+/g, '_')}.png`;
+    a.download = `${(D.pagina_titulo || 'dashboard').replace(/[^a-zA-Z0-9]+/g, '_')}_${(document.querySelector('#sel-pag') || {}).value || 'pagina'}_${(window.SF_FAIXA ? window.SF_FAIXA.ini + '_' + window.SF_FAIXA.fim : D.mes_label).replace(/[^a-zA-Z0-9]+/g, '_')}.png`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1040,10 +1114,10 @@ const paceCharts = [];
 // Note (refatoração multi-funil): paceCharts agora acumula os gráficos de
 // TODOS os funis da página (um array só, no nível da página) — o listener
 // continua rodando uma única vez e redesenha todo mundo antes de paginar.
-window.addEventListener('beforeprint', () => {
+window.__sfBeforePrint = () => {
   void document.body.offsetWidth;
   paceCharts.forEach(c => c.resize());
-});
+};
 // ===== Placar (planilha de previsão) — função de página, usada por cada funil
 // E pelo card "Placar geral" no topo da página (sufixo 'geral', fora de
 // montarFunil) =====
@@ -1621,7 +1695,7 @@ if (!D.tem_meta) {
   const hintRitmo = document.querySelector('#card-ritmo-' + sufixo + ' h2 .hint');
   if (hintRitmo) hintRitmo.textContent = '— acumulado no mês (sem meta definida nesta página, então sem linha de ritmo ideal)';
 }
-renderScoreboard(D.scoreboard, sufixo, false);
+renderScoreboard(D.scoreboard, sufixo, !!D._faixa);
 
 // ===== Escopo do Placar/Metas e lista de negócios fechados (16/10/2026) =====
 if (D.placar_hint) document.getElementById('placar-hint-' + sufixo).textContent = D.placar_hint;
@@ -1698,7 +1772,7 @@ function renderMetas(diaMode, dia) {
     setStatus('meta-contratos-status-' + sufixo, 'contratos');
   }
 }
-renderMetas(false);
+(D._faixa ? renderMetas(true, D.consolidado) : renderMetas(false));
 document.getElementById('pace-grid-' + sufixo).innerHTML = Object.keys(D.pace).map(key => {
   const color = PACE_COLORS[key] || '#d5ae77';
   const p = D.pace[key];
@@ -1955,16 +2029,16 @@ function aplicarFiltroDia(iso) {
   marcarBadgesDia('— dia ' + fmtDate(iso));
 }
 function limparFiltroDia() {
-  renderScoreboard(D.scoreboard, sufixo, false);
+  renderScoreboard(D.scoreboard, sufixo, !!D._faixa);
   renderFunnel('funnel-consolidado-' + sufixo, D.consolidado);
   renderPerdidosCard(D.perdidos);
   renderRankingCard(D.ranking);
-  renderMetas(false);
-  if (D.agendadores && D.agendadores.length) renderAgendadores(D.agendadores, false);
+  (D._faixa ? renderMetas(true, D.consolidado) : renderMetas(false));
+  if (D.agendadores && D.agendadores.length) renderAgendadores(D.agendadores, !!D._faixa);
   renderHeatmap(D.heatmap_cc1.matriz);
   fpqDiaFiltro = null;
   fpqRenderTable(fpqCloserFilter.value);
-  marcarBadgesDia('');
+  marcarBadgesDia(window.SF_FAIXA ? '— ' + window.SF_FAIXA.rotulo : '');
 }
 
 // ===== Mapa de calor — horários de CC1 (dias no topo, horas na lateral, estilo agenda) =====
@@ -2108,7 +2182,7 @@ function renderAgendadores(lista, diaMode) {
       <td>${faltaTotalTxt}</td>
     </tr>`;
 }
-renderAgendadores(D.agendadores, false);
+renderAgendadores(D.agendadores, !!D._faixa);
 }
 // ===== Monta cada seção de funil (painel unificado tem D.funis com 4 itens;
 // uma página single-funil, como outbound.html/rebarba.html, tem só 1 — o
@@ -2172,7 +2246,7 @@ if (_funisMulti) {
   // então servem direto pro bloco "Visão geral" do topo, sem recalcular nada.
   document.getElementById('geral-container').innerHTML = geralBlockHtml();
   const _dadosGeral = D.funis[0].dados;
-  renderScoreboard(_dadosGeral.scoreboard, 'geral', false);
+  renderScoreboard(_dadosGeral.scoreboard, 'geral', !!_dadosGeral._faixa);
   renderPrevisaoTable(_dadosGeral, 'geral');
   // "Leads iniciados" do funil usa leads_total_funil (tudo que entrou nos 4
   // funis, sem precisar de dono ainda) — diferente do consolidado_geral.leads
@@ -2212,6 +2286,392 @@ if (_funisMulti) {
 }
 document.getElementById('funis-container').innerHTML = D.funis.map(f => funilBlockHtml(f, _funisMulti)).join('');
 D.funis.forEach(f => montarFunil(f.dados, f.sufixo, f.titulo));
+
+
+}
+</script>
+<script>
+// Recorta a foto do painel de vendas (D) para um período [ini, fim] dentro do mês.
+// Usa só o que a foto traz dia a dia: diários por closer e agendador, ganhos,
+// FPQs, perdidos, campanhas, mapa de calor e ritmo diário.
+window.SFfiltrar = function (D0, ini, fim) {
+  const D = JSON.parse(JSON.stringify(D0));
+  const mi = D.periodo_inicio, mf = D.periodo_fim;
+  if (ini < mi) ini = mi;
+  if (fim > mf) fim = mf;
+  const em = (s) => { if (!s) return false; const d = String(s).slice(0, 10); return d >= ini && d <= fim; };
+  const soma = (o) => Object.keys(o || {}).reduce((t, k) => t + (em(k) ? (Number(o[k]) || 0) : 0), 0);
+  const corta = (o) => { const r = {}; Object.keys(o || {}).forEach((k) => { if (em(k)) r[k] = o[k]; }); return r; };
+  const pct = (a, b) => b ? Math.round(1000 * a / b) / 10 : null;
+  const FOTO = new Set(['contrato_enviado']);
+  const KEYS = ['cc1_realizada', 'cc1_futura', 'fpq_realizada', 'cc2_realizada', 'cc2_futura', 'cc3_realizada', 'cc3_futura', 'contrato_enviado', 'leads', 'contratos', 'contratos_franquia', 'contratos_partner', 'no_show'];
+  function closer(c) {
+    const dia = {};
+    Object.keys(c.diario || {}).forEach((k) => { dia[k] = corta(c.diario[k]); });
+    Object.keys(c.diario || {}).forEach((k) => { if (k in c && typeof c[k] === 'number' && !FOTO.has(k)) c[k] = soma(c.diario[k]); });
+    c.diario = dia;
+    c.conversao = {cc1_para_fpq: pct(c.fpq_realizada, c.cc1_realizada), fpq_para_cc2: pct(c.cc2_realizada, c.fpq_realizada), cc2_para_cc3: pct(c.cc3_realizada, c.cc2_realizada)};
+    if ('pct_no_show' in c) c.pct_no_show = pct(c.no_show, c.cc1_realizada + c.no_show);
+    return c;
+  }
+  function consol(base, lista) {
+    const o = Object.assign({}, base);
+    KEYS.forEach((k) => { if (k in o && !FOTO.has(k)) o[k] = lista.reduce((t, c) => t + (Number(c[k]) || 0), 0); });
+    o.conversao = {cc1_para_fpq: pct(o.fpq_realizada, o.cc1_realizada), fpq_para_cc2: pct(o.cc2_realizada, o.fpq_realizada), cc2_para_cc3: pct(o.cc3_realizada, o.cc2_realizada)};
+    if ('pct_no_show' in o) o.pct_no_show = pct(o.no_show, o.cc1_realizada + o.no_show);
+    return o;
+  }
+  function ranking(det, col) {
+    const leads = (det.detalhe_leads || []), cc1 = (det.detalhe_cc1 || []);
+    const lc = {}, cc = {};
+    leads.forEach((x) => { const v = x[col]; if (v) lc[v] = (lc[v] || 0) + 1; });
+    cc1.forEach((x) => { const v = x[col]; if (v) cc[v] = (cc[v] || 0) + 1; });
+    const itens = [...new Set([...Object.keys(lc), ...Object.keys(cc)])].map((nome) => {
+      const l = lc[nome] || 0, c = cc[nome] || 0;
+      return {nome, leads: l, cc1: c, conversao: l ? Math.round(1000 * c / l) / 10 : null};
+    });
+    const melhores = itens.filter((i) => i.cc1 > 0).sort((a, b) => (b.cc1 - a.cc1) || ((b.conversao || 0) - (a.conversao || 0))).slice(0, 5);
+    let piores = itens.filter((i) => i.leads >= 3);
+    if (!piores.length) piores = itens.filter((i) => i.leads >= 1);
+    piores = piores.sort((a, b) => ((a.conversao ?? 999) - (b.conversao ?? 999)) || (a.cc1 - b.cc1)).slice(0, 5);
+    return {melhores, piores};
+  }
+  function diaAnterior(iso) { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); }
+  let leadsTodos = 0;
+  D.funis.forEach((f) => {
+    const d = f.dados;
+    d.closers = (d.closers || []).map(closer);
+    if (d.closers_geral) d.closers_geral = d.closers_geral.map(closer);
+    // ritmo diário: corta os dias e refaz o ideal só para o período
+    const antes = diaAnterior(ini);
+    Object.keys(d.pace || {}).forEach((k) => {
+      const p = d.pace[k];
+      p.daily = corta(p.daily);
+      if (p.meta && p.ideal_cumulative) {
+        const base = p.ideal_cumulative[antes] || 0, ic = {};
+        Object.keys(p.ideal_cumulative).forEach((dd) => { if (em(dd)) ic[dd] = Math.round(10 * (p.ideal_cumulative[dd] - base)) / 10; });
+        p.ideal_cumulative = ic;
+        p.meta = Math.round(10 * (p.ideal_cumulative[fim] ?? 0)) / 10;
+      }
+    });
+    if (d.pace && d.pace.leads && 'meta_leads' in d && d.meta_leads !== null) d.meta_leads = d.pace.leads.meta;
+    if (d.pace && d.pace.contratos && 'meta_contratos' in d && d.meta_contratos !== null) d.meta_contratos = d.pace.contratos.meta;
+    const leadsPace = d.pace && d.pace.leads ? soma(d.pace.leads.daily) : 0;
+    leadsTodos += leadsPace;
+    if (d.consolidado) {
+      const c = consol(d.consolidado, d.closers);
+      if ('leads' in c && d.pace && d.pace.leads) c.leads = leadsPace;
+      if ('leads_atribuidos_closers' in c) c.leads_atribuidos_closers = d.closers.reduce((t, x) => t + (x.leads || 0), 0);
+      if ('leads_funil' in c) c.leads_funil = (d.ranking.detalhe_leads || []).filter((x) => em(x.data)).length;
+      delete c.leads_qualificados; delete c.cc1_agendado; // só existem para o mês inteiro
+      d.consolidado = c;
+    }
+    if (d.consolidado_geral && d.closers_geral) d.consolidado_geral = consol(d.consolidado_geral, d.closers_geral);
+    d.ganhos = (d.ganhos || []).filter((g) => em(g.won_time));
+    d.fpqs_recebidas = (d.fpqs_recebidas || []).filter((r) => em(r.data));
+    if (d.fpqs_recebidas_geral) d.fpqs_recebidas_geral = d.fpqs_recebidas_geral.filter((r) => em(r.data));
+    // perdidos
+    const lista = ((d.perdidos && d.perdidos.detalhe) || []).filter((x) => em(x.data));
+    const mQ = {}, mE = {};
+    lista.forEach((x) => { const k = x.motivo || 'Não informado'; if (x.pela_qualificadora) mQ[k] = (mQ[k] || 0) + 1; else mE[k] = (mE[k] || 0) + 1; });
+    const motivos = [...new Set(lista.map((x) => x.motivo || 'Não informado'))];
+    const q = lista.filter((x) => x.pela_qualificadora).length;
+    d.perdidos = {total: lista.length, pela_qualificadora: q, apos_repasse: lista.length - q, detalhe: lista,
+      por_motivo: motivos.map((m) => ({motivo: m, total: (mQ[m] || 0) + (mE[m] || 0), qualificadora: mQ[m] || 0, expansao: mE[m] || 0})).sort((a, b) => b.total - a.total)};
+    // campanhas e criativos
+    const r = d.ranking || {};
+    r.detalhe_leads = (r.detalhe_leads || []).filter((x) => em(x.data));
+    r.detalhe_cc1 = (r.detalhe_cc1 || []).filter((x) => em(x.data));
+    r.campanhas = ranking(r, 'utm_campanha');
+    r.criativos = ranking(r, 'utm_criativo');
+    // mapa de calor
+    if (d.heatmap_cc1) {
+      const h = d.heatmap_cc1;
+      h.detalhe = (h.detalhe || []).filter((x) => em(x.data));
+      const m = h.dias.map(() => h.horas.map(() => 0));
+      h.detalhe.forEach((x) => {
+        const wd = (new Date(x.data + 'T12:00:00Z').getUTCDay() + 6) % 7, hi = h.horas.indexOf(x.hora);
+        if (wd <= 4 && hi >= 0) m[wd][hi]++;
+      });
+      h.matriz = m;
+    }
+    // time de agendamento
+    if (d.agendadores) d.agendadores = d.agendadores.map((a) => {
+      const di = {}; Object.keys(a.diario || {}).forEach((k) => { di[k] = corta(a.diario[k]); });
+      const s = (k) => soma((a.diario || {})[k]);
+      const leads = s('leads_recebidos'), ag = s('agendamentos'), real = s('realizadas'), fut = s('a_acontecer'), ns = s('no_show');
+      return Object.assign({}, a, {leads_recebidos: leads, agendamentos: ag, realizadas: real, a_acontecer: fut, no_show: ns,
+        pct_agendamento: pct(ag, leads), pct_realizada: pct(real, ag), pct_no_show: pct(ns, ag), faltam_agendamentos: 0, faltam_realizadas: 0, diario: di});
+    });
+    // placar: realizado do período (no Inbound, todos os funis)
+    const fonte = d.closers_geral && d.closers_geral.length ? d.closers_geral : d.closers;
+    const sm = (k) => fonte.reduce((t, c) => t + soma(((c.diario || {})[k]) ? Object.fromEntries(Object.entries(c.diario[k])) : {}), 0);
+    if (d.scoreboard) Object.assign(d.scoreboard, {
+      contratos_fechados: sm('contratos'), contratos_fechados_franquia: sm('contratos_franquia'), contratos_fechados_partner: sm('contratos_partner'),
+      venda_realizada_total: sm('venda'), caixa_realizado_total: sm('caixa')});
+    d.periodo_inicio = ini; d.periodo_fim = fim;
+    d._faixa = true;
+  });
+  D.funis.forEach((f) => { if (f.dados.consolidado_geral && 'leads_total_funil' in f.dados.consolidado_geral) f.dados.consolidado_geral.leads_total_funil = leadsTodos; });
+  D.periodo_inicio = ini; D.periodo_fim = fim; D._faixa = true;
+  return D;
+};
+
+</script>
+<script>
+// Ritmo da meta dos SDRs (16/12/2026, pedido do Maurício): um quadro por SDR no topo
+// da visão geral, refeito a cada atualização do robô, com quanto falta por dia útil
+// e se ele está à frente ou atrás do ritmo da meta do mês.
+// Meta (Circular 002, config.py): agendar 30% dos leads recebidos e realizar 65% dos
+// agendamentos. Como os leads chegam ao longo do mês, a meta do mês usa os leads
+// projetados: leads até hoje / dias úteis passados x dias úteis do mês.
+// "Ritmo de hoje" = 30% dos leads recebidos até agora (o mesmo "Faltam" da tabela).
+window.SFritmoSDR = function (wrap, D0) {
+  if (!wrap || !D0 || !D0.ritmo) return null;
+  const f = (D0.funis || []).find((x) => x.dados && Array.isArray(x.dados.agendadores) && x.dados.agendadores.length);
+  if (!f) return null;
+  const gerado = String(D0.gerado_em || '');
+  // Só no mês em andamento: em mês fechado não há "por dia" a fazer.
+  const hoje = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+  if (!gerado || hoje > D0.periodo_fim || hoje < D0.periodo_inicio) return null;
+  const meta = f.dados.agendadores_meta || {};
+  const pAg = (meta.meta_agendamento_pct || 30) / 100, pRe = (meta.meta_realizada_pct || 65) / 100;
+  const tot = D0.ritmo.dias_uteis_total || 0, pas = D0.ritmo.dias_uteis_passados || 0;
+  if (!tot || !pas) return null;
+  // Dias úteis que ainda dá para trabalhar, contando hoje (o dia de hoje está em "passados").
+  const resta = Math.max(1, tot - pas + 1);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const plural = (n, s, p) => n + ' ' + (n === 1 ? s : p);
+
+  function conta(feito, metaMes, esperado) {
+    const falta = Math.max(0, metaMes - feito);
+    const dif = Math.round(feito - esperado);
+    return {feito, meta: metaMes, esperado, falta, porDia: Math.ceil(falta / resta), dif};
+  }
+  function chip(dif, nome) {
+    if (dif >= 0) return '<span class="rs-chip rs-ok">' + (dif > 0 ? plural(dif, nome + ' à frente', nome + 's à frente') : 'No ritmo') + '</span>';
+    return '<span class="rs-chip rs-atras">' + plural(-dif, nome, nome + 's') + ' atrás do ritmo</span>';
+  }
+  function barra(c) {
+    const max = Math.max(c.meta, c.feito, 1);
+    const w = Math.min(100, 100 * c.feito / max), m = Math.min(100, 100 * c.esperado / max);
+    const cor = c.feito >= c.esperado ? 'var(--green)' : 'var(--orange)';
+    return '<div class="rs-barra"><div class="rs-feito" style="width:' + w.toFixed(1) + '%;background:' + cor + '"></div>' +
+      '<div class="rs-marca" style="left:' + m.toFixed(1) + '%" title="Onde deveria estar hoje"></div></div>';
+  }
+
+  const blocos = f.dados.agendadores.map((a) => {
+    const leads = a.leads_recebidos || 0;
+    const proj = leads / pas * tot;
+    const metaAg = Math.round(pAg * proj), metaRe = Math.round(pRe * metaAg);
+    const ag = conta(a.agendamentos || 0, metaAg, pAg * leads);
+    const re = conta(a.realizadas || 0, metaRe, pRe * pAg * leads);
+    const fim = ag.falta === 0
+      ? '<div class="rs-grande rs-verde">Meta de agendamentos batida</div>'
+      : '<div class="rs-grande">' + ag.porDia + '<span> agendamentos por dia</span></div>' +
+        '<div class="rs-sub">para bater a meta do mês: faltam ' + ag.falta + ' em ' + plural(resta, 'dia útil', 'dias úteis') + ', contando hoje</div>';
+    return '<div class="rs-sdr">' +
+      '<div class="rs-topo"><b>' + esc(a.nome) + '</b>' + chip(ag.dif, 'agendamento') + '</div>' +
+      fim +
+      barra(ag) +
+      '<div class="rs-legenda">' + ag.feito + ' de ' + ag.meta + ' agendamentos · a marca é onde deveria estar hoje (' + Math.round(ag.esperado) + ')</div>' +
+      '<div class="rs-linha2"><span>Realizadas: ' + re.feito + ' de ' + re.meta + '</span>' +
+        (re.falta ? '<span>' + re.porDia + ' por dia</span>' : '<span class="rs-verde">batida</span>') + chip(re.dif, 'realizada') + '</div>' +
+      '</div>';
+  });
+
+  const hora = gerado.length >= 16 ? gerado.slice(8, 10) + '/' + gerado.slice(5, 7) + ' às ' + gerado.slice(11, 16) : '';
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.id = 'card-ritmo-sdr';
+  card.innerHTML = '<h2>Ritmo da meta dos SDRs <span class="hint">— meta: agendar ' + Math.round(pAg * 100) + '% dos leads do mês e realizar ' +
+    Math.round(pRe * 100) + '% dos agendamentos. Dia ' + pas + ' de ' + tot + ' dias úteis.</span></h2>' +
+    (hora ? '<div class="rs-atual">Atualizado em ' + hora + '</div>' : '') +
+    '<div class="rs-grade">' + blocos.join('') + '</div>' +
+    '<details class="rs-como"><summary>Como a conta é feita</summary><p>A meta do mês usa os leads projetados: leads recebidos até agora, divididos pelos dias úteis já passados, vezes os dias úteis do mês. ' +
+    'A marca na barra é onde o SDR deveria estar hoje (' + Math.round(pAg * 100) + '% dos leads que ele já recebeu). "Por dia" divide o que falta pelos dias úteis que sobram, contando hoje.</p></details>';
+  return card;
+};
+
+</script>
+<script id="painel-v2">
+// Painel v2 (14/12/2026): menu "Ver" para abrir uma parte de cada vez, período no
+// topo (hoje, ontem, esta semana, semana passada ou datas) que recorta a página
+// inteira, tabela dos SDRs na visão geral, títulos do relatório sem "(c/ valor)"
+// e "(grátis)", e exportar só o que está na tela.
+(function () {
+  const wrap = document.querySelector('.wrap');
+  if (!wrap || typeof window.sfRender !== 'function' || !window.SF_D0) return;
+  const SHELL = wrap.innerHTML;
+  // Meses até outubro/2026 guardavam um funil por página, sem a lista "funis":
+  // monta essa lista para desenharem no layout atual.
+  if (window.SF_D0 && !Array.isArray(window.SF_D0.funis)) {
+    const v = window.SF_D0, t = v.pagina_titulo || '';
+    const suf = /outbound/i.test(t) ? 'outbound' : /rebarba/i.test(t) ? 'rebarba' : 'inbound';
+    const cor = {inbound: '#a855f7', outbound: '#f97316', rebarba: '#22c55e'}[suf];
+    window.SF_D0 = Object.assign({}, v, {funis: [{sufixo: suf, cor, titulo: suf.toUpperCase(), badge: '', dados: v}]});
+  }
+  const D0 = window.SF_D0;
+
+  // ---------- Ver ----------
+  const selPag = document.querySelector('#sel-pag');
+  const cap = (s) => String(s || '').charAt(0) + String(s || '').slice(1).toLowerCase();
+  const partes = [['geral', 'Visão geral']].concat((D0.funis || []).map((f) => [f.sufixo, cap(f.titulo)])).concat([['tudo', 'Tudo na mesma página']]);
+  if (selPag) selPag.replaceChildren(...partes.map(([v, l]) => new Option(l, v)));
+  let atual = (D0.funis || []).length > 1 ? 'geral' : 'tudo';
+  if ((D0.funis || []).length <= 1 && selPag) { // página de um funil só: não há partes para escolher
+    selPag.hidden = true;
+    const lb = document.querySelector('label[for="sel-pag"]'); if (lb) lb.hidden = true;
+  }
+  function aplicarPag() {
+    wrap.querySelectorAll('[data-pag]').forEach((el) => { el.hidden = atual !== 'tudo' && !el.getAttribute('data-pag').split(' ').includes(atual); });
+    if (selPag) selPag.value = atual;
+  }
+  if (selPag) selPag.addEventListener('change', () => { atual = selPag.value; aplicarPag(); window.scrollTo(0, 0); });
+
+  // ---------- Período ----------
+  const dt = (s) => new Date(s + 'T12:00:00Z');
+  const iso = (d) => d.toISOString().slice(0, 10);
+  const add = (s, n) => { const d = dt(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+  const hoje = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+  const ddmm = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
+  const valida = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
+  function faixaDe(v) {
+    const h = hoje(), seg = add(h, -((dt(h).getUTCDay() + 6) % 7));
+    if (v === 'hoje') return {ini: h, fim: h, nome: 'Hoje'};
+    if (v === 'ontem') { const o = add(h, -1); return {ini: o, fim: o, nome: 'Ontem'}; }
+    if (v === 'esta') return {ini: seg, fim: h, nome: 'Esta semana'};
+    if (v === 'passada') return {ini: add(seg, -7), fim: add(seg, -1), nome: 'Semana passada'};
+    return null;
+  }
+  const rotulo = (f) => { const r = f.ini === f.fim ? ddmm(f.ini) : ddmm(f.ini) + ' a ' + ddmm(f.fim); return f.nome ? f.nome + ' (' + r + ')' : r; };
+  const sel = document.querySelector('#sel-faixa'), box = document.querySelector('#faixa-datas');
+  const ei = document.querySelector('#faixa-ini'), ef = document.querySelector('#faixa-fim'), ok = document.querySelector('#faixa-ok');
+  const aviso = document.querySelector('#faixa-aviso');
+  // Mês fechado: hoje e semanas recentes ficam fora dele, então só sobram mês inteiro e datas.
+  if (sel) ['hoje', 'ontem', 'esta', 'passada'].forEach((v) => {
+    const f = faixaDe(v), o = sel.querySelector('option[value="' + v + '"]');
+    if (o && (f.fim < D0.periodo_inicio || f.ini > D0.periodo_fim)) o.remove();
+  });
+  if (ei) { ei.min = D0.periodo_inicio; ei.max = D0.periodo_fim; }
+  if (ef) { ef.min = D0.periodo_inicio; ef.max = D0.periodo_fim; }
+  function datasDigitadas() {
+    const a = ei.value, b = ef.value;
+    const bom = valida(a) && valida(b) && a <= b;
+    ei.className = bom || !a ? '' : 'sf-ruim'; ef.className = bom || !b ? '' : 'sf-ruim';
+    return bom ? {ini: a, fim: b, nome: ''} : null;
+  }
+  function aplicarFaixa(f) {
+    window.SF_FAIXA = f ? {ini: f.ini, fim: f.fim, rotulo: rotulo(f)} : null;
+    render();
+  }
+  if (sel) sel.addEventListener('change', () => {
+    const v = sel.value;
+    if (box) box.hidden = v !== 'pers';
+    if (v === 'pers') {
+      if (!ei.value && !ef.value) { const f = faixaDe('passada'); ei.value = f.ini < D0.periodo_inicio ? D0.periodo_inicio : f.ini; ef.value = f.fim < D0.periodo_inicio ? D0.periodo_inicio : f.fim; }
+      const f = datasDigitadas(); if (f) aplicarFaixa(f);
+      return;
+    }
+    aplicarFaixa(v === 'mes' ? null : faixaDe(v));
+  });
+  if (ok) ok.addEventListener('click', () => { const f = datasDigitadas(); if (f) aplicarFaixa(f); else (ei.value ? ef : ei).focus(); });
+  [ei, ef].forEach((x) => x && x.addEventListener('change', datasDigitadas));
+
+  // ---------- Desenho ----------
+  function limparRotulos(D) {
+    (D.funis || []).forEach((f) => ['relatorio_metrics', 'relatorio_metrics_geral'].forEach((k) => {
+      if (Array.isArray(f.dados && f.dados[k])) f.dados[k].forEach((m) => { if (typeof m[1] === 'string') m[1] = m[1].replace(/\s*\((c\/ valor|grátis)\)/, ''); });
+    }));
+    ['relatorio_metrics', 'relatorio_metrics_geral'].forEach((k) => {
+      if (Array.isArray(D[k])) D[k].forEach((m) => { if (typeof m[1] === 'string') m[1] = m[1].replace(/\s*\((c\/ valor|grátis)\)/, ''); });
+    });
+  }
+  function copiaParaGeral(orig, novoId) {
+    const c = orig.cloneNode(true);
+    c.id = novoId;
+    c.removeAttribute('data-pag');
+    c.querySelectorAll('[id]').forEach((x) => { x.id = x.id.replace(/-inbound$/, '-geral'); });
+    const h2 = c.querySelector('h2');
+    if (h2 && h2.firstChild && h2.firstChild.nodeType === 3) h2.firstChild.textContent = h2.firstChild.textContent.replace(/\s*$/, '') + ' (Inbound) ';
+    return c;
+  }
+  const graficosGeral = [];
+  function redesenharGraficos(box) {
+    if (!window.Chart) return;
+    box.querySelectorAll('canvas').forEach((cv) => {
+      const orig = document.getElementById(cv.id.replace(/-geral$/, '-inbound'));
+      const ch = orig && window.Chart.getChart(orig);
+      if (!ch) return;
+      const novo = document.createElement('canvas');
+      novo.id = cv.id;
+      cv.replaceWith(novo);
+      try {
+        graficosGeral.push(new window.Chart(novo, { type: ch.config.type, data: ch.config.data, options: ch.config.options, plugins: ch.config.plugins }));
+      } catch (e) { console.error(e); }
+    });
+  }
+  function render() {
+    const F = window.SF_FAIXA;
+    let D = JSON.parse(JSON.stringify(D0));
+    limparRotulos(D);
+    const fora = !!F && (F.fim < D.periodo_inicio || F.ini > D.periodo_fim);
+    if (F && !fora && window.SFfiltrar) { try { D = window.SFfiltrar(D, F.ini, F.fim); } catch (e) { console.error(e); } }
+    graficosGeral.splice(0).forEach((g) => { try { g.destroy(); } catch (e) {} });
+    wrap.innerHTML = SHELL;
+    try { window.sfRender(D); } catch (e) { console.error(e); }
+    const geral = wrap.querySelector('#geral-container'), funis = wrap.querySelector('#funis-container');
+    if (fora) {
+      const msg = '<div class="card" data-pag="' + partes.map((p) => p[0]).join(' ') + '"><h2>Período fora deste mês</h2><p style="color:var(--text-dim)">Esta página mostra ' + D.mes_label + '. Para outros meses, use o Histórico ou o Período personalizado no topo.</p></div>';
+      if (geral) geral.innerHTML = msg;
+      if (funis) funis.innerHTML = '';
+    }
+    if (F && !fora) wrap.querySelectorAll('.dia-badge').forEach((x) => { x.textContent = '— ' + F.rotulo; });
+    if (geral) geral.setAttribute('data-pag', 'geral');
+    const secs = wrap.querySelectorAll('#funis-container > section');
+    if (!fora) (D.funis || []).forEach((f, i) => { if (secs[i]) secs[i].setAttribute('data-pag', f.sufixo); });
+    // Time de agendamento (SDRs) também na visão geral, logo abaixo do Placar
+    const agIn = wrap.querySelector('#card-agendadores-inbound'), plG = wrap.querySelector('#card-placar-geral');
+    if (!fora && agIn && plG) {
+      const ag = agIn.cloneNode(true);
+      ag.id = 'card-agendadores-geral';
+      ag.querySelectorAll('[id]').forEach((x) => { x.id = x.id.replace(/-inbound$/, '-geral'); });
+      const h2 = ag.querySelector('h2');
+      if (h2 && h2.firstChild && h2.firstChild.nodeType === 3) h2.firstChild.textContent = 'Time de agendamento (SDRs) ';
+      plG.after(ag);
+    }
+    // Ritmo da meta dos SDRs (mês inteiro, não muda com o período escolhido), logo abaixo do Placar
+    if (!fora && plG && window.SFritmoSDR) {
+      try { const rs = window.SFritmoSDR(wrap, D0); if (rs) plG.after(rs); } catch (e) { console.error(e); }
+    }
+    // Ritmo por indicador e Mapa de calor do Inbound também na visão geral (16/12/2026):
+    // cópia dos quadros do funil Inbound, com os gráficos redesenhados na cópia.
+    if (!fora && plG) {
+      const ondeRitmo = wrap.querySelector('#card-agendadores-geral') || plG;
+      const ritIn = wrap.querySelector('#card-ritmo-inbound');
+      if (ritIn) {
+        const rc = copiaParaGeral(ritIn, 'card-ritmo-geral');
+        ondeRitmo.after(rc);
+        redesenharGraficos(rc);
+      }
+      const hmIn = wrap.querySelector('#heatmap-cc1-inbound');
+      const hmCard = hmIn && hmIn.closest('.card');
+      const geralBox = wrap.querySelector('#geral-container');
+      if (hmCard && geralBox) {
+        const hc = copiaParaGeral(hmCard, 'card-heatmap-geral');
+        hc.style.removeProperty('flex');
+        geralBox.appendChild(hc);
+      }
+    }
+    const st = wrap.querySelector('#subtitle');
+    if (st && F) st.textContent += ' · vendo ' + F.rotulo;
+    if (aviso) aviso.textContent = F ? 'Mostrando ' + F.rotulo + '. Metas aparecem proporcionais ao período; leads qualificados e agendados só no mês inteiro.' : '';
+    aplicarPag();
+  }
+  window.SFrender = render;
+  window.addEventListener('beforeprint', () => { if (window.__sfBeforePrint) window.__sfBeforePrint(); graficosGeral.forEach((g) => g.resize()); });
+  render();
+})();
 
 </script>
 </body>
