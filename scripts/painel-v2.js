@@ -16,7 +16,7 @@ const fs = require('fs');
 const path = require('path');
 const site = process.argv[2] || '.';
 // Todas as páginas de mês do painel (atual e fechados, unificado, outbound e rebarba).
-const FORA = new Set(['densidade.html', 'personalizado.html', 'resumo.html', 'equipe.html']);
+const FORA = new Set(['densidade.html', 'personalizado.html', 'resumo.html', 'equipe.html', 'metas.html']);
 const PAGINAS = fs.existsSync(site) ? fs.readdirSync(site).filter((f) => f.endsWith('.html') && !FORA.has(f)) : [];
 const dir = path.join(__dirname, 'painel-v2');
 const ler = (f) => fs.readFileSync(path.join(dir, f), 'utf8');

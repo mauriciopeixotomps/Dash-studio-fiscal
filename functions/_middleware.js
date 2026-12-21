@@ -1,10 +1,10 @@
 // Senhas simples (HTTP Basic Auth), guardadas como "Secret" no projeto Cloudflare
 // Pages (Settings > Variables and secrets), nunca no código:
-//  - RESUMO_SENHA: resumo.html, /insights/*, /reunioes/*, equipe.html (1-1 e escada) e
+//  - RESUMO_SENHA: resumo.html, /insights/*, /reunioes/*, equipe.html (1-1 e escada), metas.html (metas 2027) e
 //    /api/restrito/* (só a senha do resumo abre);
 //  - PAINEL_SENHA: todo o resto do painel. Também abre com a senha do resumo.
 //    Enquanto PAINEL_SENHA não existir no Cloudflare, o painel continua aberto como antes.
-const RESUMO = [/^\/resumo(\.html)?$/, /^\/insights\//, /^\/reunioes\//, /^\/equipe(\.html)?$/, /^\/api\/restrito\//];
+const RESUMO = [/^\/resumo(\.html)?$/, /^\/insights\//, /^\/reunioes\//, /^\/equipe(\.html)?$/, /^\/metas(\.html)?$/, /^\/api\/restrito\//];
 
 function senhaDigitada(request) {
   const cabecalho = request.headers.get('Authorization') || '';
