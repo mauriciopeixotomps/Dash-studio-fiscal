@@ -18,6 +18,11 @@ on:
   schedule:
     - cron: '0 10-23 * * *'  # 7h-20h BRT
     - cron: '0 0 * * *'      # 21h BRT
+    # Virada do mês (dia 1, madrugada): publica o mês que acabou de congelar e a
+    # página do mês novo sem esperar as 7h. Duas tentativas porque o agendamento
+    # do GitHub pode atrasar.
+    - cron: '30 3 1 * *'     # dia 1, 00h30 BRT
+    - cron: '30 4 1 * *'     # dia 1, 01h30 BRT
   workflow_run:
     workflows: ["Botão do resumo e registro das reuniões"]
     types: [completed]
