@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Metas 2027 — Expansão Studio Fiscal</title>
+<style>
+  :root { --bg: #1c1c1c; --card: #262626; --card-hi: #303030; --border: #444444; --text: #fdfdfd; --text-dim: #a3a3a3;
+          --accent: #d5ae77; --accent-dark: #927245; --green: #22c55e; --orange: #f97316; --red: #f25a5a; }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 24px; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  h1 { font-size: 15px; margin: 0 0 4px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  .subtitle { color: var(--text-dim); font-size: 14px; }
+  .page-nav-link, .btn { background: var(--card-hi); border: 1px solid var(--border); color: var(--accent); font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px; text-decoration: none; cursor: pointer; font-family: inherit; }
+  .export-btn { background: transparent; border: 1px solid var(--border); color: var(--text-dim); font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+  .funil-section-header { display: flex; align-items: center; gap: 10px; padding: 10px 18px; margin: 0 0 16px; background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; }
+  .funil-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .funil-titulo { font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .funil-badge { font-size: 11px; color: var(--text-dim); background: var(--card-hi); border: 1px solid var(--border); border-radius: 999px; padding: 3px 11px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -16px rgba(0,0,0,.55); }
+  .card h2 { font-size: 16px; font-weight: 700; margin: 0 0 14px; }
+  .card h2 .hint { color: var(--text-dim); font-weight: 400; font-size: 13px; }
+  .sub { color: var(--text-dim); font-size: 13px; margin: 0 0 14px; line-height: 1.5; }
+  .scoreboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .score-item { background: var(--card-hi); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  .score-item .lbl { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .04em; }
+  .score-item .val { font-size: 28px; font-weight: 700; margin-top: 6px; color: var(--accent); }
+  .score-item .s { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+  .ctl { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 14px; }
+  .ctl label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-dim); }
+  select, input[type=text], input[type=number], input[type=month], input[type=date] { background: var(--card-hi); border: 1px solid var(--border); color: var(--text); font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; font-family: inherit; color-scheme: dark; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: auto; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: bottom; }
+  th { color: var(--text-dim); font-weight: 600; font-size: 11px; line-height: 1.3; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  tbody tr:nth-child(even) td { background: rgba(255,255,255,.018); }
+  .good { color: var(--green); } .warn { color: var(--orange); } .bad { color: var(--red); } .dim { color: var(--text-dim); }
+  .tot td { font-weight: 700; border-top: 2px solid var(--border); background: var(--card); }
+  .aviso { background: var(--card-hi); border: 1px solid var(--accent-dark); border-radius: 12px; padding: 14px 18px; margin-bottom: 22px; font-size: 13px; line-height: 1.5; }
+  .erro { color: var(--red); font-size: 13px; }
+  .regras { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .regras label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-dim); }
+  .regras h3 { grid-column: 1 / -1; font-size: 13px; margin: 8px 0 0; color: var(--text); text-transform: uppercase; letter-spacing: .04em; }
+  details summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; }
+  .chk { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; }
+  @media print { .page-nav-link, .export-btn, .btn, .ctl, form, details { display: none !important; } body { padding: 6px; } }
+.c11 { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.c11-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.c11-lead { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg); font-size: var(--cds-font-size-body); line-height: 1.5; }
+.c11-lead b { font-variant-numeric: tabular-nums; }
+.c11-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+.c11-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: flex-end; }
+.c11-ctl { display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); min-width: 150px; flex: 1 1 150px; max-width: 260px; }
+.c11-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.c11-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+.c11-lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.c11-val { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; min-height: 1.3em; overflow-wrap: anywhere; }
+.c11-cmp { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; min-height: 1.2em; }
+.c11-good { color: var(--color-ok); } .c11-bad { color: var(--color-bad); }
+.c11-h { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.c11-panel { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.c11-chart { position: relative; min-height: 240px; width: 100%; }
+.c11-chart svg { display: block; }
+.c11-chart .tick text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.c11-chart .domain, .c11-chart .tick line { stroke: var(--cds-chart-axis); }
+.c11-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+.c11-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
+.c11-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+.c11-funil { display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-height: 120px; }
+.c11-frow { display: grid; grid-template-columns: minmax(110px, 34%) 1fr; gap: var(--cds-gap-sm); align-items: center; font-size: var(--cds-font-size-caption); }
+.c11-fbar { height: 22px; border-radius: 3px; min-width: 2px; }
+.c11-fwrap { display: flex; align-items: center; gap: var(--cds-gap-sm); font-variant-numeric: tabular-nums; }
+.c11-fconv { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding-left: calc(34% + var(--cds-gap-sm)); }
+.c11-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.c11 details { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.c11 details li { margin: 4px 0; }
+.c11-warn { color: var(--color-warn); }
+.c11-chip { display: inline-block; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
+.c11-scroll { overflow-x: auto; }
+.c11-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.c11-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-gap-xs) var(--cds-gap-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: bottom; }
+.c11-table td { padding: var(--cds-gap-xs) var(--cds-gap-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.c11-table th.n, .c11-table td.n { text-align: right; }
+.c11-table tr.c11-sel td { background: var(--cds-surface-hover, var(--color-border-line)); font-weight: var(--cds-font-weight-medium); }
+.c11-table tr.c11-media td { color: var(--color-fg-muted); font-style: italic; }
+.c11-muted { color: var(--color-fg-muted); }
+.c11-check { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.c11-mini { min-width: 0; }
+.c11-form { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: flex-end; margin-top: var(--cds-gap-md); }
+.c11-input { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 8px; }
+.c11-btn { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 14px; cursor: pointer; }
+.c11-btn:hover { border-color: var(--color-fg-muted); }
+.c11-table td.c11-best { color: var(--accent); font-weight: 700; }
+.c11-table td.c11-first { font-weight: 600; }
+.c11-note { color: var(--color-bad); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+@media print { .c11-controls, .c11-form { display: none; } }
+
+.sf { --color-fg: var(--text); --color-fg-muted: var(--text-dim); --color-panel: var(--card); --color-border-line: var(--border);
+  --color-ok: var(--green); --color-bad: var(--red); --color-warn: var(--orange); --cds-surface-hover: var(--card-hi);
+  --cds-text-secondary: var(--text-dim); --cds-chart-axis: var(--border); --cds-surface-popover: var(--card-hi); --cds-border: var(--border);
+  --cds-radius: 12px; --font-anthropic-sans: -apple-system, 'Segoe UI', Roboto, sans-serif; --font-anthropic-serif: -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); }
+.sf .c11 { gap: 22px; }
+.sf .c11-panel { border-radius: 14px; padding: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -16px rgba(0,0,0,.55); }
+.sf .c11-h { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+.sf .c11-card { background: var(--card-hi); border-radius: 12px; padding: 18px 20px; }
+.sf .c11-lbl { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.sf .c11-val { font-size: 28px; font-weight: 700; color: var(--accent); }
+.sf .c11-lead b { color: var(--accent); }
+.sf .c11-table th { text-transform: uppercase; letter-spacing: .03em; font-size: 12px; font-weight: 600; }
+.sf .c11-table tr.c11-sel td { background: var(--card-hi); color: var(--accent); }
+.sf .dash-select, .sf .c11-input, .sf .c11-btn { background: var(--card-hi); border: 1px solid var(--border); color: var(--text); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; }
+.sf .c11-btn { color: var(--accent); }
+.sf-head { margin-bottom: 18px; }
+
+.um { --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 14px; --cds-gap-lg: 22px; --cds-pad-sm: 8px; --cds-pad-lg: 18px;
+  --cds-font-size-caption: 12px; --cds-font-size-body: 13px; --cds-font-size-heading: 16px; --cds-font-size-title: 26px; --cds-font-weight-medium: 600;
+  --cds-chart-grid: #363636; --cds-chart-reference: #a3a3a3; --cds-chart-muted: #555555; --cds-chart-status-critical: #f25a5a;
+  --cds-shadow-popover: 0 6px 18px rgba(0,0,0,.5); }
+.um .c11-table th, .um .c11-table td { white-space: normal; overflow-wrap: normal; }
+.um .c11-table th { text-transform: none; letter-spacing: 0; font-size: 11px; }
+.um .c11-scroll { overflow-x: auto; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Expansão — metas 2027 (mês, trimestre e ano)</h1>
+      <div class="subtitle" id="subtitle">Área restrita, aberta com a senha do Resumo executivo. Página de teste.</div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="page-nav-link" href="index.html">← Painel do mês</a>
+      <a class="page-nav-link" href="equipe.html">👥 1-1 e escada</a>
+      <button class="export-btn" type="button" id="btn-pdf">🖨 Exportar PDF</button>
+    </div>
+  </header>
+
+  <div id="avisos"></div>
+
+  <section class="card">
+    <div class="ctl">
+      <label>Meta de referência
+        <select id="sel-meta"><option value="m1">Meta 1</option><option value="m2">Meta 2</option><option value="m3" selected>Meta 3</option></select>
+      </label>
+      <label>Mês
+        <select id="sel-mes"></select>
+      </label>
+    </div>
+    <p class="sub" id="regra-txt"></p>
+    <div class="scoreboard" id="placar"></div>
+  </section>
+
+  <div class="funil-section-header"><span class="funil-dot"></span><span class="funil-titulo">Trimestres</span><span class="funil-badge">piso = Meta 1 + 10%</span></div>
+  <section class="card">
+    <h2>Novos franqueados por trimestre <span class="hint">— nunca fechar um trimestre abaixo do piso</span></h2>
+    <table><thead><tr><th>Trimestre</th><th class="n">Meta 1</th><th class="n">Piso</th><th class="n">Meta 2</th><th class="n">Meta 3</th><th class="n">Realizado</th><th class="n">Parceiros</th><th class="n">1º job</th><th>Situação</th></tr></thead><tbody id="tab-tri"></tbody></table>
+  </section>
+
+  <div class="funil-section-header"><span class="funil-dot"></span><span class="funil-titulo">Meses</span><span class="funil-badge">meta escolhida</span></div>
+  <section class="card">
+    <h2>Mês a mês</h2>
+    <table><thead><tr><th>Mês</th><th class="n">Meta</th><th class="n">Piso</th><th class="n">Franquias</th><th class="n">Diferença</th><th class="n">Acumulado</th><th class="n">Meta acumulada</th><th class="n">Parceiros</th><th class="n">1º job</th><th class="n">Venda</th></tr></thead><tbody id="tab-mes"></tbody></table>
+    <p class="sub" style="margin-top:10px">Verde = bateu a meta escolhida · laranja = acima do piso · vermelho = abaixo do piso.</p>
+  </section>
+
+  <div class="funil-section-header"><span class="funil-dot"></span><span class="funil-titulo">Closers</span><span class="funil-badge">franquias no período</span></div>
+  <section class="card">
+    <h2>Por closer <span class="hint" id="closer-txt"></span></h2>
+    <table><thead><tr><th>Closer</th><th class="n">No mês</th><th class="n">No trimestre</th><th class="n">No ano</th><th class="n">Parceiros no ano</th><th class="n">1º job no ano</th><th class="n">Venda no ano</th></tr></thead><tbody id="tab-closer"></tbody></table>
+  </section>
+
+  <section class="card">
+    <details id="det-metas">
+      <summary>Metas cadastradas</summary>
+      <p class="sub" style="margin-top:12px">As metas ficam guardadas só nesta área restrita (Cloudflare), nunca no GitHub. Cole uma linha por mês: <b>mês,meta1,meta2,meta3</b> (novos franqueados). Exemplo: <code>2027-01,10,25,56</code>.</p>
+      <textarea id="txt-metas" rows="14" style="width:100%; background:var(--card-hi); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px; font-family:ui-monospace,monospace; font-size:12px;"></textarea>
+      <div style="display:flex; gap:10px; align-items:center; margin-top:10px;">
+        <button class="btn" type="button" id="btn-salvar">Salvar metas</button>
+        <span class="sub" id="msg-metas" style="margin:0"></span>
+      </div>
+    </details>
+  </section>
+</div>
+<script>
+(function () {
+  const API = '/api/restrito/';
+  const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+  const ANO = '2027';
+  const PISO = 1.10;
+  let D = null, R = null, marcas = {}, METAS = null;
+  const nf = (v) => v == null ? '—' : Number(v).toLocaleString('pt-BR', {maximumFractionDigits: 0});
+  const rs = (v) => v == null ? '—' : 'R$ ' + nf(v);
+  const el = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const tri = (mes) => 'T' + Math.ceil(Number(mes.slice(5, 7)) / 3);
+  const hojeMes = () => new Date().toLocaleDateString('sv-SE', {timeZone: 'America/Sao_Paulo'}).slice(0, 7);
+
+  function avisar(t) { el('avisos').innerHTML = t ? '<div class="aviso">' + t + '</div>' : ''; }
+  function nomeCloser(id) { const c = ((D && D.closers) || []).find((x) => x.id === id); return c ? c.nome : 'Outros'; }
+
+  // Mesma regra do 1-1 e escada: franquia = ganho com valor >= franquia_min e sem "parceria" no título.
+  function franquias() {
+    const min = Number(R && R.franquia_min) || 10000;
+    return ((D && D.ganhos) || []).filter((g) => g.ganho && g.valor >= min && !/parceria/i.test(g.titulo))
+      .map((g) => ({mes: g.ganho.slice(0, 7), closer: nomeCloser(g.closer_id), valor: Number(g.valor) || 0}));
+  }
+  // Parceiros e 1º job: mesma lógica da lista de parceiros do 1-1 e escada (inclui as marcações feitas lá).
+  function parceiros() {
+    if (!D) return [];
+    const min = Number(R && R.franquia_min) || 10000, desde = (R && R.parceria_desde) || '0000';
+    const out = [], vistos = new Set();
+    (D.ganhos || []).forEach((g) => {
+      if (g.pipeline_id !== D.pipeline_parceiros || g.ganho < desde || g.valor >= min) return;
+      const id = 'd' + g.id, m = marcas[id] || {};
+      if (m.removido) return;
+      const pelaRegra = /parceria/i.test(g.titulo) || (g.labels || []).includes(135) || g.valor > 0;
+      const conta = m.conta === undefined ? pelaRegra : m.conta !== false;
+      vistos.add(id);
+      if (conta) out.push({closer: m.closer || nomeCloser(g.closer_id), mes: m.mes || g.ganho.slice(0, 7), job: m.job === true, job_mes: m.job_mes || null});
+    });
+    Object.keys(marcas).forEach((id) => {
+      const m = marcas[id];
+      if (vistos.has(id) || /^d\d+$/.test(id) || m.removido || m.conta === false) return;
+      out.push({closer: m.closer || '—', mes: m.mes || null, job: m.job === true, job_mes: m.job_mes || null});
+    });
+    return out;
+  }
+
+  function linhas() {
+    const ref = el('sel-meta').value, agora = hojeMes();
+    const fs = franquias(), ps = parceiros();
+    let acR = 0, acA = 0;
+    return MESES.map((nome, i) => {
+      const mes = ANO + '-' + String(i + 1).padStart(2, '0');
+      const meta = (METAS && METAS[mes]) || {m1: null, m2: null, m3: null};
+      const alvo = meta[ref];
+      const passou = mes <= agora;
+      const doMes = fs.filter((f) => f.mes === mes);
+      const real = passou ? doMes.length : null;
+      if (real != null) acR += real;
+      acA += alvo || 0;
+      return {mes, nome, tri: tri(mes), m1: meta.m1, m2: meta.m2, m3: meta.m3, alvo,
+        piso: meta.m1 == null ? null : Math.ceil(meta.m1 * PISO), real,
+        dif: real == null || alvo == null ? null : real - alvo,
+        acum: real == null ? null : acR, acum_alvo: acA,
+        parceiros: passou ? ps.filter((p) => p.mes === mes).length : null,
+        jobs: passou ? ps.filter((p) => p.job && p.job_mes === mes).length : null,
+        venda: passou ? doMes.reduce((t, f) => t + f.valor, 0) : null};
+    });
+  }
+
+  function cor(real, alvo, piso) {
+    if (real == null || alvo == null) return 'dim';
+    return real >= alvo ? 'good' : (piso != null && real >= piso ? 'warn' : 'bad');
+  }
+
+  function desenhar() {
+    if (!METAS) { avisar('Faltam as metas. Abra "Metas cadastradas", no fim da página, cole as metas mensais e salve. Elas ficam guardadas só nesta área restrita.'); el('det-metas').open = true; }
+    else if (!D) { avisar('Os números do Pipedrive ainda não chegaram. O robô grava aqui a cada atualização do painel.'); }
+    else avisar('');
+    const L = linhas(), ref = el('sel-meta').value, refNome = 'Meta ' + ref.slice(1);
+    const mesSel = el('sel-mes').value || hojeMes();
+    const linhaMes = L.find((r) => r.mes === mesSel) || L[0];
+    const T = ['T1', 'T2', 'T3', 'T4'].map((t) => {
+      const ms = L.filter((r) => r.tri === t), lanc = ms.filter((r) => r.real != null);
+      const s = (k) => ms.every((r) => r[k] == null) ? null : ms.reduce((a, r) => a + (r[k] || 0), 0);
+      const m1 = s('m1'), m2 = s('m2'), m3 = s('m3');
+      const real = lanc.length ? lanc.reduce((a, r) => a + r.real, 0) : null;
+      const fechado = lanc.length === 3 && ms[2].mes < hojeMes();
+      const piso = m1 == null ? null : Math.ceil(m1 * PISO);
+      let sit = 'Não iniciado';
+      if (real != null) sit = m3 != null && real >= m3 ? 'Meta 3 atingida' : m2 != null && real >= m2 ? 'Meta 2 atingida' : !fechado ? 'Em andamento' : piso != null && real >= piso ? 'Meta 1 + piso' : m1 != null && real >= m1 ? 'Meta 1, abaixo do piso' : 'Abaixo da Meta 1';
+      return {t, m1, m2, m3, piso, real, sit, alvo: {m1, m2, m3}[ref],
+        parceiros: lanc.length ? lanc.reduce((a, r) => a + r.parceiros, 0) : null,
+        jobs: lanc.length ? lanc.reduce((a, r) => a + r.jobs, 0) : null,
+        restantes: ms.filter((r) => r.mes >= hojeMes()).length};
+    });
+    const tSel = T.find((x) => x.t === linhaMes.tri);
+    const ano = {real: L.reduce((a, r) => a + (r.real || 0), 0), acum: L.filter((r) => r.real != null).reduce((a, r) => a + (r.alvo || 0), 0), total: L.reduce((a, r) => a + (r.alvo || 0), 0)};
+    const faltaTri = tSel.alvo == null ? null : Math.max(0, tSel.alvo - (tSel.real || 0));
+    const ritmo = faltaTri == null ? null : tSel.restantes > 0 ? Math.ceil(faltaTri / tSel.restantes) : 0;
+
+    el('regra-txt').textContent = 'Conta como novo franqueado o ganho com valor de R$ ' + nf(Number(R && R.franquia_min) || 10000) + ' ou mais e sem "parceria" no título (mesma regra do 1-1 e escada). Reposição de saídas não entra.';
+    const item = (lbl, val, sub, c) => '<div class="score-item"><div class="lbl">' + esc(lbl) + '</div><div class="val ' + (c || '') + '">' + esc(val) + '</div><div class="s">' + sub + '</div></div>';
+    el('placar').innerHTML =
+      item('Mês · ' + linhaMes.nome, nf(linhaMes.real), refNome + ': ' + nf(linhaMes.alvo) + ' · piso ' + nf(linhaMes.piso), cor(linhaMes.real, linhaMes.alvo, linhaMes.piso)) +
+      item('Trimestre · ' + tSel.t, nf(tSel.real), refNome + ': ' + nf(tSel.alvo) + ' · piso ' + nf(tSel.piso) + (ritmo != null ? ' · faltam ' + nf(faltaTri) + ' (' + nf(ritmo) + '/mês)' : ''), cor(tSel.real, tSel.alvo, tSel.piso)) +
+      item('Ano 2027', nf(ano.real), refNome + ' até agora: ' + nf(ano.acum) + ' · no ano: ' + nf(ano.total), cor(ano.real, ano.acum, null)) +
+      item('Parceiros · 1º job (ano)', nf(L.reduce((a, r) => a + (r.parceiros || 0), 0)) + ' · ' + nf(L.reduce((a, r) => a + (r.jobs || 0), 0)), 'parceiros grátis fechados · parceiros que fecharam o 1º job', '');
+
+    el('tab-tri').innerHTML = T.map((x) => '<tr><td>' + x.t + '</td><td class="n">' + nf(x.m1) + '</td><td class="n">' + nf(x.piso) + '</td><td class="n">' + nf(x.m2) + '</td><td class="n">' + nf(x.m3) +
+      '</td><td class="n ' + cor(x.real, x.alvo, x.piso) + '">' + nf(x.real) + '</td><td class="n">' + nf(x.parceiros) + '</td><td class="n">' + nf(x.jobs) + '</td><td>' + esc(x.sit) + '</td></tr>').join('');
+
+    el('tab-mes').innerHTML = L.map((r) => '<tr><td>' + r.nome + '</td><td class="n">' + nf(r.alvo) + '</td><td class="n">' + nf(r.piso) + '</td><td class="n ' + cor(r.real, r.alvo, r.piso) + '">' + nf(r.real) +
+      '</td><td class="n ' + cor(r.real, r.alvo, r.piso) + '">' + (r.dif == null ? '—' : (r.dif > 0 ? '+' : '') + nf(r.dif)) + '</td><td class="n">' + nf(r.acum) + '</td><td class="n">' + nf(r.acum_alvo) +
+      '</td><td class="n">' + nf(r.parceiros) + '</td><td class="n">' + nf(r.jobs) + '</td><td class="n">' + rs(r.venda) + '</td></tr>').join('');
+
+    const fs = franquias().filter((f) => f.mes.startsWith(ANO)), ps = parceiros().filter((p) => (p.mes || '').startsWith(ANO));
+    const nomes = [...new Set([...((D && D.closers) || []).map((c) => c.nome), ...fs.map((f) => f.closer)])];
+    const rowsC = nomes.map((n) => {
+      const f = fs.filter((x) => x.closer === n);
+      return {n, mes: f.filter((x) => x.mes === linhaMes.mes).length, tri: f.filter((x) => tri(x.mes) === linhaMes.tri).length, ano: f.length,
+        parc: ps.filter((p) => p.closer === n).length, jobs: ps.filter((p) => p.closer === n && p.job).length, venda: f.reduce((t, x) => t + x.valor, 0)};
+    }).filter((r) => r.ano || r.parc).sort((a, b) => b.ano - a.ano || b.parc - a.parc);
+    el('closer-txt').textContent = '— mês ' + linhaMes.nome + ', ' + linhaMes.tri + ' e ano';
+    el('tab-closer').innerHTML = rowsC.length ? rowsC.map((r) => '<tr><td>' + esc(r.n) + '</td><td class="n">' + nf(r.mes) + '</td><td class="n">' + nf(r.tri) + '</td><td class="n">' + nf(r.ano) + '</td><td class="n">' + nf(r.parc) + '</td><td class="n">' + nf(r.jobs) + '</td><td class="n">' + rs(r.venda) + '</td></tr>').join('')
+      : '<tr><td colspan="7" class="dim">Nenhum ganho em 2027 ainda.</td></tr>';
+  }
+
+  function textoMetas() {
+    if (!METAS) return '';
+    return Object.keys(METAS).sort().map((m) => [m, METAS[m].m1, METAS[m].m2, METAS[m].m3].join(',')).join('\n');
+  }
+  function lerTexto(t) {
+    const out = {};
+    t.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).forEach((l) => {
+      const p = l.split(/[,;\t]/).map((x) => x.trim());
+      if (!/^\d{4}-\d{2}$/.test(p[0])) throw new Error('Linha inválida: ' + l);
+      const n = p.slice(1, 4).map((x) => x === '' ? null : Number(x));
+      if (n.some((x) => x != null && !(x >= 0))) throw new Error('Número inválido: ' + l);
+      out[p[0]] = {m1: n[0], m2: n[1], m3: n[2]};
+    });
+    return out;
+  }
+
+  async function carregar() {
+    try {
+      const [r1, r2] = await Promise.all([fetch(API + 'dados', {cache: 'no-store'}), fetch(API + 'metas', {cache: 'no-store'})]);
+      const j1 = await r1.json(), j2 = await r2.json();
+      if (!r1.ok) { avisar(esc(j1.erro || 'Não foi possível carregar os dados.')); return; }
+      D = j1.ganhos; marcas = j1.marcas || {}; R = j1.regras;
+      METAS = r2.ok && j2.metas && Object.keys(j2.metas).length ? j2.metas : null;
+      el('txt-metas').value = textoMetas();
+      if (D && D.gerado_em) el('subtitle').textContent = 'Área restrita · números do Pipedrive lidos em ' + new Date(D.gerado_em).toLocaleString('pt-BR', {timeZone: 'America/Sao_Paulo'}) + ' · página de teste';
+      desenhar();
+    } catch (e) { avisar('Não foi possível carregar os dados: ' + esc(e.message)); }
+  }
+
+  el('sel-mes').innerHTML = MESES.map((n, i) => '<option value="' + ANO + '-' + String(i + 1).padStart(2, '0') + '">' + n + '/' + ANO.slice(2) + '</option>').join('');
+  const atual = hojeMes(); el('sel-mes').value = atual >= ANO + '-01' && atual <= ANO + '-12' ? atual : ANO + '-01';
+  el('sel-meta').addEventListener('change', desenhar);
+  el('sel-mes').addEventListener('change', desenhar);
+  el('btn-pdf').addEventListener('click', () => window.print());
+  el('btn-salvar').addEventListener('click', async () => {
+    let novo;
+    try { novo = lerTexto(el('txt-metas').value); } catch (e) { el('msg-metas').textContent = e.message; return; }
+    el('msg-metas').textContent = 'Salvando…';
+    try {
+      const r = await fetch(API + 'metas', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({metas: novo})});
+      const j = await r.json();
+      if (!r.ok) { el('msg-metas').textContent = j.erro || 'Não foi salvo.'; return; }
+      METAS = novo; el('msg-metas').textContent = 'Metas salvas.'; desenhar();
+    } catch (e) { el('msg-metas').textContent = 'Não foi salvo: ' + e.message; }
+  });
+  carregar();
+})();
+</script>
+</body>
+</html>

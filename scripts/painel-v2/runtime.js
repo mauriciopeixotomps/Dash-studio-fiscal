@@ -147,6 +147,11 @@
     if (!fora && plG && window.SFritmoSDR) {
       try { const rs = window.SFritmoSDR(wrap, D0); if (rs) plG.after(rs); } catch (e) { console.error(e); }
     }
+    // Metas da Expansão 2027 (mês, trimestre e ano), fechado por padrão, logo abaixo do Placar.
+    // Só aparece de jan/2027 em diante; os números só abrem com a senha do Resumo executivo.
+    if (!fora && plG && window.SFmetas2027) {
+      try { const mt = window.SFmetas2027(wrap, D0); if (mt) plG.after(mt); } catch (e) { console.error(e); }
+    }
     // Ritmo por indicador e Mapa de calor do Inbound também na visão geral (16/12/2026):
     // cópia dos quadros do funil Inbound, com os gráficos redesenhados na cópia.
     if (!fora && plG) {

@@ -5,6 +5,8 @@
 //   GET  /api/restrito/dias    -> { dias } (números do 1-1 por pessoa e dia)
 //   POST /api/restrito/marca   -> { id, campos } grava a marcação de um parceiro
 //   POST /api/restrito/regras  -> objeto com as regras da escada
+//   GET  /api/restrito/metas   -> { metas } (metas mensais de novos franqueados, metas.html)
+//   POST /api/restrito/metas   -> { metas: { 'AAAA-MM': { m1, m2, m3 } } }
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
 });
@@ -33,6 +35,24 @@ export async function onRequest({ request, env, params }) {
     marcas[id] = atual;
     await kv.put('marcas', JSON.stringify(marcas));
     return json({ ok: true, marca: atual });
+  }
+  if (request.method === 'GET' && rota === 'metas') {
+    return json({ metas: await ler('metas', null) });
+  }
+  if (request.method === 'POST' && rota === 'metas') {
+    let corpo; try { corpo = await request.json(); } catch (e) { return json({ erro: 'Pedido inválido.' }, 400); }
+    const metas = corpo && corpo.metas;
+    if (!metas || typeof metas !== 'object' || Array.isArray(metas)) return json({ erro: 'Pedido inválido.' }, 400);
+    const limpo = {};
+    for (const [mes, v] of Object.entries(metas)) {
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(mes) || !v || typeof v !== 'object') return json({ erro: 'Mês inválido: ' + mes }, 400);
+      const n = (x) => (x === null || x === undefined || x === '' ? null : Number(x));
+      const linha = { m1: n(v.m1), m2: n(v.m2), m3: n(v.m3) };
+      if (Object.values(linha).some((x) => x !== null && !(Number.isFinite(x) && x >= 0))) return json({ erro: 'Número inválido em ' + mes }, 400);
+      limpo[mes] = linha;
+    }
+    await kv.put('metas', JSON.stringify(limpo));
+    return json({ ok: true });
   }
   if (request.method === 'POST' && rota === 'regras') {
     let corpo; try { corpo = await request.json(); } catch (e) { return json({ erro: 'Pedido inválido.' }, 400); }

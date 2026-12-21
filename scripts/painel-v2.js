@@ -16,7 +16,7 @@ const fs = require('fs');
 const path = require('path');
 const site = process.argv[2] || '.';
 // Todas as páginas de mês do painel (atual e fechados, unificado, outbound e rebarba).
-const FORA = new Set(['densidade.html', 'personalizado.html', 'resumo.html', 'equipe.html']);
+const FORA = new Set(['densidade.html', 'personalizado.html', 'resumo.html', 'equipe.html', 'metas.html']);
 const PAGINAS = fs.existsSync(site) ? fs.readdirSync(site).filter((f) => f.endsWith('.html') && !FORA.has(f)) : [];
 const dir = path.join(__dirname, 'painel-v2');
 const ler = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
@@ -44,6 +44,36 @@ function atualizarRuntime(html) {
   if (i < 0 || j < 0) return null;
   const novo = html.slice(0, i) + tag + '\n' + ler('runtime.js') + '\n' + html.slice(j);
   return novo === html ? null : novo;
+}
+
+// Quadro "Metas da Expansão 2027" (21/12/2026): script e estilo próprios, trocados
+// sempre que mudam. O script só desenha o quadro nas páginas de jan/2027 em diante.
+function atualizarMetas(html) {
+  const js = '<script id="metas-2027">\n' + ler('metas-2027.js') + '\n</script>\n';
+  const css = '/* metas-2027:inicio */\n' + ler('metas-2027.css') + '\n/* metas-2027:fim */\n';
+  let s = html;
+  const i = s.indexOf('<script id="metas-2027">');
+  if (i >= 0) {
+    const j = s.indexOf('</script>', i);
+    if (j < 0) return null;
+    s = s.slice(0, i) + js + s.slice(j + '</script>\n'.length);
+  } else {
+    const k = s.indexOf('<script id="painel-v2">');
+    if (k < 0) return null;
+    s = s.slice(0, k) + js + s.slice(k);
+  }
+  const a = s.indexOf('/* metas-2027:inicio */');
+  if (a >= 0) {
+    const fim = '/* metas-2027:fim */\n';
+    const b = s.indexOf(fim, a);
+    if (b < 0) return null;
+    s = s.slice(0, a) + css + s.slice(b + fim.length);
+  } else {
+    const e = s.indexOf('</style>');
+    if (e < 0) return null;
+    s = s.slice(0, e) + css + s.slice(e);
+  }
+  return s === html ? null : s;
 }
 
 function aplicar(html) {
@@ -123,6 +153,8 @@ for (const f of PAGINAS) {
       if (!refeita) throw e;
       novo = aplicar(refeita); // mês antigo, no modelo atual
     }
+    const comMetas = atualizarMetas(novo ?? html);
+    if (comMetas) novo = comMetas;
     if (novo === null) continue;
     fs.writeFileSync(p, novo);
     n++;
