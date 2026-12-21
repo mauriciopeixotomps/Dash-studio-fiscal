@@ -8,23 +8,17 @@
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <style>
   :root {
-    /* Cinza neutro (sem puxar pro marrom) — antes card/card-hi/border/text-dim
-       tinham um viés amarronzado (R>G>B em todos) que, somado ao dourado da
-       marca, deixava o painel "sujo"/baço (pedido do usuário, 12/12/2026). O
-       dourado (--accent/--accent-dark) continua como está — é a identidade
-       visual da marca — só o CINZA de fundo/cards/texto-dim ficou neutro, pra
-       o dourado se destacar mais em vez de se misturar com o resto. */
-    --bg: #1c1c1c;
-    --card: #262626;
-    --card-hi: #303030;
-    --border: #444444;
+    --bg: #1f1f1f;
+    --card: #2a2622;
+    --card-hi: #35302a;
+    --border: #47403a;
     --text: #fdfdfd;
-    --text-dim: #a3a3a3;
+    --text-dim: #a49b8f;
     --accent: #d5ae77;
     --accent-dark: #927245;
     --green: #22c55e;
     --orange: #f97316;
-    --red: #f25a5a;
+    --red: #ef4444;
     --purple: #a855f7;
     --yellow: #eab308;
     --blue: #38bdf8;
@@ -45,25 +39,17 @@
   .page-nav-link {
     background: var(--card-hi); border: 1px solid var(--border); color: var(--accent);
     font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px; text-decoration: none;
-    transition: border-color .15s, background-color .15s;
   }
-  #historico-select {
-    background: var(--card-hi); border: 1px solid var(--border); color: var(--accent);
-    font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer;
-  }
-  .page-nav-link:hover { border-color: var(--accent); background: var(--border); }
+  .page-nav-link:hover { border-color: var(--accent); }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px;
-    margin-bottom: 22px;
-    box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -16px rgba(0,0,0,.55);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
   }
-  .card h2 { font-size: 16px; font-weight: 700; margin: 0 0 16px; color: var(--text); letter-spacing: -.01em; }
+  .card h2 { font-size: 16px; margin: 0 0 16px; color: var(--text); }
   .card h2 .hint { color: var(--text-dim); font-weight: 400; font-size: 13px; }
-  .card h2 .dia-badge { color: var(--accent); font-weight: 700; font-size: 12px; margin-left: 8px; }
-  .card h2 .dia-badge:empty { display: none; }
 
   /* ===== Meta / progresso ===== */
   .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
@@ -73,22 +59,6 @@
   .meta-num { font-size: 36px; font-weight: 700; }
   .meta-num span { font-size: 18px; color: var(--text-dim); font-weight: 400; }
   .progress-track { flex: 1; min-width: 160px; height: 14px; background: var(--card-hi); border-radius: 8px; overflow: hidden; }
-  /* Placar Treinamento de Dezembro (27/11/2026) */
-  .trein-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
-  .trein-item { background: var(--card-hi); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
-  .trein-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-  .trein-head img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
-  .trein-nome { font-weight: 600; font-size: 14px; }
-  .trein-num { font-size: 26px; font-weight: 700; margin-left: auto; white-space: nowrap; }
-  .trein-nome { min-width: 0; }
-  .trein-num span { font-size: 14px; color: var(--text-dim); font-weight: 400; }
-  .trein-dots { display: flex; gap: 6px; margin: 6px 0 8px; }
-  .trein-dot { flex: 1; height: 10px; border-radius: 5px; background: var(--card); border: 1px solid var(--border); }
-  .trein-dot.on { background: var(--accent); border-color: var(--accent); }
-  .trein-dot.won { background: var(--green); border-color: var(--green); }
-  .trein-list { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
-  .trein-total { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .trein-total .val { font-size: 30px; font-weight: 700; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-dark), var(--accent)); border-radius: 8px; transition: width .4s; }
   .meta-pace { color: var(--text-dim); font-size: 13px; }
   .meta-status { font-size: 12px; margin-top: 6px; font-weight: 400; color: var(--text-dim); }
@@ -106,20 +76,12 @@
   .pace-card .pace-title { font-weight: 700; font-size: 14px; }
   .pace-card .pace-nums { font-size: 12px; color: var(--text-dim); }
   .pace-card .pace-nums b { color: var(--text); }
-  .pace-card .pace-chart { height: 130px; overflow: hidden; }
-  .pace-card .pace-chart canvas {
-    /* max-width sempre vence sobre o width que o Chart.js seta inline via JS,
-       não importa o que o resize() tenha medido errado — trava física contra
-       o canvas vazar pro card vizinho (22/10/2026, resize síncrono sozinho
-       não bastou no PDF real exportado: largura ficava presa na medição de
-       antes do layout de impressão recalcular). */
-    max-width: 100% !important;
-  }
+  .pace-card .pace-chart { height: 130px; }
   .pace-card .pace-tag { font-size: 10px; color: var(--text-dim); background: var(--card); border-radius: 999px; padding: 1px 8px; margin-left: 6px; }
   .pace-legend { display: flex; gap: 14px; font-size: 11px; color: var(--text-dim); margin-bottom: 6px; flex-wrap: wrap; }
   .pace-legend span { display: inline-flex; align-items: center; gap: 5px; }
   .pace-legend .sw { width: 14px; height: 0; border-top: 2px solid; display: inline-block; }
-  .pace-legend .sw.dash { border-top-style: dashed; border-top-color: #a3a3a3; }
+  .pace-legend .sw.dash { border-top-style: dashed; border-top-color: #a8a29b; }
   .pace-legend b { color: var(--text); font-weight: 700; }
   .pace-legend .diff-tag { font-weight: 700; }
   .pace-legend .diff-tag.ahead { color: var(--green); }
@@ -213,10 +175,6 @@
   .funnel-fill { height: 100%; border-radius: 6px; background: var(--accent); }
   .funnel-val { text-align: right; font-weight: 600; }
   .funnel-conv { text-align: right; font-size: 12px; color: var(--green); }
-  /* Linha extra (quantas CC1 ainda estão agendadas esperando acontecer) —
-     cai numa linha implícita por baixo do track/val, sem bagunçar as 4
-     colunas normais da linha do funil. */
-  .funnel-extra { grid-column: 2 / 4; font-size: 11px; color: var(--text-dim); margin-top: -4px; }
 
   /* ===== Relatório por closer ===== */
   .relatorio-card + .relatorio-card { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
@@ -240,30 +198,22 @@
   .relatorio-table-wrap table th, .relatorio-table-wrap table td { font-size: 12px; padding: 6px 10px; white-space: nowrap; }
   .relatorio-table-wrap table th:first-child, .relatorio-table-wrap table td:first-child { position: sticky; left: 0; background: var(--card-hi); }
   .relatorio-total td { font-weight: 700; color: var(--text); border-top: 2px solid var(--border); background: var(--card); }
-  .relatorio-resumo td { font-size: 13px; }
-  .relatorio-resumo-destaque td { background: var(--card-hi); border-top: 2px solid var(--accent); color: var(--accent); font-size: 14px; }
   .relatorio-team { margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--accent); }
   .relatorio-team .name { color: var(--accent); }
 
   /* ===== Tabela previsão ===== */
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
-  th { color: var(--text-dim); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
-  /* Zebra leve pra ajudar o olho a seguir a linha em tabelas densas (Previsão,
-     Relatório por closer) — pedido de UX, 10/12/2026. */
-  tbody tr:nth-child(even) td { background: rgba(255,255,255,.018); }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-dim); font-weight: 600; font-size: 12px; text-transform: uppercase; }
   tr:hover td { background: var(--card-hi); }
   .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
   .badge.won { background: rgba(34,197,94,.15); color: var(--green); }
-  .badge.lost, .badge.confianca-perdido { background: rgba(239,68,68,.15); color: var(--red); }
   .badge.open { background: rgba(148,163,184,.15); color: var(--text-dim); }
   .badge.confianca-confiante { background: rgba(34,197,94,.15); color: var(--green); }
   .badge.confianca-quente { background: rgba(213,174,119,.18); color: var(--accent); }
   .badge.confianca-morno { background: rgba(249,115,22,.15); color: var(--orange); }
   .badge.confianca-frio { background: rgba(56,189,248,.15); color: var(--blue); }
   .badge.confianca-em-duvida { background: rgba(239,68,68,.15); color: var(--red); }
-  .data-atrasada { color: var(--orange); font-weight: 700; }
-  .atraso-tag { display: inline-block; margin-left: 5px; font-size: 10px; font-weight: 700; color: var(--orange); cursor: default; }
   a.link { color: var(--accent); text-decoration: none; }
   a.link:hover { text-decoration: underline; }
 
@@ -299,18 +249,12 @@
     .card-row .card { min-width: 0; flex-basis: 100%; }
   }
 
-  /* ===== Exportar página (imagem / PDF) — 31/08/2026 =====
-     Visualmente secundário (sem preenchimento) em relação aos links de
-     navegação (.page-nav-link/#historico-select) — mesma fileira de botões
-     tinha tudo com o mesmo peso visual (10/12/2026, pedido de UX: "contraste
-     pode ser melhorado"), dificultando notar o que é navegação do que é
-     utilitário. */
+  /* ===== Exportar página (imagem / PDF) — 31/08/2026 ===== */
   .export-btn {
-    background: transparent; border: 1px solid var(--border); color: var(--text-dim);
+    background: var(--card-hi); border: 1px solid var(--border); color: var(--accent);
     font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer;
-    transition: border-color .15s, color .15s;
   }
-  .export-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .export-btn:hover { border-color: var(--accent); }
   .export-btn:disabled { opacity: .6; cursor: wait; }
   @media print {
     /* PDF pelo "Imprimir" do navegador.
@@ -327,23 +271,8 @@
        navegadores sempre reserva uma margem não imprimível da impressora). */
     @page { size: A4 landscape; margin: 4mm; }
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    /* 4º ajuste (22/10/2026): achado no PDF real exportado — tabelas largas
-       (Previsão, Relatório por closer) com a última coluna cortada na borda
-       ("DEAL" virando "DE", link "abrir" virando "ab") e o 4º gráfico de cada
-       linha do "Ritmo por indicador" vazando pra fora da página. Causa: o
-       Chrome não reflui o layout pra largura real do papel impresso — ele
-       calcula grid (auto-fit) e tabela com a largura da JANELA/tela (mais
-       larga), e o que não cabe de verdade no papel é cortado na borda direita
-       em vez de quebrar linha/coluna. Força a largura do body pro tamanho
-       real da área imprimível (A4 paisagem 297mm - 2×4mm de margem = 289mm)
-       pra todo mundo que depende da largura do container (grid, tabela,
-       max-width) calcular certo. */
-    /* A regra acima só define a LARGURA — sem margin:auto, a caixa de 289mm
-       fica grudada na borda esquerda da folha (html/body não centralizam
-       filho de largura fixa sozinhos), sobrando um vão vazio à direita em
-       toda página (achado real no PDF exportado, 05/11/2026). */
-    html, body { width: 289mm !important; margin: 0 auto !important; background: var(--bg) !important; }
-    .page-nav-link, .export-btn, #month-nav-link, #paginas-irmas-nav, #historico-select { display: none !important; }
+    html, body { background: var(--bg) !important; }
+    .page-nav-link, .export-btn, #month-nav-link, #paginas-irmas-nav { display: none !important; }
     body { padding: 6px; }
     .card { margin-bottom: 10px; padding: 12px; }
     .pace-card, .score-item, .compare-card, .meta-block, .kpi, .rk-row, .relatorio-card {
@@ -352,171 +281,11 @@
     .relatorio-table-wrap, .heatmap-wrap, [style*="overflow-x:auto"], [style*="overflow-x: auto"] {
       max-height: none !important; overflow: visible !important;
     }
-    .relatorio-table-wrap table th, .relatorio-table-wrap table td {
-      white-space: normal !important; font-size: 10px !important; padding: 4px 6px !important;
-    }
-    /* Previsão tem 15 colunas — a mais larga de todas (closer/funil/lead/
-       modelo/bandeira/confiança/prob./venda/caixa/data/status/venda
-       realizada/caixa realizado/deal); margem extra de segurança além da
-       correção de largura acima.
-       9º ajuste (05/11/2026): esse seletor usava #previsao-table (ID exato)
-       — mas a tabela de verdade no HTML é previsao-table-geral ou
-       previsao-table-${sufixo} (SEMPRE com sufixo, nunca só "previsao-table"
-       sozinho). Ou seja, essa regra (e as duas de baixo) nunca bateu em
-       nada desde o ajuste original de 22/10 — a tabela de Previsão nunca
-       teve font-size/padding/table-layout reduzidos de verdade, só a
-       tabela "Relatório por closer" (que usa a classe .relatorio-table-wrap,
-       essa sim batendo certo). Troca pro seletor de atributo [id^=...], que
-       casa com qualquer sufixo. */
-    [id^="previsao-table"] th, [id^="previsao-table"] td {
-      white-space: normal !important; font-size: 10px !important; padding: 4px 6px !important;
-    }
-    /* 8º ajuste (05/11/2026): achado real no PDF exportado — mesmo com a
-       largura do body corrigida (289mm) e fonte/padding menores, essas duas
-       tabelas (15 e 13 colunas) continuavam mais largas que a página e a(s)
-       última(s) coluna(s) ("Deal", "Caixa realizado") saíam cortadas pra fora
-       da borda direita — table-layout:auto (padrão) deixa o conteúdo de cada
-       célula "empurrar" a tabela pra além dos 100% do container quando não
-       cabe, ignorando a largura do pai. table-layout:fixed trava a tabela
-       nos 100% de verdade (nunca mais larga que o body) e obriga o conteúdo
-       de cada célula a quebrar linha em vez de alargar a coluna. */
-    [id^="previsao-table"], .relatorio-table-wrap table { table-layout: fixed !important; }
-    [id^="previsao-table"] td, [id^="previsao-table"] th,
-    .relatorio-table-wrap table td, .relatorio-table-wrap table th {
-      overflow-wrap: break-word !important; word-break: break-word !important;
-    }
-    /* 3º ajuste (08/09/2026): dois problemas achados no PDF real exportado —
-       (1) título de seção (h2) ficando sozinho no fim de uma página, com o
-       conteúdo dele só começando na página seguinte ("Comparativo entre
-       closers", "Relatório por closer" etc. cortados do corpo). Corrigido
-       evitando quebra logo depois do título/toolbar.
-       (2) a linha "Mapa de calor" + "FPQs recebidas" (.card-row, os dois
-       lado a lado com display:flex) sendo CORTADA no fim da última página
-       em vez de continuar numa página nova — flexbox não sabe fragmentar
-       conteúdo entre páginas de impressão, o navegador simplesmente descarta
-       o que não coube. Corrigido virando bloco empilhado só na impressão,
-       que aí flui e pagina normalmente como o resto do site. */
-    /* 7º ajuste (05/11/2026): o break-after acima evita começar a quebra
-       LOGO DEPOIS do título, mas não protegia o título em si — quando o h2
-       tem um .hint comprido (quebra em 2 linhas), a quebra de página podia
-       cair NO MEIO do próprio título, cortando a frase do hint entre duas
-       páginas (achado real no "Relatório por closer" do Outbound). Com
-       break-inside:avoid o título (com o hint) sempre pula inteiro pra
-       página seguinte quando não cabe o resto dele na atual. */
-    .card > h2, .relatorio-toolbar {
-      break-after: avoid; page-break-after: avoid;
-      break-inside: avoid; page-break-inside: avoid;
-    }
-    .card-row { display: block; }
-    .card-row .card { width: 100%; }
-    /* 5º ajuste (03/11/2026): achado no PDF real — tabela comprida (Previsão,
-       Relatório por closer, Mapa de calor) que quebra no meio entre duas
-       páginas aparecia na página seguinte SEM o cabeçalho (th), só com as
-       linhas de dados/totais soltas, sem dar pra saber o que é cada coluna.
-       Causa: bug conhecido do Chrome — com border-collapse:collapse, o
-       thead não se repete a cada página impressa; só se repete com
-       border-collapse:separate. Aplica só na impressão (na tela continua
-       collapse, igual sempre foi) — como as tabelas daqui só têm borda
-       embaixo de cada linha (nunca borda em cima, nem borda vertical),
-       trocar pra separate não gera linha dupla em nenhuma tabela normal. */
-    table { border-collapse: separate; border-spacing: 0; }
-    tr { break-inside: avoid; page-break-inside: avoid; }
+    .relatorio-table-wrap table th, .relatorio-table-wrap table td { white-space: normal !important; }
   }
-
-  /* ===== Seções por funil (painel unificado) — refatoração multi-funil ===== */
-  .funil-section { margin-bottom: 8px; }
-  .funil-section + .funil-section { margin-top: 28px; }
-  .funil-section-header {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 18px; margin-bottom: 16px;
-    background: var(--card); border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 10px;
-  }
-  .funil-section-header .funil-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-  .funil-section-header .funil-titulo {
-    font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text);
-  }
-  .funil-section-header .funil-badge {
-    font-size: 11px; color: var(--text-dim); background: var(--card-hi);
-    border: 1px solid var(--border); border-radius: 999px; padding: 3px 11px;
-  }
-  @media print {
-    .funil-section-header { break-after: avoid; page-break-after: avoid; break-inside: avoid; }
-  }
-
-/* Painel v2 (14/12/2026): menu Ver e período no topo, tabelas sem rolagem lateral. */
-.sf-nav { position: sticky; top: 0; z-index: 20; max-width: 1280px; margin: -24px auto 22px; padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.sf-nav label { font-size: 13px; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
-#sel-pag, #sel-faixa, .sf-datas input, .sf-btn { background: var(--card-hi); border: 1px solid var(--border); color: var(--accent); font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; font-family: inherit; }
-.sf-datas { display: inline-flex; align-items: center; gap: 6px; }
-.sf-datas[hidden] { display: none; }
-.sf-datas input { color: var(--text); color-scheme: dark; }
-.sf-datas input.sf-ruim { border-color: var(--red); }
-.sf-a { color: var(--text-dim); font-size: 13px; }
-.sf-aviso { flex-basis: 100%; font-size: 12px; color: var(--text-dim); }
-.sf-aviso:empty { display: none; }
-#treinamento-container { display: none !important; }
-.wrap .relatorio-table-wrap, .wrap .heatmap-wrap, .wrap [style*="overflow-x:auto"], .wrap [style*="overflow-x: auto"] { max-height: none !important; overflow-x: auto !important; overflow-y: visible !important; }
-.wrap .relatorio-table-wrap table, .wrap [id^="previsao-table"], .wrap [style*="overflow-x:auto"] > table { table-layout: auto; width: 100%; }
-.wrap .relatorio-table-wrap th, .wrap [id^="previsao-table"] th, .wrap [style*="overflow-x:auto"] th {
-  white-space: normal !important; overflow-wrap: normal; word-break: normal; text-transform: none; letter-spacing: 0;
-  font-size: 11px; line-height: 1.3; font-weight: 600; padding: 6px 6px 8px; vertical-align: bottom; text-align: left; }
-.wrap .relatorio-table-wrap td, .wrap [id^="previsao-table"] td, .wrap [style*="overflow-x:auto"] td {
-  white-space: normal !important; overflow-wrap: break-word; word-break: normal; font-size: 12px; line-height: 1.35; padding: 6px 6px; }
-.wrap .relatorio-table-wrap table th:first-child, .wrap .relatorio-table-wrap table td:first-child { position: static; min-width: 92px; }
-.wrap [id^="previsao-table"] th, .wrap [id^="previsao-table"] td { font-size: 11px; padding: 6px 5px; }
-.wrap [id^="previsao-table"] tbody td:nth-child(1), .wrap [id^="previsao-table"] tbody td:nth-child(7), .wrap [id^="previsao-table"] tbody td:nth-child(8),
-.wrap [id^="previsao-table"] tbody td:nth-child(9), .wrap [id^="previsao-table"] tbody td:nth-child(10), .wrap [id^="previsao-table"] tbody td:nth-child(11),
-.wrap [id^="previsao-table"] tbody td:nth-child(13), .wrap [id^="previsao-table"] tbody td:nth-child(14), .wrap [id^="previsao-table"] tbody td:nth-child(15),
-.wrap [id^="previsao-table"] tfoot td:not(:first-child) { white-space: nowrap !important; }
-.wrap [id^="previsao-table"] .badge { white-space: nowrap; }
-.wrap .card-row .card { min-width: 0; }
-@media print { .sf-nav { display: none !important; } }
-
-/* Ritmo da meta dos SDRs (16/12/2026) */
-#card-ritmo-sdr .rs-atual { font-size: 12px; color: var(--text-dim); margin: -6px 0 14px; }
-#card-ritmo-sdr .rs-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-#card-ritmo-sdr .rs-sdr { background: var(--card-hi); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-#card-ritmo-sdr .rs-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; margin-bottom: 10px; }
-#card-ritmo-sdr .rs-chip { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-#card-ritmo-sdr .rs-ok { color: var(--green); background: rgba(34,197,94,.12); }
-#card-ritmo-sdr .rs-atras { color: var(--orange); background: rgba(249,115,22,.14); }
-#card-ritmo-sdr .rs-grande { font-size: 40px; font-weight: 800; line-height: 1.1; color: var(--accent); }
-#card-ritmo-sdr .rs-grande span { font-size: 16px; font-weight: 500; color: var(--text); }
-#card-ritmo-sdr .rs-grande.rs-verde { font-size: 20px; }
-#card-ritmo-sdr .rs-verde { color: var(--green); }
-#card-ritmo-sdr .rs-sub { font-size: 12px; color: var(--text-dim); margin: 2px 0 12px; }
-#card-ritmo-sdr .rs-barra { position: relative; height: 12px; background: var(--card); border-radius: 6px; overflow: visible; }
-#card-ritmo-sdr .rs-feito { height: 100%; border-radius: 6px; }
-#card-ritmo-sdr .rs-marca { position: absolute; top: -4px; width: 3px; height: 20px; background: var(--text); border-radius: 2px; transform: translateX(-1px); }
-#card-ritmo-sdr .rs-legenda { font-size: 12px; color: var(--text-dim); margin: 8px 0 12px; }
-#card-ritmo-sdr .rs-linha2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; border-top: 1px solid var(--border); padding-top: 10px; }
-#card-ritmo-sdr .rs-como { margin-top: 12px; font-size: 12px; color: var(--text-dim); }
-#card-ritmo-sdr .rs-como summary { cursor: pointer; }
 </style>
 </head>
 <body>
-<nav class="sf-nav" id="sf-nav">
-  <label for="sel-pag">Ver</label>
-  <select id="sel-pag" aria-label="Parte do painel"></select>
-  <label for="sel-faixa">Período</label>
-  <select id="sel-faixa" aria-label="Período dos números">
-    <option value="mes">Mês inteiro</option>
-    <option value="hoje">Hoje</option>
-    <option value="ontem">Ontem</option>
-    <option value="esta">Esta semana</option>
-    <option value="passada">Semana passada</option>
-    <option value="pers">Personalizado</option>
-  </select>
-  <span class="sf-datas" id="faixa-datas" hidden>
-    <input type="date" id="faixa-ini" aria-label="Primeiro dia do período">
-    <span class="sf-a">a</span>
-    <input type="date" id="faixa-fim" aria-label="Último dia do período">
-    <button type="button" class="sf-btn" id="faixa-ok">Ver período</button>
-  </span>
-  <span class="sf-aviso" id="faixa-aviso"></span>
-</nav>
 <div class="wrap">
   <header>
     <div>
@@ -526,25 +295,204 @@
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <a class="page-nav-link" id="month-nav-link" href="#" style="display:none;"></a>
-      <div id="paginas-irmas-nav" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
-      <select id="historico-select" style="display:none;"></select>
-      <a class="page-nav-link" href="personalizado.html">📅 Período personalizado</a>
-      <a class="page-nav-link" href="resumo.html">📋 Resumo executivo</a>
-      <a class="page-nav-link" href="equipe.html">👥 1-1 e escada</a>
+      <div id="paginas-irmas-nav" style="display:flex; gap:8px; flex-wrap:wrap;"></div><select id="historico-select" style="background:var(--card-hi);border:1px solid var(--border);color:var(--accent);font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer;" onchange="if(this.value) location.href=this.value"><option value="">📁 Histórico</option><option value="rebarba.html">Setembro 2026 (atual)</option><option value="rebarba-agosto-2026.html">Agosto 2026</option></select>
       <button class="export-btn" id="export-pdf-btn" title="Abre a caixa de impressão do navegador — escolha 'Salvar como PDF'">🖨 Exportar PDF</button>
       <button class="export-btn" id="export-image-btn" title="Baixa a página inteira como imagem PNG">📷 Exportar imagem</button>
     </div>
   </header>
 
-  <div id="treinamento-container"></div>
-  <div id="geral-container"></div>
-  <div id="funis-container"></div>
+  <div class="card" id="card-placar">
+    <h2>Placar do mês <span class="hint">— Realizado vem direto do Pipedrive (mesmo escopo do Metas do mês); Previsto vem da planilha de previsão</span></h2>
+    <div class="scoreboard">
+      <div class="score-item green">
+        <div class="lbl">Contratos fechados</div>
+        <div class="val" id="score-contratos">0</div>
+        <div class="score-sub" id="score-contratos-sub"></div>
+      </div>
+      <div class="score-item accent">
+        <div class="lbl">Venda realizada</div>
+        <div class="val" id="score-venda">R$ 0</div>
+        <div class="score-sub" id="score-venda-sub"></div>
+      </div>
+      <div class="score-item orange">
+        <div class="lbl">Caixa realizado</div>
+        <div class="val" id="score-caixa">R$ 0</div>
+        <div class="score-sub" id="score-caixa-sub"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="card-metas">
+    <h2>Metas do mês <span class="hint">— contratos aqui conta só negócios Ganhos cujo dono no Pipedrive é um dos closers atuais (mesmo número do "Contratos fechados" do Placar do mês)</span></h2>
+    <div class="meta-grid">
+      <div class="meta-block">
+        <h3>Negócios iniciados Studio Fiscal</h3>
+        <div class="meta-row">
+          <div class="meta-num"><span id="meta-leads-atual">0</span> <span>/ <span id="meta-leads-total">0</span></span></div>
+          <div class="progress-track"><div class="progress-fill" id="meta-leads-fill" style="width:0%"></div></div>
+        </div>
+        <div class="meta-pace" id="meta-leads-pace"></div>
+        <div class="meta-status" id="meta-leads-status"></div>
+      </div>
+      <div class="meta-block">
+        <h3>CC1 realizada</h3>
+        <div class="meta-row">
+          <div class="meta-num"><span id="meta-cc1-atual">0</span> <span>/ <span id="meta-cc1-total">0</span></span></div>
+          <div class="progress-track"><div class="progress-fill" id="meta-cc1-fill" style="width:0%"></div></div>
+        </div>
+        <div class="meta-pace" id="meta-cc1-pace"></div>
+        <div class="meta-status" id="meta-cc1-status"></div>
+        <div class="meta-futura" id="meta-cc1-futura"></div>
+      </div>
+      <div class="meta-block">
+        <h3>Contratos fechados</h3>
+        <div class="meta-row">
+          <div class="meta-num"><span id="meta-atual">0</span> <span>/ <span id="meta-total">0</span></span></div>
+          <div class="progress-track"><div class="progress-fill" id="meta-fill" style="width:0%"></div></div>
+        </div>
+        <div class="meta-pace" id="meta-pace"></div>
+        <div class="meta-status" id="meta-contratos-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="card-agendadores" style="display:none;">
+    <h2>Time de agendamento <span class="hint">— % agendamento = agendamentos / leads recebidos; % realizada = CC1 realizada / agendamentos; % no-show = no-show / agendamentos. "Faltam" = quanto falta pra bater a própria meta (30%/65%) com o que já foi feito até agora</span></h2>
+    <div style="overflow-x:auto">
+      <table id="agendadores-table">
+        <thead>
+          <tr>
+            <th>Agendador</th><th>Leads recebidos</th><th>Agendamentos</th><th>% agendamento</th>
+            <th>Realizadas</th><th>% realizada</th><th>No-show</th><th>% no-show</th>
+            <th>Faltam p/ meta</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" id="card-ritmo">
+    <h2>Ritmo por indicador <span class="hint">— acumulado no mês vs. ritmo ideal (reta até a meta, dividida pelos dias úteis)</span></h2>
+    <div class="pace-grid" id="pace-grid"></div>
+  </div>
+
+  <div class="card">
+    <h2>Consolidado do time <span class="hint" id="consolidado-hint">— funil CC1 → FPQ → CC2 → CC3 → Contrato enviado → Fechado</span></h2>
+    <div id="funnel-consolidado" class="funnel"></div>
+  </div>
+
+  <div class="card">
+    <h2>Perdidos <span class="hint" id="perdidos-hint">— negócios perdidos no funil Studio Fiscal Franquia no mês</span></h2>
+    <div class="lost-summary">
+      <div class="item"><div class="v" id="lost-total">0</div><div class="l">Total perdidos</div></div>
+      <div class="item"><div class="v" id="lost-qualificadora">0</div><div class="l">Perdidos pela Qualificadora</div></div>
+      <div class="item"><div class="v" id="lost-repasse">0</div><div class="l">Perdidos após repasse ao closer</div></div>
+    </div>
+    <div class="lost-split">
+      <div class="lost-block qualificadora">
+        <h4>Perdidos pela Qualificadora</h4>
+        <div class="lost-reasons" id="lost-reasons-qualificadora"></div>
+      </div>
+      <div class="lost-block expansao">
+        <h4>Perdidos após repasse — Expansão</h4>
+        <div class="lost-reasons" id="lost-reasons-expansao"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Comparativo entre closers <span class="hint">— funil individual de cada closer</span></h2>
+    <div class="compare-grid" id="compare-grid"></div>
+  </div>
+
+  <div class="card">
+    <h2>Ranking de campanhas e criativos <span class="hint">— por CC1 realizada no mês</span></h2>
+    <div class="ranking-grid">
+      <div class="ranking-block">
+        <h4>Campanhas (UTM campaign)</h4>
+        <div class="ranking-cols" id="ranking-campanhas"></div>
+      </div>
+      <div class="ranking-block">
+        <h4>Criativos (UTM content)</h4>
+        <div class="ranking-cols" id="ranking-criativos"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Relatório por closer <span class="hint" id="relatorio-hint">— diário, semanal e consolidado do mês</span></h2>
+    <div class="relatorio-toolbar">
+      <div class="relatorio-tabs" id="relatorio-tabs-global">
+        <button class="rtab" data-period="diario">Diário</button>
+        <button class="rtab" data-period="semanal">Semanal</button>
+        <button class="rtab active" data-period="mes">Mês</button>
+      </div>
+      <div class="relatorio-sort">
+        <label for="relatorio-data">Ver o dia</label>
+        <input type="date" id="relatorio-data">
+        <button id="relatorio-data-limpar" class="rtab" title="Voltar pra lista de dias">Limpar</button>
+      </div>
+      <div class="relatorio-sort">
+        <label for="relatorio-sort-key">Ordenar por</label>
+        <select id="relatorio-sort-key"></select>
+        <button id="relatorio-sort-dir" class="rtab" data-dir="desc" title="Ordem">↓ maior → menor</button>
+      </div>
+      <div class="relatorio-sort">
+        <button id="relatorio-export" class="rtab" title="Baixa em CSV exatamente o que está sendo exibido agora (período e dia selecionados)">⬇ Exportar CSV</button>
+      </div>
+    </div>
+    <div id="relatorio-closers"></div>
+    <div class="relatorio-card relatorio-team">
+      <div class="relatorio-head">
+        <div class="name">Total da equipe</div>
+      </div>
+      <div class="relatorio-table-wrap" id="relatorio-table-team"></div>
+    </div>
+  </div>
+
+  <div class="card" id="card-previsao">
+    <h2>Previsão <span class="hint">— preenchida manualmente pelo time (planilha); "Venda/Caixa realizado" aqui só soma os negócios desta lista que fecharam — pro total real de fechamentos do mês, veja o Placar do mês acima</span></h2>
+    <div style="overflow-x:auto">
+      <table id="previsao-table">
+        <thead>
+          <tr>
+            <th>Data registro</th><th>Closer</th><th>Lead</th><th>Modelo</th><th>Bandeira</th><th>Confiança</th>
+            <th>Venda</th><th>Caixa</th><th>Fechamento esperado</th><th>Status</th>
+            <th>Venda realizada</th><th>Caixa realizado</th><th>Deal</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="card-row">
+    <div class="card">
+      <h2>Mapa de calor — horários de CC1 <span class="hint">— seg-sex, 09h-20h, pelo horário em que foi marcada como realizada</span></h2>
+      <div id="heatmap-cc1"></div>
+    </div>
+    <div class="card">
+      <h2>FPQs recebidas <span class="hint">— clique em "ver" pra abrir o negócio no Pipedrive e ler a FPQ completa</span></h2>
+      <div class="relatorio-sort" style="margin-bottom:12px">
+        <label for="fpq-closer-filter">Closer</label>
+        <select id="fpq-closer-filter"></select>
+      </div>
+      <div style="overflow-x:auto">
+        <table id="fpq-table">
+          <thead>
+            <tr><th>Data</th><th>Closer</th><th>Lead</th><th>FPQ</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
 const D = {"mes_label": "Agosto 2026", "periodo_inicio": "2026-08-01", "periodo_fim": "2026-08-31", "gerado_em": "2026-08-31T21:07", "ritmo": {"dias_uteis_total": 21, "dias_uteis_passados": 21}, "meta_contratos": null, "meta_leads": null, "tem_meta": false, "closers": [{"nome": "Leonardo Ribeiro", "foto": "https://usericons.pipedrive.com/profile_120x120_22760768_5329c507a3b64e959d03f5aea84e92a7.jpg", "cc1_realizada": 0, "cc1_futura": 0, "fpq_realizada": 0, "cc2_realizada": 0, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 0, "leads": 23, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 0, "conversao": {"cc1_para_fpq": null, "fpq_para_cc2": null, "cc2_para_cc3": null}, "pct_no_show": null, "diario": {"leads": {"2026-08-19": 8, "2026-08-31": 3, "2026-08-28": 1, "2026-08-24": 1, "2026-08-20": 1, "2026-08-03": 1, "2026-08-04": 1, "2026-08-05": 1, "2026-08-06": 2, "2026-08-12": 1, "2026-08-13": 1, "2026-08-17": 2}, "cc1_realizada": {}, "cc1_futura": {}, "fpq_realizada": {}, "cc2_realizada": {}, "cc2_futura": {}, "cc3_realizada": {}, "cc3_futura": {}, "contrato_enviado": {}, "contratos": {}, "contratos_franquia": {}, "contratos_partner": {}, "no_show": {}}}, {"nome": "Adalberto Neto", "foto": "https://usericons.pipedrive.com/profile_120x120_24688510_1a239cdc0558254144dce6bc90463a9a.jpg", "cc1_realizada": 9, "cc1_futura": 0, "fpq_realizada": 2, "cc2_realizada": 1, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 2, "leads": 192, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 1, "conversao": {"cc1_para_fpq": 22.2, "fpq_para_cc2": 50.0, "cc2_para_cc3": 0.0}, "pct_no_show": 10.0, "diario": {"leads": {"2026-08-19": 161, "2026-08-26": 1, "2026-08-28": 3, "2026-08-31": 3, "2026-08-24": 1, "2026-08-21": 2, "2026-08-18": 3, "2026-08-17": 2, "2026-08-14": 3, "2026-08-12": 3, "2026-08-11": 1, "2026-08-10": 1, "2026-08-07": 1, "2026-08-06": 3, "2026-08-05": 2, "2026-08-04": 1, "2026-08-03": 1}, "cc1_realizada": {"2026-08-19": 1, "2026-08-21": 2, "2026-08-24": 1, "2026-08-26": 1, "2026-08-27": 1, "2026-08-28": 2, "2026-08-31": 1}, "cc1_futura": {}, "fpq_realizada": {"2026-08-21": 2}, "cc2_realizada": {"2026-08-31": 1}, "cc2_futura": {}, "cc3_realizada": {}, "cc3_futura": {}, "contrato_enviado": {"2026-08-31": 2}, "contratos": {}, "contratos_franquia": {}, "contratos_partner": {}, "no_show": {"2026-08-26": 1}}}, {"nome": "Fred Garcia", "foto": "https://usericons.pipedrive.com/profile_120x120_23882023_7a0d02ab9e79475246f7e835ffbcd52a.jpg", "cc1_realizada": 0, "cc1_futura": 1, "fpq_realizada": 0, "cc2_realizada": 0, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 0, "leads": 30, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 0, "conversao": {"cc1_para_fpq": null, "fpq_para_cc2": null, "cc2_para_cc3": null}, "pct_no_show": null, "diario": {"leads": {"2026-08-19": 16, "2026-08-28": 1, "2026-08-27": 2, "2026-08-26": 1, "2026-08-25": 1, "2026-08-14": 2, "2026-08-13": 2, "2026-08-12": 1, "2026-08-06": 2, "2026-08-05": 1, "2026-08-03": 1}, "cc1_realizada": {}, "cc1_futura": {"2026-08-31": 1}, "fpq_realizada": {}, "cc2_realizada": {}, "cc2_futura": {}, "cc3_realizada": {}, "cc3_futura": {}, "contrato_enviado": {}, "contratos": {}, "contratos_franquia": {}, "contratos_partner": {}, "no_show": {}}}, {"nome": "Luciana Issler", "foto": "https://usericons.pipedrive.com/profile_120x120_25500365_4489819785fd00c507f273ac2dbf8339.jpg", "cc1_realizada": 0, "cc1_futura": 0, "fpq_realizada": 0, "cc2_realizada": 0, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 0, "leads": 54, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 0, "conversao": {"cc1_para_fpq": null, "fpq_para_cc2": null, "cc2_para_cc3": null}, "pct_no_show": null, "diario": {"leads": {"2026-08-19": 43, "2026-08-31": 1, "2026-08-28": 1, "2026-08-27": 1, "2026-08-21": 1, "2026-08-14": 1, "2026-08-11": 1, "2026-08-10": 1, "2026-08-06": 2, "2026-08-03": 2}, "cc1_realizada": {}, "cc1_futura": {}, "fpq_realizada": {}, "cc2_realizada": {}, "cc2_futura": {}, "cc3_realizada": {}, "cc3_futura": {}, "contrato_enviado": {}, "contratos": {}, "contratos_franquia": {}, "contratos_partner": {}, "no_show": {}}}], "consolidado": {"cc1_realizada": 9, "cc1_futura": 1, "fpq_realizada": 2, "cc2_realizada": 1, "cc2_futura": 0, "cc3_realizada": 0, "cc3_futura": 0, "contrato_enviado": 2, "leads": 1243, "contratos": 0, "contratos_franquia": 0, "contratos_partner": 0, "no_show": 1, "conversao": {"cc1_para_fpq": 22.2, "fpq_para_cc2": 50.0, "cc2_para_cc3": 0.0}, "pct_no_show": 10.0, "leads_funil": 1243, "leads_atribuidos_closers": 299}, "pace": {"leads": {"label": "Negócios iniciados", "meta": null, "estimado": false, "daily": {"2026-08-19": 1171, "2026-08-26": 2, "2026-08-28": 6, "2026-08-31": 7, "2026-08-27": 3, "2026-08-25": 1, "2026-08-24": 2, "2026-08-21": 3, "2026-08-20": 1, "2026-08-18": 3, "2026-08-17": 4, "2026-08-14": 6, "2026-08-13": 3, "2026-08-12": 5, "2026-08-11": 2, "2026-08-10": 3, "2026-08-07": 1, "2026-08-06": 9, "2026-08-05": 4, "2026-08-04": 2, "2026-08-03": 5}, "ideal_cumulative": {}}, "cc1": {"label": "CC1 realizada", "meta": null, "estimado": true, "daily": {"2026-08-19": 1, "2026-08-21": 2, "2026-08-24": 1, "2026-08-26": 1, "2026-08-27": 1, "2026-08-28": 2, "2026-08-31": 1}, "ideal_cumulative": {}}, "fpq": {"label": "FPQ recebida", "meta": null, "estimado": true, "daily": {"2026-08-21": 2}, "ideal_cumulative": {}}, "cc2": {"label": "CC2 realizada", "meta": null, "estimado": true, "daily": {"2026-08-31": 1}, "ideal_cumulative": {}}, "cc3": {"label": "CC3 realizada", "meta": null, "estimado": true, "daily": {}, "ideal_cumulative": {}}, "contrato_enviado": {"label": "Contrato enviado", "meta": null, "estimado": true, "daily": {"2026-08-31": 2}, "ideal_cumulative": {}}, "contratos": {"label": "Contratos fechados", "meta": null, "estimado": false, "daily": {}, "ideal_cumulative": {}}}, "perdidos": {"total": 29, "pela_qualificadora": 2, "apos_repasse": 27, "por_motivo": [{"motivo": "Sem interesse", "total": 9, "qualificadora": 0, "expansao": 9}, {"motivo": "Sem Retorno", "total": 7, "qualificadora": 0, "expansao": 7}, {"motivo": "Sem Contato", "total": 5, "qualificadora": 0, "expansao": 5}, {"motivo": "Sem perfil", "total": 4, "qualificadora": 1, "expansao": 3}, {"motivo": "Duplicidade", "total": 2, "qualificadora": 1, "expansao": 1}, {"motivo": "Não esta pronto para comprar", "total": 1, "qualificadora": 0, "expansao": 1}, {"motivo": "Mudança de Prioridades", "total": 1, "qualificadora": 0, "expansao": 1}]}, "ranking": {"campanhas": {"melhores": [], "piores": [{"nome": "[LEAD][ABO][PB_GS]", "leads": 3, "cc1": 0, "conversao": 0.0}, {"nome": "[LEAD][ABO][LAL QUENTES PIPE]", "leads": 19, "cc1": 0, "conversao": 0.0}, {"nome": "[LEAD][ABO][LISTAS GERAIS] [ESTATICOS]", "leads": 5, "cc1": 0, "conversao": 0.0}, {"nome": "[LEAD][ABO][FORM NATIVO] [LISTA LAL E-BOOK] [2]", "leads": 13, "cc1": 0, "conversao": 0.0}, {"nome": "[LEAD][ABO][FORM NATIVO] [1]", "leads": 4, "cc1": 0, "conversao": 0.0}]}, "criativos": {"melhores": [], "piores": [{"nome": "[GRUPO] [BR] [26-58]", "leads": 5, "cc1": 0, "conversao": 0.0}, {"nome": "[AGRO] [BR] [25-60]", "leads": 3, "cc1": 0, "conversao": 0.0}, {"nome": "[LISTA LAL E-BOOK] ][27-60][BR]", "leads": 13, "cc1": 0, "conversao": 0.0}, {"nome": "[LAL 1% LAL1% Leads quentes - Pipe]", "leads": 14, "cc1": 0, "conversao": 0.0}, {"nome": "[LAL 1% LAL1% Leads quentes - Pipe] 2", "leads": 4, "cc1": 0, "conversao": 0.0}]}}, "heatmap_cc1": {"dias": ["Segunda", "Terça", "Quarta", "Quinta", "Sexta"], "horas": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "matriz": [[1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0]]}, "fpqs_recebidas": [{"data": "2026-08-21 15:53", "closer_nome": "Adalberto Neto", "pessoa_nome": "Lauro Rogerio Cavalcanti Diniz", "negocio_titulo": "GS Educação - Lauro Rogerio Cavalcanti Diniz", "deal_link": "https://grupostudioexp.pipedrive.com/deal/115227"}, {"data": "2026-08-21 14:38", "closer_nome": "Adalberto Neto", "pessoa_nome": "Marco Antônio de mello", "negocio_titulo": "GS Educação - Marco Antônio de mello", "deal_link": "https://grupostudioexp.pipedrive.com/deal/115248"}], "previsao": [{"data_registro": "2026-08-31", "closer": "Adalberto Neto", "lead": "Jairo Pinto", "modelo": "Partner", "bandeira": "Studio Fiscal", "confianca": "QUENTE", "venda": 0, "caixa": 0, "data_fechamento_esperada": "2026-08-31", "status": "Contrato enviado", "deal_id": 117475, "deal_link": "https://grupostudioexp.pipedrive.com/deal/117475", "deal_status": "open", "venda_realizada": null, "caixa_realizado": null, "won_time": null, "tipo_contrato": "partner", "funil": "REBARBA"}, {"data_registro": "2026-08-31", "closer": "Adalberto Neto", "lead": "Raphael Almeida", "modelo": "TAX", "bandeira": "Studio Fiscal", "confianca": "QUENTE", "venda": 34750, "caixa": 34750, "data_fechamento_esperada": "2026-08-31", "status": "Contrato assinado", "deal_id": 117961, "deal_link": "https://grupostudioexp.pipedrive.com/deal/117961", "deal_status": "open", "venda_realizada": null, "caixa_realizado": null, "won_time": null, "tipo_contrato": "franquia", "funil": "REBARBA"}], "scoreboard": {"contratos_previstos": 2, "venda_prevista_total": 34750, "caixa_prevista_total": 34750, "contratos_fechados": 0, "venda_realizada_total": 0.0, "caixa_realizado_total": 0.0}, "pagina_titulo": "Equipe de Vendas — Rebarba (reativação)", "paginas_irmas": [{"url": "index.html", "label": "Studio Fiscal (Inbound)"}, {"url": "outbound.html", "label": "Outbound"}], "mes_outro_url": "rebarba.html", "mes_outro_label": "← Ver mês atual", "perdidos_hint": "— negócios perdidos no funil Rebarba Studio Fiscal Franquia no mês", "relatorio_hint": "— diário, semanal e consolidado do mês. Reativação de negócios perdidos do funil Studio Fiscal Franquia. \"Leads\" conta negócios criados no mês já com um closer como dono", "relatorio_metrics": [["leads", "Leads"], ["cc1_realizada", "CC1 realizada"], ["cc1_futura", "CC1 a acontecer"], ["fpq_realizada", "FPQ recebida"], ["cc2_realizada", "CC2 realizada"], ["cc2_futura", "CC2 a acontecer"], ["cc3_realizada", "CC3 realizada"], ["cc3_futura", "CC3 a acontecer"], ["contrato_enviado", "Contrato enviado"], ["contratos", "Contratos fechados"], ["contratos_franquia", "Contratos Franquia (c/ valor)"], ["contratos_partner", "Contratos Partner (grátis)"], ["no_show", "No-show"]]};
-window.SF_D0 = D;
-function sfRender(D) {
 
 function fmtMoney(v) {
   if (v === null || v === undefined || isNaN(v)) return '—';
@@ -562,349 +510,22 @@ document.getElementById('subtitle').textContent =
 
 // ===== Página (Inbound x Outbound x Rebarba...) =====
 document.getElementById('page-h1').textContent = D.pagina_titulo;
+document.getElementById('perdidos-hint').textContent = D.perdidos_hint;
+document.getElementById('relatorio-hint').textContent = D.relatorio_hint;
 document.getElementById('paginas-irmas-nav').innerHTML = (D.paginas_irmas || []).map(p =>
   `<a class="page-nav-link" href="${p.url}">${p.label} →</a>`
 ).join('');
-if (D.historico && D.historico.length) {
-  const sel = document.getElementById('historico-select');
-  sel.innerHTML = '<option value="">📁 Histórico</option>' +
-    D.historico.map(h => `<option value="${h.url}">${h.label}</option>`).join('');
-  sel.addEventListener('change', () => { if (sel.value) location.href = sel.value; });
-  sel.style.display = '';
-}
 if (D.mes_outro_url) {
   const monthNav = document.getElementById('month-nav-link');
   monthNav.href = D.mes_outro_url;
   monthNav.textContent = D.mes_outro_label;
   monthNav.style.display = '';
 }
-// Bloco "Visão geral" no topo da página (painel unificado, mais de um funil) —
-// mesmo Placar + Previsão que já apareciam dentro da seção Inbound (que soma
-// Inbound+Rebarba+Outbound+Fenalaw via scoreboard_pipeline_ids/previsao_todos_
-// _funis em build_dashboard.py), só que em destaque antes das seções por funil
-// em vez de misturado com os números específicos do Inbound. Pedido do time
-// (03/11/2026): "gostaria de ver um placar geral somando todos os funis e uma
-// previsão geral também, pode ficar no topo da página".
-function geralBlockHtml() {
-  return `
-<section class="funil-section">
-  <div class="funil-section-header" style="border-left-color:var(--accent)">
-    <span class="funil-dot" style="background:var(--accent)"></span>
-    <span class="funil-titulo">Visão geral</span>
-    <span class="funil-badge">todos os funis juntos</span>
-  </div>
-  <div class="card" id="card-placar-geral">
-    <h2>Placar do mês <span class="hint">— Realizado vem direto do Pipedrive somando Inbound, Rebarba, Outbound e Fenalaw; Previsto vem da planilha de previsão</span></h2>
-    <div class="scoreboard">
-      <div class="score-item green">
-        <div class="lbl">Contratos fechados</div>
-        <div class="val" id="score-contratos-geral">0</div>
-        <div class="score-sub" id="score-contratos-sub-geral"></div>
-        <div class="score-sub" id="score-contratos-tipo-geral"></div>
-      </div>
-      <div class="score-item accent">
-        <div class="lbl">Venda realizada</div>
-        <div class="val" id="score-venda-geral">R$ 0</div>
-        <div class="score-sub" id="score-venda-sub-geral"></div>
-        <div class="score-sub" id="score-venda-tipo-geral"></div>
-      </div>
-      <div class="score-item orange">
-        <div class="lbl">Caixa realizado</div>
-        <div class="val" id="score-caixa-geral">R$ 0</div>
-        <div class="score-sub" id="score-caixa-sub-geral"></div>
-        <div class="score-sub" id="score-caixa-tipo-geral"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Consolidado do time <span class="hint">— funil Leads iniciados → CC1 realizada → FPQ → CC2 → CC3 → Contrato enviado → Fechado, somando Inbound, Rebarba, Outbound e Fenalaw. "Leads iniciados" aqui é tudo que entrou nos 4 funis no mês, com ou sem closer ainda (inclui o "Negócios iniciados Studio Fiscal" do Metas do mês, que é só a parte do Inbound) — não confundir com a coluna "Negócios iniciados" do Relatório por closer logo abaixo, que é por closer</span></h2>
-    <div id="funnel-consolidado-geral" class="funnel"></div>
-  </div>
-
-  <div class="card">
-    <h2>FPQs recebidas <span class="hint">— soma Inbound, Rebarba, Outbound e Fenalaw juntos; clique em "ver" pra abrir o negócio no Pipedrive e ler a FPQ completa</span></h2>
-    <div class="relatorio-sort" style="margin-bottom:12px">
-      <label for="fpq-closer-filter-geral">Closer</label>
-      <select id="fpq-closer-filter-geral"></select>
-    </div>
-    <div style="overflow-x:auto">
-      <table id="fpq-table-geral">
-        <thead>
-          <tr><th>Data</th><th>Closer</th><th>Funil</th><th>Lead</th><th>FPQ</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Relatório por closer <span class="hint">— soma Inbound, Rebarba, Outbound e Fenalaw juntos, por closer</span></h2>
-    <div class="relatorio-toolbar">
-      <div class="relatorio-tabs" id="relatorio-tabs-global-geral">
-        <button class="rtab" data-period="diario">Diário</button>
-        <button class="rtab" data-period="semanal">Semanal</button>
-        <button class="rtab active" data-period="mes">Mês</button>
-      </div>
-      <div class="relatorio-sort">
-        <label for="relatorio-data-geral">Ver o dia</label>
-        <input type="date" id="relatorio-data-geral">
-        <button id="relatorio-data-limpar-geral" class="rtab" title="Voltar pra lista de dias">Limpar</button>
-      </div>
-      <div class="relatorio-sort">
-        <label for="relatorio-sort-key-geral">Ordenar por</label>
-        <select id="relatorio-sort-key-geral"></select>
-        <button id="relatorio-sort-dir-geral" class="rtab" data-dir="desc" title="Ordem">↓ maior → menor</button>
-      </div>
-      <div class="relatorio-sort">
-        <button id="relatorio-export-geral" class="rtab" title="Baixa em CSV exatamente o que está sendo exibido agora (período e dia selecionados)">⬇ Exportar CSV</button>
-      </div>
-    </div>
-    <div id="relatorio-closers-geral"></div>
-    <div class="relatorio-card relatorio-team">
-      <div class="relatorio-head">
-        <div class="name">Total da equipe</div>
-      </div>
-      <div class="relatorio-table-wrap" id="relatorio-table-team-geral"></div>
-    </div>
-  </div>
-
-  <div class="card" id="card-previsao-geral">
-    <h2>Previsão <span class="hint">— a mesma planilha de previsão, com negócios de todos os funis juntos; "Venda/Caixa realizado" aqui só soma os negócios desta lista que fecharam — pro total real de fechamentos do mês, veja o Placar do mês acima</span></h2>
-    <div style="overflow-x:auto">
-      <table id="previsao-table-geral">
-        <thead>
-          <tr>
-            <th>Data registro</th><th>Closer</th><th>Funil</th><th>Lead</th><th>Modelo</th><th>Bandeira</th><th>Confiança</th><th>Prob.</th>
-            <th>Venda</th><th>Caixa</th><th>Fechamento esperado</th><th>Status</th>
-            <th>Venda realizada</th><th>Caixa realizado</th><th>Deal</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-        <tfoot></tfoot>
-      </table>
-    </div>
-  </div>
-</section>
-`;
-}
-function funilBlockHtml(f, mostrarCabecalho) {
-  const cabecalho = mostrarCabecalho ? `
-  <div class="funil-section-header" style="border-left-color:${f.cor}">
-    <span class="funil-dot" style="background:${f.cor}"></span>
-    <span class="funil-titulo">${f.titulo}</span>
-    <span class="funil-badge">${f.badge}</span>
-  </div>` : '';
-  return `
-<section class="funil-section">
-${cabecalho}
-  <div class="card" id="card-placar-${f.sufixo}">
-    <h2>Placar do mês <span class="hint" id="placar-hint-${f.sufixo}">— Realizado vem direto do Pipedrive (mesmo escopo do Metas do mês); Previsto vem da planilha de previsão</span><span class="dia-badge" id="dia-badge-placar-${f.sufixo}"></span></h2>
-    <div class="scoreboard">
-      <div class="score-item green">
-        <div class="lbl">Contratos fechados</div>
-        <div class="val" id="score-contratos-${f.sufixo}">0</div>
-        <div class="score-sub" id="score-contratos-sub-${f.sufixo}"></div>
-        <div class="score-sub" id="score-contratos-tipo-${f.sufixo}"></div>
-      </div>
-      <div class="score-item accent">
-        <div class="lbl">Venda realizada</div>
-        <div class="val" id="score-venda-${f.sufixo}">R$ 0</div>
-        <div class="score-sub" id="score-venda-sub-${f.sufixo}"></div>
-        <div class="score-sub" id="score-venda-tipo-${f.sufixo}"></div>
-      </div>
-      <div class="score-item orange">
-        <div class="lbl">Caixa realizado</div>
-        <div class="val" id="score-caixa-${f.sufixo}">R$ 0</div>
-        <div class="score-sub" id="score-caixa-sub-${f.sufixo}"></div>
-        <div class="score-sub" id="score-caixa-tipo-${f.sufixo}"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card" id="card-ganhos-${f.sufixo}" style="display:none">
-    <h2>Negócios fechados <span class="hint">— cada Ganho que entra no Placar acima, com dono, funil e tipo de contrato</span></h2>
-    <div style="overflow-x:auto">
-      <table id="ganhos-table-${f.sufixo}">
-        <thead>
-          <tr><th>Data</th><th>Negócio</th><th>Closer</th><th>Funil</th><th>Tipo</th><th>Venda</th><th>Caixa</th><th>Deal</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="card" id="card-metas-${f.sufixo}">
-    <h2>Metas do mês <span class="hint" id="metas-hint-${f.sufixo}">— contratos aqui conta só negócios Ganhos cujo dono no Pipedrive é um dos closers atuais (mesmo número do "Contratos fechados" do Placar do mês)</span><span class="dia-badge" id="dia-badge-metas-${f.sufixo}"></span></h2>
-    <div class="meta-grid">
-      <div class="meta-block">
-        <h3>Negócios iniciados Studio Fiscal</h3>
-        <div class="meta-row">
-          <div class="meta-num"><span id="meta-leads-atual-${f.sufixo}">0</span> <span>/ <span id="meta-leads-total-${f.sufixo}">0</span></span></div>
-          <div class="progress-track"><div class="progress-fill" id="meta-leads-fill-${f.sufixo}" style="width:0%"></div></div>
-        </div>
-        <div class="meta-pace" id="meta-leads-pace-${f.sufixo}"></div>
-        <div class="meta-status" id="meta-leads-status-${f.sufixo}"></div>
-      </div>
-      <div class="meta-block">
-        <h3>CC1 realizada</h3>
-        <div class="meta-row">
-          <div class="meta-num"><span id="meta-cc1-atual-${f.sufixo}">0</span> <span>/ <span id="meta-cc1-total-${f.sufixo}">0</span></span></div>
-          <div class="progress-track"><div class="progress-fill" id="meta-cc1-fill-${f.sufixo}" style="width:0%"></div></div>
-        </div>
-        <div class="meta-pace" id="meta-cc1-pace-${f.sufixo}"></div>
-        <div class="meta-status" id="meta-cc1-status-${f.sufixo}"></div>
-        <div class="meta-futura" id="meta-cc1-futura-${f.sufixo}"></div>
-      </div>
-      <div class="meta-block">
-        <h3>Contratos fechados</h3>
-        <div class="meta-row">
-          <div class="meta-num"><span id="meta-atual-${f.sufixo}">0</span> <span>/ <span id="meta-total-${f.sufixo}">0</span></span></div>
-          <div class="progress-track"><div class="progress-fill" id="meta-fill-${f.sufixo}" style="width:0%"></div></div>
-        </div>
-        <div class="meta-pace" id="meta-pace-${f.sufixo}"></div>
-        <div class="meta-status" id="meta-contratos-status-${f.sufixo}"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card" id="card-agendadores-${f.sufixo}" style="display:none;">
-    <h2>Time de agendamento <span class="hint">— % agendamento = agendamentos / leads recebidos; % realizada = CC1 realizada / agendamentos; % no-show = no-show / agendamentos. "Faltam" = quanto falta pra bater a própria meta (30%/65%) com o que já foi feito até agora</span><span class="dia-badge" id="dia-badge-agendadores-${f.sufixo}"></span></h2>
-    <div style="overflow-x:auto">
-      <table id="agendadores-table-${f.sufixo}">
-        <thead>
-          <tr>
-            <th>Agendador</th><th>Leads recebidos</th><th>Agendamentos</th><th>% agendamento</th>
-            <th>CC1 a acontecer</th>
-            <th>Realizadas</th><th>% realizada</th><th>No-show</th><th>% no-show</th>
-            <th>Faltam p/ meta</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-        <tfoot></tfoot>
-      </table>
-    </div>
-  </div>
-
-  <div class="card" id="card-ritmo-${f.sufixo}">
-    <h2>Ritmo por indicador <span class="hint">— acumulado no mês vs. ritmo ideal (reta até a meta, dividida pelos dias úteis)</span></h2>
-    <div class="pace-grid" id="pace-grid-${f.sufixo}"></div>
-  </div>
-
-  <div class="card">
-    <h2>Consolidado do time <span class="hint" id="consolidado-hint-${f.sufixo}">— funil CC1 → FPQ → CC2 → CC3 → Contrato enviado → Fechado</span><span class="dia-badge" id="dia-badge-consolidado-${f.sufixo}"></span></h2>
-    <div id="funnel-consolidado-${f.sufixo}" class="funnel"></div>
-  </div>
-
-  <div class="card">
-    <h2>Perdidos <span class="hint" id="perdidos-hint-${f.sufixo}">— negócios perdidos no funil Studio Fiscal Franquia no mês</span><span class="dia-badge" id="dia-badge-perdidos-${f.sufixo}"></span></h2>
-    <div class="lost-summary">
-      <div class="item"><div class="v" id="lost-total-${f.sufixo}">0</div><div class="l">Total perdidos</div></div>
-      <div class="item"><div class="v" id="lost-qualificadora-${f.sufixo}">0</div><div class="l">Perdidos pela Qualificadora</div></div>
-      <div class="item"><div class="v" id="lost-repasse-${f.sufixo}">0</div><div class="l">Perdidos após repasse ao closer</div></div>
-    </div>
-    <div class="lost-split">
-      <div class="lost-block qualificadora">
-        <h4>Perdidos pela Qualificadora</h4>
-        <div class="lost-reasons" id="lost-reasons-qualificadora-${f.sufixo}"></div>
-      </div>
-      <div class="lost-block expansao">
-        <h4>Perdidos após repasse — Expansão</h4>
-        <div class="lost-reasons" id="lost-reasons-expansao-${f.sufixo}"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Comparativo entre closers <span class="hint">— funil individual de cada closer</span></h2>
-    <div class="compare-grid" id="compare-grid-${f.sufixo}"></div>
-  </div>
-
-  <div class="card">
-    <h2>Ranking de campanhas e criativos <span class="hint">— por CC1 realizada no mês</span><span class="dia-badge" id="dia-badge-ranking-${f.sufixo}"></span></h2>
-    <div class="ranking-grid">
-      <div class="ranking-block">
-        <h4>Campanhas (UTM campaign)</h4>
-        <div class="ranking-cols" id="ranking-campanhas-${f.sufixo}"></div>
-      </div>
-      <div class="ranking-block">
-        <h4>Criativos (UTM term)</h4>
-        <div class="ranking-cols" id="ranking-criativos-${f.sufixo}"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Relatório por closer <span class="hint" id="relatorio-hint-${f.sufixo}">— diário, semanal e consolidado do mês</span></h2>
-    <div class="relatorio-toolbar">
-      <div class="relatorio-tabs" id="relatorio-tabs-global-${f.sufixo}">
-        <button class="rtab" data-period="diario">Diário</button>
-        <button class="rtab" data-period="semanal">Semanal</button>
-        <button class="rtab active" data-period="mes">Mês</button>
-      </div>
-      <div class="relatorio-sort">
-        <label for="relatorio-data-${f.sufixo}">Ver o dia</label>
-        <input type="date" id="relatorio-data-${f.sufixo}">
-        <button id="relatorio-data-limpar-${f.sufixo}" class="rtab" title="Voltar pra lista de dias">Limpar</button>
-      </div>
-      <div class="relatorio-sort">
-        <label for="relatorio-sort-key-${f.sufixo}">Ordenar por</label>
-        <select id="relatorio-sort-key-${f.sufixo}"></select>
-        <button id="relatorio-sort-dir-${f.sufixo}" class="rtab" data-dir="desc" title="Ordem">↓ maior → menor</button>
-      </div>
-      <div class="relatorio-sort">
-        <button id="relatorio-export-${f.sufixo}" class="rtab" title="Baixa em CSV exatamente o que está sendo exibido agora (período e dia selecionados)">⬇ Exportar CSV</button>
-      </div>
-    </div>
-    <div id="relatorio-closers-${f.sufixo}"></div>
-    <div class="relatorio-card relatorio-team">
-      <div class="relatorio-head">
-        <div class="name">Total da equipe</div>
-      </div>
-      <div class="relatorio-table-wrap" id="relatorio-table-team-${f.sufixo}"></div>
-    </div>
-  </div>
-
-  <div class="card" id="card-previsao-${f.sufixo}">
-    <h2>Previsão <span class="hint">— preenchida manualmente pelo time (planilha); "Venda/Caixa realizado" aqui só soma os negócios desta lista que fecharam — pro total real de fechamentos do mês, veja o Placar do mês acima</span></h2>
-    <div style="overflow-x:auto">
-      <table id="previsao-table-${f.sufixo}">
-        <thead>
-          <tr>
-            <th>Data registro</th><th>Closer</th><th>Funil</th><th>Lead</th><th>Modelo</th><th>Bandeira</th><th>Confiança</th><th>Prob.</th>
-            <th>Venda</th><th>Caixa</th><th>Fechamento esperado</th><th>Status</th>
-            <th>Venda realizada</th><th>Caixa realizado</th><th>Deal</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-        <tfoot></tfoot>
-      </table>
-    </div>
-  </div>
-
-  <div class="card-row">
-    <div class="card">
-      <h2>Mapa de calor — horários de CC1 <span class="hint">— seg-sex, 09h-20h, pelo horário em que foi marcada como realizada</span><span class="dia-badge" id="dia-badge-heatmap-${f.sufixo}"></span></h2>
-      <div id="heatmap-cc1-${f.sufixo}"></div>
-    </div>
-    <div class="card">
-      <h2>FPQs recebidas <span class="hint">— clique em "ver" pra abrir o negócio no Pipedrive e ler a FPQ completa</span><span class="dia-badge" id="dia-badge-fpq-${f.sufixo}"></span></h2>
-      <div class="relatorio-sort" style="margin-bottom:12px">
-        <label for="fpq-closer-filter-${f.sufixo}">Closer</label>
-        <select id="fpq-closer-filter-${f.sufixo}"></select>
-      </div>
-      <div style="overflow-x:auto">
-        <table id="fpq-table-${f.sufixo}">
-          <thead>
-            <tr><th>Data</th><th>Closer</th><th>Lead</th><th>FPQ</th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-`;
+if (!D.tem_meta) {
+  ['card-placar', 'card-metas', 'card-ritmo', 'card-previsao'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
 }
 
 // ===== Exportar página (imagem / PDF) =====
@@ -932,13 +553,13 @@ document.getElementById('export-image-btn').addEventListener('click', async () =
     // de crescer pro tamanho natural do que tem dentro (confirmado testando:
     // scrollWidth ficava certo mas a largura renderizada real não acompanhava).
     wrap.style.maxWidth = 'none';
-    wrap.style.width = wrap.offsetWidth + 'px';
+    wrap.style.width = 'max-content';
     const scrollEls = document.querySelectorAll(
       '.relatorio-table-wrap, .heatmap-wrap, [style*="overflow-x:auto"], [style*="overflow-x: auto"]'
     );
     const prev = Array.from(scrollEls).map(el => ({ maxHeight: el.style.maxHeight, overflowX: el.style.overflowX, width: el.style.width }));
-    scrollEls.forEach(el => { el.style.maxHeight = 'none'; el.style.overflowX = 'visible'; });
-    const fullWidth = Math.max(1280, wrap.scrollWidth + 48);
+    scrollEls.forEach(el => { el.style.maxHeight = 'none'; el.style.overflowX = 'visible'; el.style.width = 'max-content'; });
+    const fullWidth = Math.max(1400, wrap.scrollWidth + 80);
     const canvas = await html2canvas(wrap, {
       backgroundColor: getComputedStyle(document.body).backgroundColor,
       useCORS: true,
@@ -952,7 +573,7 @@ document.getElementById('export-image-btn').addEventListener('click', async () =
     const dataUrl = canvas.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = dataUrl;
-    a.download = `${(D.pagina_titulo || 'dashboard').replace(/[^a-zA-Z0-9]+/g, '_')}_${(document.querySelector('#sel-pag') || {}).value || 'pagina'}_${(window.SF_FAIXA ? window.SF_FAIXA.ini + '_' + window.SF_FAIXA.fim : D.mes_label).replace(/[^a-zA-Z0-9]+/g, '_')}.png`;
+    a.download = `${(D.pagina_titulo || 'dashboard').replace(/[^a-zA-Z0-9]+/g, '_')}_${D.mes_label.replace(/\s+/g, '_')}.png`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -963,6 +584,24 @@ document.getElementById('export-image-btn').addEventListener('click', async () =
     btn.textContent = original;
   }
 });
+
+// ===== Placar (planilha de previsão) =====
+function scoreSubHtml(previsto, realizado, fmt) {
+  const falta = previsto - realizado;
+  const faltaTxt = falta <= 0
+    ? `<span class="falta completo">previsto batido</span>`
+    : `faltam <span class="falta pendente">${fmt(falta)}</span>`;
+  return `Previsto <b>${fmt(previsto)}</b> · ${faltaTxt}`;
+}
+document.getElementById('score-contratos').textContent = D.scoreboard.contratos_fechados;
+document.getElementById('score-venda').textContent = fmtMoney(D.scoreboard.venda_realizada_total);
+document.getElementById('score-caixa').textContent = fmtMoney(D.scoreboard.caixa_realizado_total);
+document.getElementById('score-contratos-sub').innerHTML =
+  scoreSubHtml(D.scoreboard.contratos_previstos, D.scoreboard.contratos_fechados, v => v);
+document.getElementById('score-venda-sub').innerHTML =
+  scoreSubHtml(D.scoreboard.venda_prevista_total, D.scoreboard.venda_realizada_total, fmtMoney);
+document.getElementById('score-caixa-sub').innerHTML =
+  scoreSubHtml(D.scoreboard.caixa_prevista_total, D.scoreboard.caixa_realizado_total, fmtMoney);
 
 // ===== Datas do mês (usado pelo pace e pelos gráficos) =====
 const MONTH_DATES = (function() {
@@ -986,10 +625,52 @@ function cumulativeFromDaily(daily) {
   return MONTH_DATES.map(iso => { cum += (daily[iso] || 0); return cum; });
 }
 
+// ===== Meta leads =====
+document.getElementById('meta-leads-atual').textContent = D.consolidado.leads;
+document.getElementById('meta-leads-total').textContent = D.meta_leads ?? '—';
+const pctLeads = D.meta_leads ? Math.min(100, 100 * D.consolidado.leads / D.meta_leads) : 0;
+document.getElementById('meta-leads-fill').style.width = pctLeads + '%';
+document.getElementById('meta-leads-pace').textContent =
+  `${D.ritmo.dias_uteis_passados} / ${D.ritmo.dias_uteis_total} dias úteis do mês`;
+
+// ===== Meta CC1 =====
+document.getElementById('meta-cc1-atual').textContent = D.consolidado.cc1_realizada;
+document.getElementById('meta-cc1-total').textContent = D.pace.cc1.meta ?? '—';
+const pctCC1 = D.pace.cc1.meta ? Math.min(100, 100 * D.consolidado.cc1_realizada / D.pace.cc1.meta) : 0;
+document.getElementById('meta-cc1-fill').style.width = pctCC1 + '%';
+document.getElementById('meta-cc1-pace').textContent =
+  `${D.ritmo.dias_uteis_passados} / ${D.ritmo.dias_uteis_total} dias úteis do mês`;
+document.getElementById('meta-cc1-futura').innerHTML =
+  `<b>${D.consolidado.cc1_futura}</b> para acontecer`;
+
+// ===== Meta contratos =====
+document.getElementById('meta-atual').textContent = D.consolidado.contratos;
+document.getElementById('meta-total').textContent = D.meta_contratos;
+const pctMeta = D.meta_contratos ? Math.min(100, 100 * D.consolidado.contratos / D.meta_contratos) : 0;
+document.getElementById('meta-fill').style.width = pctMeta + '%';
+document.getElementById('meta-pace').textContent =
+  `${D.ritmo.dias_uteis_passados} / ${D.ritmo.dias_uteis_total} dias úteis do mês`;
+
+function setStatus(elId, key) {
+  const p = D.pace[key];
+  const el = document.getElementById(elId);
+  if (!p.meta) { el.textContent = 'Estimando meta...'; el.className = 'meta-status'; return; }
+  const idealHoje = Math.round(p.ideal_cumulative[TODAY_ISO] ?? 0);
+  const realHoje = cumulativeFromDaily(p.daily)[MONTH_DATES.indexOf(TODAY_ISO)] ?? 0;
+  const diff = realHoje - idealHoje;
+  const diffTxt = Math.abs(diff) < 0.5
+    ? 'no ritmo'
+    : (diff > 0 ? `${Math.round(diff)} acima do ritmo` : `${Math.round(-diff)} abaixo do ritmo`);
+  el.innerHTML = `Hoje deveria estar em <b>${idealHoje}</b> · está em <b>${realHoje}</b> <span class="diff-tag">(${diffTxt})</span>`;
+  el.className = 'meta-status ' + (Math.abs(diff) < 0.5 ? '' : (diff > 0 ? 'ahead' : 'behind'));
+}
+setStatus('meta-leads-status', 'leads');
+setStatus('meta-cc1-status', 'cc1');
+setStatus('meta-contratos-status', 'contratos');
 
 // ===== Pace por indicador =====
 const PACE_COLORS = {
-  leads: '#a855f7', cc1: '#22c55e', fpq: '#eab308', cc2: '#3b82f6', cc3: '#f25a5a',
+  leads: '#a855f7', cc1: '#22c55e', fpq: '#eab308', cc2: '#3b82f6', cc3: '#ef4444',
   contrato_enviado: '#06b6d4', contratos: '#f97316',
 };
 const paceLabels = MONTH_DATES.map(iso => iso.slice(8, 10) + '/' + iso.slice(5, 7));
@@ -1033,7 +714,7 @@ function drawCheckpointMarker(ctx, chartArea, scales, data, idx, isToday) {
   }
   if (ideal !== undefined && ideal !== null) {
     const y = scales.y.getPixelForValue(ideal);
-    ctx.fillStyle = '#a3a3a3';
+    ctx.fillStyle = '#a8a29b';
     ctx.beginPath();
     ctx.arc(x, y, 2.5, 0, Math.PI * 2);
     ctx.fill();
@@ -1050,357 +731,186 @@ const todayLinePlugin = {
   }
 };
 
-// Igual ao drawCheckpointMarker acima, mas genérico pra N linhas reais (sem
-// "ideal") — usado no gráfico comparativo Leads x Perdidos x Reuniões
-// realizadas (pedido do time, 18/09/2026: "marcados de valor por dia").
-function drawCheckpointMarkerMulti(ctx, chartArea, scales, data, idx, isToday) {
-  const x = scales.x.getPixelForValue(idx);
-  if (x < chartArea.left || x > chartArea.right) return;
-  ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(x, chartArea.top);
-  ctx.lineTo(x, chartArea.bottom);
-  ctx.lineWidth = 1;
-  ctx.strokeStyle = isToday ? 'rgba(248,250,252,.45)' : 'rgba(148,163,184,.25)';
-  ctx.setLineDash(isToday ? [3, 3] : [2, 3]);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  if (isToday) {
-    ctx.fillStyle = 'rgba(248,250,252,.7)';
-    ctx.font = '10px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('hoje', x, chartArea.top - 3);
-  }
-  ctx.textAlign = 'center';
-  ctx.font = 'bold 9px sans-serif';
-  data.datasets.forEach((ds, i) => {
-    const val = ds.data?.[idx];
-    if (val === undefined || val === null) return;
-    const y = scales.y.getPixelForValue(val);
-    ctx.fillStyle = ds.borderColor;
-    ctx.beginPath();
-    ctx.arc(x, y, 2.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillText(String(Math.round(val)), x, i % 2 === 0 ? y - 7 : y + 12);
-  });
-  ctx.restore();
-}
-const comparativoLinePlugin = {
-  id: 'comparativoLine',
-  afterDraw(chart) {
-    const { ctx, chartArea, scales, data } = chart;
-    CHECKPOINT_INDEXES.forEach(idx => drawCheckpointMarkerMulti(ctx, chartArea, scales, data, idx, idx === TODAY_INDEX));
-  }
-};
+document.getElementById('pace-grid').innerHTML = Object.keys(D.pace).map(key => {
+  const color = PACE_COLORS[key] || '#d5ae77';
+  const p = D.pace[key];
+  const realHoje = cumulativeFromDaily(p.daily)[TODAY_INDEX] ?? 0;
+  const idealHoje = p.meta ? Math.round(p.ideal_cumulative[TODAY_ISO] ?? 0) : null;
+  const diff = idealHoje !== null ? realHoje - idealHoje : null;
+  const diffTxt = diff === null ? null : (Math.abs(diff) < 0.5
+    ? 'no ritmo'
+    : (diff > 0 ? `${Math.round(diff)} acima do ritmo` : `${Math.round(-diff)} abaixo do ritmo`));
+  const diffCls = diff === null ? '' : (Math.abs(diff) < 0.5 ? '' : (diff > 0 ? 'ahead' : 'behind'));
+  return `
+  <div class="pace-card">
+    <div class="pace-head">
+      <div class="pace-title">${p.label}${p.estimado ? '<span class="pace-tag">estimado</span>' : ''}</div>
+      <div class="pace-nums"><b>${realHoje}</b> ${p.meta ? '/ ' + p.meta : ''}</div>
+    </div>
+    <div class="pace-legend">
+      <span><i class="sw" style="border-top-color:${color}"></i>Realizado hoje <b>${realHoje}</b></span>
+      ${idealHoje !== null ? `<span><i class="sw dash"></i>Ideal hoje <b>${idealHoje}</b></span>` : ''}
+      ${diffTxt !== null ? `<span class="diff-tag ${diffCls}">${diffTxt}</span>` : ''}
+    </div>
+    <div class="pace-chart"><canvas id="pace-canvas-${key}"></canvas></div>
+  </div>
+`;
+}).join('');
 
-const paceCharts = [];
-// Os gráficos (Chart.js, responsive:true) têm um ResizeObserver que redesenha
-// o canvas quando a largura do container muda — o que acontece bem na hora
-// de entrar em @media print (papel A4 paisagem tem uma largura de conteúdo
-// diferente da tela). Esse redesenho é assíncrono e podia terminar DEPOIS do
-// Chrome já ter calculado quantas páginas o PDF tem, mudando a altura de
-// alguns cards tarde demais — o conteúdo que sobrava no fim do documento
-// (ex.: FPQs recebidas) era simplesmente descartado em vez de virar uma nova
-// página. Corrigido: força o resize/redraw de todo gráfico de forma síncrona
-// assim que o navegador avisa que vai imprimir, ANTES da paginação rodar.
-// 5º ajuste (22/10/2026): mesmo com o resize síncrono acima, o PDF real
-// exportado ainda mostrava os gráficos vazando pra fora do card (largura
-// antiga, de antes do @media print entrar em vigor) — o resize() do Chart.js
-// mede o container (offsetWidth) no exato instante em que é chamado, e nesse
-// instante o navegador podia ainda não ter recalculado o layout pro
-// @media print (html/body com largura forçada pra 289mm, ver CSS acima).
-// Força esse recálculo primeiro (ler offsetWidth joga fora qualquer layout
-// pendente) antes de medir/redesenhar os gráficos.
-// Note (refatoração multi-funil): paceCharts agora acumula os gráficos de
-// TODOS os funis da página (um array só, no nível da página) — o listener
-// continua rodando uma única vez e redesenha todo mundo antes de paginar.
-window.__sfBeforePrint = () => {
-  void document.body.offsetWidth;
-  paceCharts.forEach(c => c.resize());
-};
-// ===== Placar (planilha de previsão) — função de página, usada por cada funil
-// E pelo card "Placar geral" no topo da página (sufixo 'geral', fora de
-// montarFunil) =====
-function scoreSubHtml(previsto, realizado, fmt) {
-  const falta = previsto - realizado;
-  const faltaTxt = falta <= 0
-    ? `<span class="falta completo">previsto batido</span>`
-    : `faltam <span class="falta pendente">${fmt(falta)}</span>`;
-  return `Previsto <b>${fmt(previsto)}</b> · ${faltaTxt}`;
-}
-// Franquia (tem valor) x Partner (grátis) dentro do "Contratos fechados" —
-// só aparece se já tiver algum contrato fechado no mês (evita "0 · 0" à toa).
-function tipoContratoTxt(franquia, partner, fmt) {
-  if (!franquia && !partner) return '';
-  return `${fmt(franquia)} Franquia · ${fmt(partner)} Partner`;
-}
-function scoreTipoLinha(label, fechados, pendentes) {
-  const previsto = fechados + pendentes;
-  const cls = pendentes > 0 ? 'pendente' : 'completo';
-  return `<div>${label}: <b>${fechados}</b> fechado${fechados === 1 ? '' : 's'} · previsto <b>${previsto}</b> · faltam <span class="falta ${cls}">${pendentes}</span></div>`;
-}
-function renderScoreboard(sb, sufixo, diaMode) {
-  document.getElementById('score-contratos-' + sufixo).textContent = sb.contratos_fechados;
-  document.getElementById('score-venda-' + sufixo).textContent = fmtMoney(sb.venda_realizada_total);
-  document.getElementById('score-caixa-' + sufixo).textContent = fmtMoney(sb.caixa_realizado_total);
-  const semTipo = sb.contratos_fechados - (sb.contratos_fechados_franquia || 0) - (sb.contratos_fechados_partner || 0);
-  document.getElementById('score-contratos-sub-' + sufixo).innerHTML = diaMode ? '' :
-    scoreTipoLinha('Franquia', sb.contratos_fechados_franquia || 0, sb.contratos_previstos_franquia || 0) +
-    scoreTipoLinha('Partner', sb.contratos_fechados_partner || 0, sb.contratos_previstos_partner || 0);
-  // Venda/Caixa: previsto = realizado + o que ainda está em aberto (antes
-  // usava só o em aberto, e "faltam" subtraía o realizado de novo).
-  document.getElementById('score-venda-sub-' + sufixo).innerHTML =
-    diaMode ? '' : scoreSubHtml(sb.venda_realizada_total + sb.venda_prevista_total, sb.venda_realizada_total, fmtMoney);
-  document.getElementById('score-caixa-sub-' + sufixo).innerHTML =
-    diaMode ? '' : scoreSubHtml(sb.caixa_realizado_total + sb.caixa_prevista_total, sb.caixa_realizado_total, fmtMoney);
-  document.getElementById('score-contratos-tipo-' + sufixo).textContent = diaMode
-    ? tipoContratoTxt(sb.contratos_fechados_franquia, sb.contratos_fechados_partner, v => v)
-    : (semTipo > 0 ? `+ ${semTipo} sem produto vinculado no Pipedrive` : '');
-  document.getElementById('score-venda-tipo-' + sufixo).textContent =
-    diaMode ? '' : tipoContratoTxt(sb.venda_realizada_franquia, sb.venda_realizada_partner, fmtMoney);
-  document.getElementById('score-caixa-tipo-' + sufixo).textContent =
-    diaMode ? '' : tipoContratoTxt(sb.caixa_realizado_franquia, sb.caixa_realizado_partner, fmtMoney);
-}
-// ===== Previsão — função de página, mesmo motivo acima (usada por cada funil
-// e pelo card "Previsão geral" no topo, com D = dados do Inbound já que
-// inbound_data.previsao junta todos os funis — ver build_dashboard.py) =====
-function confiancaCategoria(v) {
-  if (!v) return null;
-  const norm = v.toString().trim().toLowerCase()
-    .normalize('NFD').replace(/[̀-ͯ]/g, ''); // remove acentos
-  return norm.includes('perdid') ? 'perdido'
-    : norm.includes('duvid') ? 'em-duvida'
-    : (norm.includes('confia') || norm.includes('fechad')) ? 'confiante'
-    : norm.includes('quente') ? 'quente'
-    : norm.includes('morno') ? 'morno'
-    : norm.includes('frio') ? 'frio'
-    : null;
-}
-// Dias corridos entre a data de fechamento esperada e hoje (0 se ainda não
-// passou, ou se o negócio já é Ganho/Perdido — aí a data esperada é passado,
-// não faz sentido sinalizar atraso). Pedido do time (28/09/2026).
-function diasAtraso(r) {
-  if (!r.data_fechamento_esperada || r.deal_status === 'won' || previsaoPerdido(r)) return 0;
-  const esperada = new Date(r.data_fechamento_esperada + 'T00:00:00');
-  const hoje = new Date(TODAY_ISO + 'T00:00:00');
-  const dias = Math.round((hoje - esperada) / 86400000);
-  return dias > 0 ? dias : 0;
-}
-// A partir de 2 dias de atraso, a Confiança cai um nível (Quente -> Morno ->
-// Frio) até o negócio ser atualizado — sinaliza que o closer não bateu a
-// própria previsão de data. Frio não cai mais (não existe nível abaixo, só
-// Perdido, que é um estado à parte, não automático por atraso). Recalculado
-// toda vez que a página carrega (nunca escreve na planilha): se a data for
-// adiada ou o negócio evoluir, volta ao normal sozinho.
-const DOWNGRADE_CONFIANCA = { quente: 'morno', morno: 'frio' };
-function confiancaEfetiva(r) {
-  const original = (r.confianca || '').toString();
-  if (diasAtraso(r) < 2) return original;
-  const novaCat = DOWNGRADE_CONFIANCA[confiancaCategoria(original)];
-  return novaCat ? novaCat.toUpperCase() : original;
-}
-function confiancaBadge(r) {
-  const original = (r.confianca || '').toString();
-  if (!original) return '—';
-  const efetiva = confiancaEfetiva(r);
-  const cls = confiancaCategoria(efetiva);
-  const badge = cls ? `<span class="badge confianca-${cls}">${efetiva}</span>` : efetiva;
-  if (efetiva === original) return badge;
-  return `${badge}<span class="atraso-tag" title="Era ${original} — caiu por estar ${diasAtraso(r)} dias sem bater a data de fechamento esperada">▼</span>`;
-}
-function dataEsperadaCell(r) {
-  const txt = fmtDate(r.data_fechamento_esperada);
-  const atraso = diasAtraso(r);
-  if (atraso < 1) return txt;
-  return `<span class="data-atrasada" title="${atraso} dia${atraso === 1 ? '' : 's'} sem bater a data de fechamento esperada">${txt} ⚠</span>`;
-}
-// Probabilidade preenchida no negócio do Pipedrive (0-100). Ganho = 100%;
-// Perdido = 0%; aberto sem probabilidade fica "—" e fora do total ponderado.
-function probEfetiva(r) {
-  if (r.deal_status === 'won') return 100;
-  if (previsaoPerdido(r)) return 0;
-  return (r.probabilidade === null || r.probabilidade === undefined) ? null : Number(r.probabilidade);
-}
-function probCell(r) {
-  const p = probEfetiva(r);
-  return p === null ? '—' : `${p}%`;
-}
-function previsaoPerdido(r) {
-  // "Perdido" = lost no Pipedrive OU o time marcou PERDIDO na Confiança
-  // (às vezes marca antes do Pipedrive, ou o negócio nem tem link válido).
-  return r.deal_status === 'lost' || /perdid/i.test((r.confianca || '').toString());
-}
-function previsaoSomar(rows) {
-  return rows.reduce((acc, r) => {
-    if (r.deal_status !== 'won' && !previsaoPerdido(r) && !previsaoProximoMes(r)) {
-      acc.venda += r.venda || 0;
-      acc.caixa += r.caixa || 0;
+Object.keys(D.pace).forEach(key => {
+  const p = D.pace[key];
+  const color = PACE_COLORS[key] || '#d5ae77';
+  const real = cumulativeFromDaily(p.daily);
+  const ideal = p.meta ? MONTH_DATES.map(iso => p.ideal_cumulative[iso] ?? null) : [];
+  const datasets = [
+    { label: 'Realizado', data: real, borderColor: color, backgroundColor: color + '33', tension: .3, pointRadius: 0, fill: true },
+  ];
+  if (p.meta) {
+    datasets.push({ label: 'Ideal', data: ideal, borderColor: '#a8a29b', borderDash: [5, 4], pointRadius: 0, tension: 0, fill: false });
+  }
+  new Chart(document.getElementById(`pace-canvas-${key}`), {
+    type: 'line',
+    data: { labels: paceLabels, datasets },
+    plugins: [todayLinePlugin],
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      layout: { padding: { top: 16, bottom: 4 } },
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#a8a29b', maxTicksLimit: 6, font: { size: 10 } }, grid: { display: false } },
+        y: { beginAtZero: true, ticks: { color: '#a8a29b', precision: 0, font: { size: 10 } }, grid: { color: '#3a342e' } },
+      }
     }
-    acc.venda_realizada += r.venda_realizada || 0;
-    acc.caixa_realizado += r.caixa_realizado || 0;
-    return acc;
-  }, { venda: 0, caixa: 0, venda_realizada: 0, caixa_realizado: 0 });
-}
-// Conta quantos negócios tem cada valor de Confiança (a "temperatura" do lead:
-// Quente/Morno/Frio/Ganho/Perdido...), pra mostrar junto do "Total geral".
-function porTemperaturaTxt(rows) {
-  const contagem = {};
-  rows.forEach(r => {
-    const v = confiancaEfetiva(r).trim();
-    if (!v) return;
-    contagem[v] = (contagem[v] || 0) + 1;
   });
-  return Object.entries(contagem).map(([k, n]) => `${n} ${k.charAt(0) + k.slice(1).toLowerCase()}`).join(' · ');
+});
+
+// ===== Funil (consolidado e por closer) =====
+function convPct(val, base) {
+  return base ? Math.round(1000 * val / base) / 10 : null;
 }
-// Total ponderado: só negócios em aberto (não Ganho/Perdido), venda e caixa
-// multiplicados pela probabilidade do Pipedrive. Aberto sem probabilidade não entra.
-function previsaoPonderado(rows) {
-  const abertos = rows.filter(r => r.deal_status !== 'won' && !previsaoPerdido(r) && !previsaoProximoMes(r));
-  const comProb = abertos.filter(r => probEfetiva(r) !== null);
-  return {
-    venda: comProb.reduce((a, r) => a + (r.venda || 0) * probEfetiva(r) / 100, 0),
-    caixa: comProb.reduce((a, r) => a + (r.caixa || 0) * probEfetiva(r) / 100, 0),
-    n: comProb.length,
-    semProb: abertos.length - comProb.length,
-  };
+function funnelStages(m) {
+  // "Leads qualificados"/"Agendado"/"Realizado" só existem no consolidado do
+  // Inbound (m.leads_qualificados) — no comparativo por closer o funil continua
+  // começando em "CC1 realizada" (a qualificação é feita pelo time de
+  // qualificação, não por um closer específico).
+  const pre = m.leads_qualificados === undefined ? [
+    ['CC1 realizada', m.cc1_realizada, undefined],
+  ] : [
+    ['Leads iniciados', m.leads, undefined],
+    ['Leads qualificados', m.leads_qualificados, convPct(m.leads_qualificados, m.leads)],
+    ['Agendado', m.cc1_agendado, convPct(m.cc1_agendado, m.leads_qualificados)],
+    ['Realizado', m.cc1_realizada, convPct(m.cc1_realizada, m.cc1_agendado)],
+  ];
+  return [
+    ...pre,
+    ['FPQ recebida', m.fpq_realizada, m.conversao.cc1_para_fpq],
+    ['CC2 realizada', m.cc2_realizada, m.conversao.fpq_para_cc2],
+    ['CC3 realizada', m.cc3_realizada, m.conversao.cc2_para_cc3],
+    ['Contrato enviado', m.contrato_enviado, undefined],
+    ['Fechados (Ganho)', m.contratos, undefined],
+  ];
 }
-function previsaoPonderadoRowHtml(label, rows) {
-  const t = previsaoPonderado(rows);
-  const aviso = t.semProb ? ` — ${t.semProb} sem probabilidade ficou de fora` : '';
-  return `
-    <tr class="relatorio-total">
-      <td colspan="8">${label} (${t.n} negócio${t.n === 1 ? '' : 's'} em aberto)${aviso}</td>
-      <td>${fmtMoney(t.venda)}</td>
-      <td>${fmtMoney(t.caixa)}</td>
-      <td></td><td></td><td></td><td></td><td></td>
-    </tr>`;
-}
-function previsaoTotalRowHtml(label, rows, comTemperatura) {
-  const t = previsaoSomar(rows);
-  const temp = comTemperatura ? porTemperaturaTxt(rows) : '';
-  return `
-    <tr class="relatorio-total">
-      <td colspan="8">${label} (${rows.length} negócio${rows.length === 1 ? '' : 's'})${temp ? ' — ' + temp : ''}</td>
-      <td>${fmtMoney(t.venda)}</td>
-      <td>${fmtMoney(t.caixa)}</td>
-      <td></td>
-      <td></td>
-      <td>${fmtMoney(t.venda_realizada)}</td>
-      <td>${fmtMoney(t.caixa_realizado)}</td>
-      <td></td>
-    </tr>`;
-}
-function previsaoEmNegociacaoFechadoRowsHtml(rows) {
-  const t = previsaoSomar(rows);
-  const emNegociacao = rows.filter(r => r.deal_status !== 'won' && !previsaoPerdido(r) && !previsaoProximoMes(r));
-  const fechados = rows.filter(r => r.deal_status === 'won');
-  return `
-    <tr class="relatorio-total relatorio-resumo">
-      <td colspan="8">Em negociação — ainda não fechou (${emNegociacao.length} negócio${emNegociacao.length === 1 ? '' : 's'})</td>
-      <td>${fmtMoney(t.venda)}</td>
-      <td>${fmtMoney(t.caixa)}</td>
-      <td></td><td></td><td></td><td></td><td></td>
-    </tr>
-    <tr class="relatorio-total relatorio-resumo">
-      <td colspan="8">Já fechado (${fechados.length} negócio${fechados.length === 1 ? '' : 's'})</td>
-      <td></td><td></td><td></td><td></td>
-      <td>${fmtMoney(t.venda_realizada)}</td>
-      <td>${fmtMoney(t.caixa_realizado)}</td>
-      <td></td>
-    </tr>`;
-}
-function previsaoTotalPossivelRowHtml(rows) {
-  const t = previsaoSomar(rows);
-  const relevantes = rows.filter(r => r.deal_status === 'won' || (!previsaoPerdido(r) && !previsaoProximoMes(r)));
-  const franquiaN = relevantes.filter(r => r.tipo_contrato !== 'partner').length;
-  const partnerN = relevantes.filter(r => r.tipo_contrato === 'partner').length;
-  const totalVenda = t.venda + t.venda_realizada;
-  const totalCaixa = t.caixa + t.caixa_realizado;
-  return `
-    <tr class="relatorio-total relatorio-resumo relatorio-resumo-destaque">
-      <td colspan="8">Total possível do mês (fechado + em negociação) — ${franquiaN} Franquia · ${partnerN} Partner</td>
-      <td>${fmtMoney(totalVenda)}</td>
-      <td>${fmtMoney(totalCaixa)}</td>
-      <td></td><td></td><td></td><td></td><td></td>
-    </tr>`;
-}
-function previsaoPostergadoRowHtml(rows) {
-  const postergados = rows.filter(r => r.deal_status !== 'won' && !previsaoPerdido(r) && previsaoProximoMes(r));
-  if (!postergados.length) return '';
-  const venda = postergados.reduce((a, r) => a + (r.venda || 0), 0);
-  const caixa = postergados.reduce((a, r) => a + (r.caixa || 0), 0);
-  return `
-    <tr class="relatorio-total">
-      <td colspan="8">Postergado pro próximo mês (${postergados.length} negócio${postergados.length === 1 ? '' : 's'}) — fechamento esperado depois deste mês, não soma no previsto</td>
-      <td>${fmtMoney(venda)}</td>
-      <td>${fmtMoney(caixa)}</td>
-      <td></td><td></td><td></td><td></td><td></td>
-    </tr>`;
-}
-function previsaoProximoMes(r) {
-  return !!r.data_fechamento_esperada && r.data_fechamento_esperada > _previsaoPeriodoFim;
-}
-let _previsaoPeriodoFim = null;
-function renderPrevisaoTable(D, sufixo) {
-  _previsaoPeriodoFim = D.periodo_fim;
-  const tbody = document.querySelector('#previsao-table-' + sufixo + ' tbody');
-  tbody.innerHTML = D.previsao.filter(r => !(r.deal_status !== 'won' && !previsaoPerdido(r) && previsaoProximoMes(r))).map(r => `
-    <tr>
-      <td>${fmtDate(r.data_registro)}</td>
-      <td>${r.closer || '—'}</td>
-      <td>${r.funil ? r.funil.charAt(0) + r.funil.slice(1).toLowerCase() : '—'}</td>
-      <td>${r.lead || '—'}</td>
-      <td>${r.modelo || '—'}</td>
-      <td>${r.bandeira || '—'}</td>
-      <td>${confiancaBadge(r)}</td>
-      <td>${probCell(r)}</td>
-      <td>${fmtMoney(r.venda)}</td>
-      <td>${fmtMoney(r.caixa)}</td>
-      <td>${dataEsperadaCell(r)}</td>
-      <td>${r.deal_status === 'won' ? '<span class="badge won">Ganho</span>' : r.deal_status === 'lost' ? '<span class="badge lost">Perdido</span>' : (r.status || '—')}</td>
-      <td>${fmtMoney(r.venda_realizada)}</td>
-      <td>${fmtMoney(r.caixa_realizado)}</td>
-      <td>${r.deal_link && r.deal_link.startsWith('http') ? `<a class="link" href="${r.deal_link}" target="_blank">abrir</a>` : '—'}</td>
-    </tr>
+function renderFunnel(elId, m) {
+  const stages = funnelStages(m);
+  const max = Math.max(1, ...stages.map(s => s[1]));
+  const el = document.getElementById(elId);
+  el.innerHTML = stages.map(([label, val, conv]) => `
+    <div class="funnel-row">
+      <div class="funnel-label">${label}</div>
+      <div class="funnel-track"><div class="funnel-fill" style="width:${100 * val / max}%"></div></div>
+      <div class="funnel-val">${val}</div>
+      <div class="funnel-conv">${conv === undefined ? '' : 'conv. ' + pctStr(conv)}</div>
+    </div>
   `).join('');
-  const previsaoQuentes = D.previsao.filter(r => confiancaCategoria(confiancaEfetiva(r)) === 'quente' && !previsaoPerdido(r) && r.deal_status !== 'won' && !previsaoProximoMes(r));
-  // Pedido do time (11/11/2026): contar quantos são Franquia (tem valor) x
-  // Partner (de graça) em cada Previsão — já existia "Total Partner (grátis)",
-  // faltava o espelho "Total Franquia".
-  const previsaoFranquia = D.previsao.filter(r => r.tipo_contrato === 'franquia');
-  const previsaoPartner = D.previsao.filter(r => r.tipo_contrato === 'partner');
-  // Uma linha "Total {Funil}" por funil presente — só faz sentido quando a lista
-  // junta mais de um (Inbound a partir de 01/09/2026); nas páginas que só têm o
-  // próprio funil (Outbound/Rebarba) isso dá 1 funil só, igual ao "Total geral",
-  // então nem aparece.
-  const funisPresentes = [...new Set(D.previsao.map(r => r.funil).filter(Boolean))];
-  const linhasPorFunil = funisPresentes.length > 1 ? funisPresentes.map(f => {
-    const nome = f.charAt(0) + f.slice(1).toLowerCase();
-    return previsaoTotalRowHtml(`Total ${nome}`, D.previsao.filter(r => r.funil === f));
-  }).join('') : '';
-  document.querySelector('#previsao-table-' + sufixo + ' tfoot').innerHTML = D.previsao.length ? (
-    previsaoEmNegociacaoFechadoRowsHtml(D.previsao) +
-    linhasPorFunil +
-    previsaoTotalRowHtml('Total Franquia', previsaoFranquia) +
-    previsaoTotalRowHtml('Total Partner (grátis)', previsaoPartner) +
-    previsaoTotalRowHtml('Total só Quentes', previsaoQuentes) +
-    previsaoTotalRowHtml('Total geral', D.previsao, true) +
-    previsaoPostergadoRowHtml(D.previsao) +
-    previsaoPonderadoRowHtml('Total ponderado pela probabilidade', D.previsao) +
-    (funisPresentes.length > 1 ? funisPresentes.map(f => previsaoPonderadoRowHtml(
-      `Ponderado ${f.charAt(0) + f.slice(1).toLowerCase()}`, D.previsao.filter(r => r.funil === f))).join('') : '') +
-    previsaoTotalPossivelRowHtml(D.previsao)
-  ) : '';
 }
-// ===== Relatório por closer (diário / semanal / mês) — função de página
-// (mesmo motivo do bloco previsão/scoreboard: usada por cada funil E pelo
-// card "Relatório por closer" consolidado no topo, com D = {closers:
-// closers_geral, consolidado: consolidado_geral, relatorio_metrics:
-// relatorio_metrics_geral, ...} — ver build_dashboard.py). aplicarFiltroDia/
-// limparFiltroDia são opcionais (só existem de verdade por funil, sincronizam
-// Placar/Consolidado/Perdidos/Ranking com o dia escolhido aqui) — a versão
-// "geral" não tem isso ainda, então usa no-op por padrão.
-function initRelatorioPorCloser(D, sufixo, titulo, aplicarFiltroDia = () => {}, limparFiltroDia = () => {}) {
+renderFunnel('funnel-consolidado', D.consolidado);
+if (D.consolidado.leads_qualificados !== undefined) {
+  document.getElementById('consolidado-hint').textContent =
+    '— funil Leads iniciados → Leads qualificados → Agendado → Realizado → FPQ → CC2 → CC3 → Contrato enviado → Fechado';
+}
+
+// ===== Perdidos =====
+document.getElementById('lost-total').textContent = D.perdidos.total;
+document.getElementById('lost-qualificadora').textContent = D.perdidos.pela_qualificadora;
+document.getElementById('lost-repasse').textContent = D.perdidos.apos_repasse;
+
+function renderLostBlock(elId, field) {
+  const itens = D.perdidos.por_motivo
+    .filter(m => m[field] > 0)
+    .sort((a, b) => b[field] - a[field]);
+  const max = Math.max(1, ...itens.map(m => m[field]));
+  document.getElementById(elId).innerHTML = itens.length
+    ? itens.map(m => `
+        <div class="lost-reason-row">
+          <div class="l">${m.motivo}</div>
+          <div class="lost-reason-track"><div class="lost-reason-fill" style="width:${100 * m[field] / max}%"></div></div>
+          <div class="v">${m[field]}</div>
+        </div>
+      `).join('')
+    : '<div style="color:var(--text-dim);font-size:13px">Nenhum perdido no mês.</div>';
+}
+renderLostBlock('lost-reasons-qualificadora', 'qualificadora');
+renderLostBlock('lost-reasons-expansao', 'expansao');
+
+// ===== Comparativo entre closers (funil individual, mesma linguagem visual do consolidado) =====
+document.getElementById('compare-grid').innerHTML = D.closers.map((c, i) => `
+  <div class="compare-card">
+    <div class="name">${c.nome}</div>
+    <div class="funnel" id="compare-funnel-${i}"></div>
+    <div class="compare-kpis">
+      <div class="m"><div class="v">${c.contratos}</div><div class="l">Contratos</div></div>
+    </div>
+  </div>
+`).join('');
+D.closers.forEach((c, i) => renderFunnel(`compare-funnel-${i}`, c));
+
+// ===== Ranking campanhas / criativos =====
+function rkRow(i) {
+  return `
+    <div class="rk-row">
+      <div class="rk-name" title="${i.nome}">${i.nome}</div>
+      <div class="rk-nums">${i.cc1} CC1 · ${i.leads} leads${i.conversao !== null ? ' · conv. ' + i.conversao + '%' : ''}</div>
+    </div>`;
+}
+function rkList(items, cls, title) {
+  return `<div class="ranking-list ${cls}"><div class="rk-title">${title}</div>${
+    items.length ? items.map(rkRow).join('') : '<div style="color:var(--text-dim);font-size:12px">Sem dados suficientes</div>'
+  }</div>`;
+}
+document.getElementById('ranking-campanhas').innerHTML =
+  rkList(D.ranking.campanhas.melhores, 'best', 'Melhores') + rkList(D.ranking.campanhas.piores, 'worst', 'Piores');
+document.getElementById('ranking-criativos').innerHTML =
+  rkList(D.ranking.criativos.melhores, 'best', 'Melhores') + rkList(D.ranking.criativos.piores, 'worst', 'Piores');
+
+// ===== Mapa de calor — horários de CC1 (dias no topo, horas na lateral, estilo agenda) =====
+(function renderHeatmapCC1() {
+  const { dias, horas, matriz } = D.heatmap_cc1;
+  const max = Math.max(1, ...matriz.flat());
+  const cols = dias.length;
+  const cellsHtml = [];
+  cellsHtml.push(`<div></div>`);
+  dias.forEach(dia => cellsHtml.push(`<div class="heatmap-day">${dia}</div>`));
+  horas.forEach((h, hIdx) => {
+    const horaLbl = String(h).padStart(2, '0') + 'h';
+    cellsHtml.push(`<div class="heatmap-hour">${horaLbl}</div>`);
+    dias.forEach((dia, i) => {
+      const v = matriz[i][hIdx];
+      const alpha = v === 0 ? 0 : 0.15 + 0.75 * (v / max);
+      const style = v === 0
+        ? `background: var(--card-hi);`
+        : `background: rgba(213,174,119,${alpha.toFixed(2)});`;
+      cellsHtml.push(`<div class="heatmap-cell${v === 0 ? ' empty' : ''}" style="${style}" title="${dia} ${horaLbl}">${v || ''}</div>`);
+    });
+  });
+  document.getElementById('heatmap-cc1').innerHTML = `
+    <div class="heatmap-wrap">
+      <div class="heatmap-grid" style="grid-template-columns: 60px repeat(${cols}, 1fr);">
+        ${cellsHtml.join('')}
+      </div>
+    </div>`;
+})();
+
+// ===== Relatório por closer (diário / semanal / mês) =====
 const RELATORIO_METRICS = D.relatorio_metrics;
 
 function relatorioMondayOf(iso) {
@@ -1493,41 +1003,41 @@ function relatorioRenderTable(elId, rows, totalRow) {
 }
 
 function relatorioBuildCards(order) {
-  document.getElementById('relatorio-closers-' + sufixo).innerHTML = order.map((c, i) => `
+  document.getElementById('relatorio-closers').innerHTML = order.map((c, i) => `
     <div class="relatorio-card">
       <div class="relatorio-head">
-        <img src="${c.foto || ''}" alt="${c.nome}" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><circle cx=%2212%22 cy=%2212%22 r=%2212%22 fill=%22%23555%22/><circle cx=%2212%22 cy=%229%22 r=%224%22 fill=%22%23ccc%22/><path d=%22M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8%22 fill=%22%23ccc%22/></svg>'">
+        <img src="${c.foto}" alt="${c.nome}">
         <div class="name">${c.nome}</div>
       </div>
-      <div class="relatorio-table-wrap" id="relatorio-table-${i}-${sufixo}"></div>
+      <div class="relatorio-table-wrap" id="relatorio-table-${i}"></div>
     </div>
   `).join('');
 }
 
 function relatorioRenderPeriod(period, order) {
-  const filterDate = period === 'diario' ? (document.getElementById('relatorio-data-' + sufixo).value || null) : null;
+  const filterDate = period === 'diario' ? (document.getElementById('relatorio-data').value || null) : null;
   order.forEach((c, i) => {
     const diario = c.diario || {};
     let rows, totalRow;
     if (period === 'semanal') { rows = relatorioWeeklyRows(diario); totalRow = relatorioTotalRow(rows); }
     else if (period === 'mes') { rows = relatorioMonthRow(c); totalRow = null; }
     else { rows = relatorioDailyRows(diario, filterDate); totalRow = filterDate ? null : relatorioTotalRow(rows); }
-    relatorioRenderTable(`relatorio-table-${i}-${sufixo}`, rows, totalRow);
+    relatorioRenderTable(`relatorio-table-${i}`, rows, totalRow);
   });
 
   let teamRows, teamTotal;
   if (period === 'semanal') { teamRows = relatorioTeamWeeklyRows(); teamTotal = relatorioTotalRow(teamRows); }
   else if (period === 'mes') { teamRows = relatorioTeamMonthRow(); teamTotal = null; }
   else { teamRows = relatorioTeamDailyRows(filterDate); teamTotal = filterDate ? null : relatorioTotalRow(teamRows); }
-  relatorioRenderTable('relatorio-table-team-' + sufixo, teamRows, teamTotal);
+  relatorioRenderTable('relatorio-table-team', teamRows, teamTotal);
 }
 
 let relatorioPeriod = 'mes';
 let relatorioOrder = D.closers.slice();
 
 function relatorioSortedOrder() {
-  const key = document.getElementById('relatorio-sort-key-' + sufixo).value;
-  const dir = document.getElementById('relatorio-sort-dir-' + sufixo).dataset.dir;
+  const key = document.getElementById('relatorio-sort-key').value;
+  const dir = document.getElementById('relatorio-sort-dir').dataset.dir;
   const arr = D.closers.slice().sort((a, b) => (a[key] ?? 0) - (b[key] ?? 0));
   if (dir === 'desc') arr.reverse();
   return arr;
@@ -1539,48 +1049,41 @@ function relatorioRefresh() {
   relatorioRenderPeriod(relatorioPeriod, relatorioOrder);
 }
 
-document.getElementById('relatorio-sort-key-' + sufixo).innerHTML =
+document.getElementById('relatorio-sort-key').innerHTML =
   RELATORIO_METRICS.map(([key, label]) => `<option value="${key}">${label}</option>`).join('');
-document.getElementById('relatorio-sort-key-' + sufixo).value = 'cc1_realizada';
-document.getElementById('relatorio-sort-key-' + sufixo).addEventListener('change', relatorioRefresh);
+document.getElementById('relatorio-sort-key').value = 'cc1_realizada';
+document.getElementById('relatorio-sort-key').addEventListener('change', relatorioRefresh);
 
-document.getElementById('relatorio-sort-dir-' + sufixo).addEventListener('click', function () {
+document.getElementById('relatorio-sort-dir').addEventListener('click', function () {
   const dir = this.dataset.dir === 'asc' ? 'desc' : 'asc';
   this.dataset.dir = dir;
   this.textContent = dir === 'asc' ? '↑ menor → maior' : '↓ maior → menor';
   relatorioRefresh();
 });
 
-const relatorioDataInput = document.getElementById('relatorio-data-' + sufixo);
+const relatorioDataInput = document.getElementById('relatorio-data');
 relatorioDataInput.min = D.periodo_inicio;
 relatorioDataInput.max = D.periodo_fim;
 relatorioDataInput.addEventListener('change', () => {
   if (!relatorioDataInput.value) return;
   relatorioPeriod = 'diario';
-  document.querySelectorAll('#relatorio-tabs-global-' + sufixo + ' .rtab').forEach(b => b.classList.remove('active'));
-  document.querySelector('#relatorio-tabs-global-' + sufixo + ' .rtab[data-period="diario"]').classList.add('active');
+  document.querySelectorAll('#relatorio-tabs-global .rtab').forEach(b => b.classList.remove('active'));
+  document.querySelector('#relatorio-tabs-global .rtab[data-period="diario"]').classList.add('active');
   relatorioRenderPeriod(relatorioPeriod, relatorioOrder);
-  aplicarFiltroDia(relatorioDataInput.value);
 });
-document.getElementById('relatorio-data-limpar-' + sufixo).addEventListener('click', () => {
+document.getElementById('relatorio-data-limpar').addEventListener('click', () => {
   relatorioDataInput.value = '';
   relatorioRenderPeriod(relatorioPeriod, relatorioOrder);
-  limparFiltroDia();
 });
 
 relatorioRefresh();
 
-document.querySelectorAll('#relatorio-tabs-global-' + sufixo + ' .rtab').forEach(btn => {
+document.querySelectorAll('#relatorio-tabs-global .rtab').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('#relatorio-tabs-global-' + sufixo + ' .rtab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#relatorio-tabs-global .rtab').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     relatorioPeriod = btn.dataset.period;
     relatorioRenderPeriod(relatorioPeriod, relatorioOrder);
-    // Placar/Consolidado/Perdidos/Ranking só ficam "de um dia só" quando tem
-    // uma data específica escolhida — trocar de aba sem data (ou pra
-    // Semanal/Mês) volta tudo pro mês inteiro.
-    if (relatorioPeriod === 'diario' && relatorioDataInput.value) aplicarFiltroDia(relatorioDataInput.value);
-    else limparFiltroDia();
   });
 });
 
@@ -1597,14 +1100,14 @@ function tableToCsvRows(table, closerLabel) {
   });
   return rows;
 }
-document.getElementById('relatorio-export-' + sufixo).addEventListener('click', () => {
+document.getElementById('relatorio-export').addEventListener('click', () => {
   const header = ['Closer', 'Período', ...RELATORIO_METRICS.map(([, label]) => label)].map(csvEscape).join(',');
   const lines = [header];
   relatorioOrder.forEach((c, i) => {
-    const table = document.querySelector(`#relatorio-table-${i}-${sufixo} table`);
+    const table = document.querySelector(`#relatorio-table-${i} table`);
     if (table) lines.push(...tableToCsvRows(table, c.nome).slice(1)); // slice(1): pula o cabeçalho repetido
   });
-  const teamTable = document.querySelector('#relatorio-table-team-' + sufixo + ' table');
+  const teamTable = document.querySelector('#relatorio-table-team table');
   if (teamTable) lines.push(...tableToCsvRows(teamTable, 'Total da equipe').slice(1));
   const csv = '﻿' + lines.join('\n'); // BOM pra acentuação abrir certo no Excel
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1612,484 +1115,33 @@ document.getElementById('relatorio-export-' + sufixo).addEventListener('click', 
   const a = document.createElement('a');
   const periodoLbl = relatorioPeriod === 'mes' ? 'mes' : (relatorioPeriod === 'semanal' ? 'semanal' : (relatorioDataInput.value || 'diario'));
   a.href = url;
-  a.download = `relatorio_${titulo.replace(/[^a-zA-Z0-9]+/g, '_')}_${periodoLbl}.csv`;
+  a.download = `relatorio_${D.pagina_titulo.replace(/[^a-zA-Z0-9]+/g, '_')}_${periodoLbl}.csv`;
   document.body.appendChild(a);
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
 });
-}
 
-// ===== Funil (consolidado e por closer) — função de página, mesmo motivo de
-// sempre (usada por cada funil E pelo "Consolidado do time" geral no topo) =====
-function convPct(val, base) {
-  return base ? Math.round(1000 * val / base) / 10 : null;
+// ===== Previsão =====
+function confiancaCategoria(v) {
+  if (!v) return null;
+  const norm = v.toString().trim().toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, ''); // remove acentos
+  return norm.includes('duvid') ? 'em-duvida'
+    : (norm.includes('confia') || norm.includes('fechad')) ? 'confiante'
+    : norm.includes('quente') ? 'quente'
+    : norm.includes('morno') ? 'morno'
+    : norm.includes('frio') ? 'frio'
+    : null;
 }
-function funnelStages(m, soLeadsEcc1) {
-  // "Leads qualificados"/"Agendado"/"Realizado" só existem no consolidado do
-  // Inbound (m.leads_qualificados) — no comparativo por closer o funil continua
-  // começando em "CC1 realizada" (a qualificação é feita pelo time de
-  // qualificação, não por um closer específico). O geral (soLeadsEcc1) mostra
-  // "Leads iniciados" (soma por closer dos 4 funis) mas pula direto pra "CC1
-  // realizada" — sem a etapa de qualificação, que só existe no Inbound e não
-  // faz sentido misturada com um total de 4 funis (dava conversão >100%,
-  // achado real 09/11/2026).
-  // 4º item de cada linha (opcional) = quantas ainda estão agendadas esperando
-  // acontecer — só faz sentido pra CC1 (m.cc1_futura), pedido do time
-  // (09/11/2026): "incluir quantas reuniões pra acontecer também" no funil.
-  const pre = m.leads_qualificados === undefined ? (
-    soLeadsEcc1 ? [
-      ['Leads iniciados', m.leads, undefined],
-      ['CC1 realizada', m.cc1_realizada, convPct(m.cc1_realizada, m.leads), m.cc1_futura],
-    ] : [
-      ['CC1 realizada', m.cc1_realizada, undefined, m.cc1_futura],
-    ]
-  ) : [
-    ['Leads iniciados', m.leads, undefined],
-    ['Leads qualificados', m.leads_qualificados, convPct(m.leads_qualificados, m.leads)],
-    ['Agendado', m.cc1_agendado, convPct(m.cc1_agendado, m.leads_qualificados)],
-    ['Realizado', m.cc1_realizada, convPct(m.cc1_realizada, m.cc1_agendado), m.cc1_futura],
-  ];
-  return [
-    ...pre,
-    ['FPQ recebida', m.fpq_realizada, m.conversao.cc1_para_fpq],
-    ['CC2 realizada', m.cc2_realizada, m.conversao.fpq_para_cc2],
-    ['CC3 realizada', m.cc3_realizada, m.conversao.cc2_para_cc3],
-    ['Contrato enviado', m.contrato_enviado, undefined],
-    ['Fechados (Ganho)', m.contratos, undefined],
-    // Franquia (tem valor) x Partner (de graça) dentro do próprio funil — só
-    // quando o objeto trouxer essa quebra (consolidado e comparativo por
-    // closer trazem; outros funis podem não trazer). Pedido do time
-    // (28/09/2026): ver de cara quanto do "Fechados" é Franquia x Partner.
-    ...(m.contratos_franquia === undefined ? [] : [
-      ['Fechados Franquia', m.contratos_franquia, undefined],
-      ['Fechados Partner', m.contratos_partner, undefined],
-    ]),
-  ];
+function confiancaBadge(v) {
+  if (!v) return '—';
+  const cls = confiancaCategoria(v);
+  return cls ? `<span class="badge confianca-${cls}">${v}</span>` : v;
 }
-function renderFunnel(elId, m, soLeadsEcc1) {
-  const stages = funnelStages(m, soLeadsEcc1);
-  const max = Math.max(1, ...stages.map(s => s[1]));
-  const el = document.getElementById(elId);
-  el.innerHTML = stages.map(([label, val, conv, futura]) => `
-    <div class="funnel-row">
-      <div class="funnel-label">${label}</div>
-      <div class="funnel-track"><div class="funnel-fill" style="width:${100 * val / max}%"></div></div>
-      <div class="funnel-val">${val}</div>
-      <div class="funnel-conv">${conv === undefined ? '' : 'conv. ' + pctStr(conv)}</div>
-      ${futura === undefined ? '' : `<div class="funnel-extra">+${futura} a acontecer</div>`}
-    </div>
-  `).join('');
-}
-
-function montarFunil(D, sufixo, titulo) {
-document.getElementById('perdidos-hint-' + sufixo).textContent = D.perdidos_hint;
-document.getElementById('relatorio-hint-' + sufixo).textContent = D.relatorio_hint;
-if (!D.tem_meta) {
-  // Só "Metas do mês" precisa de um número de meta (barra de progresso). O
-  // "Ritmo por indicador" continua aparecendo sem meta: mostra o realizado
-  // acumulado de cada indicador, só sem a linha "ideal" (pedido do time,
-  // 25/09/2026, pro painel de Outbound).
-  const elMetas = document.getElementById('card-metas-' + sufixo);
-  if (elMetas) elMetas.style.display = 'none';
-  const hintRitmo = document.querySelector('#card-ritmo-' + sufixo + ' h2 .hint');
-  if (hintRitmo) hintRitmo.textContent = '— acumulado no mês (sem meta definida nesta página, então sem linha de ritmo ideal)';
-}
-renderScoreboard(D.scoreboard, sufixo, !!D._faixa);
-
-// ===== Escopo do Placar/Metas e lista de negócios fechados (16/10/2026) =====
-if (D.placar_hint) document.getElementById('placar-hint-' + sufixo).textContent = D.placar_hint;
-if (D.metas_hint) document.getElementById('metas-hint-' + sufixo).textContent = D.metas_hint;
-if (Array.isArray(D.ganhos)) {
-  const tipoTxt = t => t === 'franquia' ? 'Franquia' : (t === 'partner' ? 'Partner' : 'Sem produto');
-  const funilTxt = f => f ? f.charAt(0) + f.slice(1).toLowerCase() : '—';
-  document.querySelector('#ganhos-table-' + sufixo + ' tbody').innerHTML = D.ganhos.length ? D.ganhos.map(g => `
-    <tr>
-      <td>${fmtDate((g.won_time || '').slice(0, 10))}</td>
-      <td>${g.pessoa_nome || g.titulo || '—'}</td>
-      <td>${g.closer_nome || '—'}</td>
-      <td>${funilTxt(g.funil)}</td>
-      <td>${tipoTxt(g.tipo_contrato)}</td>
-      <td>${fmtMoney(g.valor)}</td>
-      <td>${fmtMoney(g.caixa)}</td>
-      <td>${g.deal_link ? `<a href="${g.deal_link}" target="_blank" rel="noopener" style="color:var(--accent)">ver</a>` : ''}</td>
-    </tr>`).join('') : '<tr><td colspan="8" style="color:var(--text-dim)">Nenhum negócio fechado no período.</td></tr>';
-  document.getElementById('card-ganhos-' + sufixo).style.display = '';
-}
-// ===== Metas do mês (leads / CC1 / contratos) =====
-function setStatus(elId, key) {
-  const p = D.pace[key];
-  const el = document.getElementById(elId);
-  if (!p.meta) { el.textContent = 'Estimando meta...'; el.className = 'meta-status'; return; }
-  const idealHoje = Math.round(p.ideal_cumulative[TODAY_ISO] ?? 0);
-  const realHoje = cumulativeFromDaily(p.daily)[MONTH_DATES.indexOf(TODAY_ISO)] ?? 0;
-  const diff = realHoje - idealHoje;
-  const diffTxt = Math.abs(diff) < 0.5
-    ? 'no ritmo'
-    : (diff > 0 ? `${Math.round(diff)} acima do ritmo` : `${Math.round(-diff)} abaixo do ritmo`);
-  el.innerHTML = `Hoje deveria estar em <b>${idealHoje}</b> · está em <b>${realHoje}</b> <span class="diff-tag">(${diffTxt})</span>`;
-  el.className = 'meta-status ' + (Math.abs(diff) < 0.5 ? '' : (diff > 0 ? 'ahead' : 'behind'));
-}
-// Progresso/ritmo/status são conceitos de META DO MÊS (acumulado, dias úteis
-// já passados) — não fazem sentido recalculados pra 1 dia só. Em dia
-// filtrado, os 3 números viram a contagem daquele dia (o "/ meta" continua
-// mostrando o alvo do mês inteiro, só de referência) e o resto (barra,
-// ritmo, "abaixo/acima do ritmo") some — não tem como comparar 1 dia com uma
-// meta pensada pro mês inteiro sem inventar um número (pedido do time,
-// 16/09/2026: "todas as informações... independente do período").
-function renderMetas(diaMode, dia) {
-  document.getElementById('meta-leads-atual-' + sufixo).textContent = diaMode ? dia.leads : D.consolidado.leads;
-  document.getElementById('meta-leads-total-' + sufixo).textContent = D.meta_leads ?? '—';
-  const pctLeads = (!diaMode && D.meta_leads) ? Math.min(100, 100 * D.consolidado.leads / D.meta_leads) : 0;
-  document.getElementById('meta-leads-fill-' + sufixo).style.width = pctLeads + '%';
-  document.getElementById('meta-leads-pace-' + sufixo).textContent = diaMode ? ''
-    : `${D.ritmo.dias_uteis_passados} / ${D.ritmo.dias_uteis_total} dias úteis do mês`;
-
-  document.getElementById('meta-cc1-atual-' + sufixo).textContent = diaMode ? dia.cc1_realizada : D.consolidado.cc1_realizada;
-  document.getElementById('meta-cc1-total-' + sufixo).textContent = D.pace.cc1.meta ?? '—';
-  const pctCC1 = (!diaMode && D.pace.cc1.meta) ? Math.min(100, 100 * D.consolidado.cc1_realizada / D.pace.cc1.meta) : 0;
-  document.getElementById('meta-cc1-fill-' + sufixo).style.width = pctCC1 + '%';
-  document.getElementById('meta-cc1-pace-' + sufixo).textContent = diaMode ? ''
-    : `${D.ritmo.dias_uteis_passados} / ${D.ritmo.dias_uteis_total} dias úteis do mês`;
-  document.getElementById('meta-cc1-futura-' + sufixo).innerHTML = diaMode ? '' : `<b>${D.consolidado.cc1_futura}</b> para acontecer`;
-
-  document.getElementById('meta-atual-' + sufixo).textContent = diaMode ? dia.contratos : D.consolidado.contratos;
-  document.getElementById('meta-total-' + sufixo).textContent = D.meta_contratos;
-  const pctMeta = (!diaMode && D.meta_contratos) ? Math.min(100, 100 * D.consolidado.contratos / D.meta_contratos) : 0;
-  document.getElementById('meta-fill-' + sufixo).style.width = pctMeta + '%';
-  document.getElementById('meta-pace-' + sufixo).textContent = diaMode ? ''
-    : `${D.ritmo.dias_uteis_passados} / ${D.ritmo.dias_uteis_total} dias úteis do mês`;
-
-  if (diaMode) {
-    ['meta-leads-status', 'meta-cc1-status', 'meta-contratos-status'].forEach(id => {
-      const el = document.getElementById(id + '-' + sufixo);
-      el.textContent = '';
-      el.className = 'meta-status';
-    });
-  } else {
-    setStatus('meta-leads-status-' + sufixo, 'leads');
-    setStatus('meta-cc1-status-' + sufixo, 'cc1');
-    setStatus('meta-contratos-status-' + sufixo, 'contratos');
-  }
-}
-(D._faixa ? renderMetas(true, D.consolidado) : renderMetas(false));
-document.getElementById('pace-grid-' + sufixo).innerHTML = Object.keys(D.pace).map(key => {
-  const color = PACE_COLORS[key] || '#d5ae77';
-  const p = D.pace[key];
-  const realHoje = cumulativeFromDaily(p.daily)[TODAY_INDEX] ?? 0;
-  const idealHoje = p.meta ? Math.round(p.ideal_cumulative[TODAY_ISO] ?? 0) : null;
-  const diff = idealHoje !== null ? realHoje - idealHoje : null;
-  const diffTxt = diff === null ? null : (Math.abs(diff) < 0.5
-    ? 'no ritmo'
-    : (diff > 0 ? `${Math.round(diff)} acima do ritmo` : `${Math.round(-diff)} abaixo do ritmo`));
-  const diffCls = diff === null ? '' : (Math.abs(diff) < 0.5 ? '' : (diff > 0 ? 'ahead' : 'behind'));
-  return `
-  <div class="pace-card">
-    <div class="pace-head">
-      <div class="pace-title">${p.label}${(p.estimado && p.meta) ? '<span class="pace-tag">estimado</span>' : ''}</div>
-      <div class="pace-nums"><b>${realHoje}</b> ${p.meta ? '/ ' + p.meta : ''}</div>
-    </div>
-    <div class="pace-legend">
-      <span><i class="sw" style="border-top-color:${color}"></i>Realizado hoje <b>${realHoje}</b></span>
-      ${idealHoje !== null ? `<span><i class="sw dash"></i>Ideal hoje <b>${idealHoje}</b></span>` : ''}
-      ${diffTxt !== null ? `<span class="diff-tag ${diffCls}">${diffTxt}</span>` : ''}
-      ${p.futura !== undefined ? `<span><b>${p.futura}</b> a acontecer</span>` : ''}
-    </div>
-    <div class="pace-chart"><canvas id="pace-canvas-${key}-${sufixo}"></canvas></div>
-  </div>
-`;
-}).join('') + `
-  <div class="pace-card">
-    <div class="pace-head">
-      <div class="pace-title">Leads x Perdidos x Reuniões realizadas</div>
-    </div>
-    <div class="pace-legend">
-      <span><i class="sw" style="border-top-color:#3b82f6"></i>Leads gerados</span>
-      <span><i class="sw" style="border-top-color:#f25a5a"></i>Leads perdidos</span>
-      <span><i class="sw" style="border-top-color:#22c55e"></i>Reuniões realizadas</span>
-    </div>
-    <div class="pace-chart"><canvas id="pace-canvas-comparativo-${sufixo}"></canvas></div>
-  </div>
-`;
-
-Object.keys(D.pace).forEach(key => {
-  const p = D.pace[key];
-  const color = PACE_COLORS[key] || '#d5ae77';
-  const real = cumulativeFromDaily(p.daily);
-  const ideal = p.meta ? MONTH_DATES.map(iso => p.ideal_cumulative[iso] ?? null) : [];
-  const datasets = [
-    { label: 'Realizado', data: real, borderColor: color, backgroundColor: color + '33', tension: .3, pointRadius: 0, fill: true },
-  ];
-  if (p.meta) {
-    datasets.push({ label: 'Ideal', data: ideal, borderColor: '#a3a3a3', borderDash: [5, 4], pointRadius: 0, tension: 0, fill: false });
-  }
-  paceCharts.push(new Chart(document.getElementById(`pace-canvas-${key}-${sufixo}`), {
-    type: 'line',
-    data: { labels: paceLabels, datasets },
-    plugins: [todayLinePlugin],
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      layout: { padding: { top: 16, bottom: 4 } },
-      plugins: { legend: { display: false } },
-      scales: {
-        x: { ticks: { color: '#a3a3a3', maxTicksLimit: 6, font: { size: 10 } }, grid: { display: false } },
-        y: { beginAtZero: true, ticks: { color: '#a3a3a3', precision: 0, font: { size: 10 } }, grid: { color: '#363636' } },
-      }
-    }
-  }));
-});
-
-// Comparativo Leads x Perdidos x Reuniões realizadas (mesmo gráfico, 3 linhas
-// cumulativas, sem "ideal" — é comparação entre elas, não vs. meta) — pedido
-// do time (18/09/2026). Perdidos usa D.perdidos.detalhe (data + motivo por
-// negócio) porque não existe como "daily" pronto igual leads/cc1 — agrupa
-// aqui na hora.
-function diarioDePerdidos() {
-  const out = {};
-  (D.perdidos.detalhe || []).forEach(r => {
-    // Só lead que NASCEU neste mês entra na linha do gráfico — senão uma
-    // faxina de backlog de lead antigo marcado perdido agora infla "Leads
-    // perdidos" sem bater com "Leads gerados" (pedido do usuário, 13/12/2026).
-    if (!r.data || !r.criado_no_mes) return;
-    out[r.data] = (out[r.data] || 0) + 1;
-  });
-  return out;
-}
-paceCharts.push(new Chart(document.getElementById('pace-canvas-comparativo-' + sufixo), {
-  type: 'line',
-  data: {
-    labels: paceLabels,
-    datasets: [
-      { label: 'Leads gerados', data: cumulativeFromDaily(D.pace.leads.daily), borderColor: '#3b82f6', backgroundColor: '#3b82f633', tension: .3, pointRadius: 0, fill: true },
-      { label: 'Leads perdidos', data: cumulativeFromDaily(diarioDePerdidos()), borderColor: '#f25a5a', backgroundColor: '#f25a5a33', tension: .3, pointRadius: 0, fill: true },
-      { label: 'Reuniões realizadas', data: cumulativeFromDaily(D.pace.cc1.daily), borderColor: '#22c55e', backgroundColor: '#22c55e33', tension: .3, pointRadius: 0, fill: true },
-    ],
-  },
-  plugins: [comparativoLinePlugin],
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    layout: { padding: { top: 16, bottom: 4 } },
-    plugins: { legend: { display: false } },
-    scales: {
-      x: { ticks: { color: '#a3a3a3', maxTicksLimit: 6, font: { size: 10 } }, grid: { display: false } },
-      y: { beginAtZero: true, ticks: { color: '#a3a3a3', precision: 0, font: { size: 10 } }, grid: { color: '#363636' } },
-    }
-  }
-}));
-
-renderFunnel('funnel-consolidado-' + sufixo, D.consolidado);
-if (D.consolidado.leads_qualificados !== undefined) {
-  document.getElementById('consolidado-hint-' + sufixo).textContent =
-    '— funil Leads iniciados → Leads qualificados → Agendado → Realizado → FPQ → CC2 → CC3 → Contrato enviado → Fechado';
-}
-
-// ===== Perdidos =====
-function renderPerdidosCard(p) {
-  document.getElementById('lost-total-' + sufixo).textContent = p.total;
-  document.getElementById('lost-qualificadora-' + sufixo).textContent = p.pela_qualificadora;
-  document.getElementById('lost-repasse-' + sufixo).textContent = p.apos_repasse;
-  function renderLostBlock(elId, field, semDadosTxt) {
-    const itens = p.por_motivo
-      .filter(m => m[field] > 0)
-      .sort((a, b) => b[field] - a[field]);
-    const max = Math.max(1, ...itens.map(m => m[field]));
-    document.getElementById(elId).innerHTML = itens.length
-      ? itens.map(m => `
-          <div class="lost-reason-row">
-            <div class="l">${m.motivo}</div>
-            <div class="lost-reason-track"><div class="lost-reason-fill" style="width:${100 * m[field] / max}%"></div></div>
-            <div class="v">${m[field]}</div>
-          </div>
-        `).join('')
-      : `<div style="color:var(--text-dim);font-size:13px">${semDadosTxt}</div>`;
-  }
-  renderLostBlock('lost-reasons-qualificadora-' + sufixo, 'qualificadora', 'Nenhum perdido nesse período.');
-  renderLostBlock('lost-reasons-expansao-' + sufixo, 'expansao', 'Nenhum perdido nesse período.');
-}
-renderPerdidosCard(D.perdidos);
-
-// ===== Comparativo entre closers (funil individual, mesma linguagem visual do consolidado) =====
-document.getElementById('compare-grid-' + sufixo).innerHTML = D.closers.map((c, i) => `
-  <div class="compare-card">
-    <div class="name">${c.nome}</div>
-    <div class="funnel" id="compare-funnel-${i}-${sufixo}"></div>
-    <div class="compare-kpis">
-      <div class="m"><div class="v">${c.contratos}</div><div class="l">Contratos</div></div>
-      <div class="m"><div class="v">${c.contratos_franquia}</div><div class="l">Ganho Franquia</div></div>
-      <div class="m"><div class="v">${c.contratos_partner}</div><div class="l">Ganho Partner</div></div>
-    </div>
-  </div>
-`).join('');
-D.closers.forEach((c, i) => renderFunnel(`compare-funnel-${i}-${sufixo}`, c));
-
-// ===== Ranking campanhas / criativos =====
-function rkRow(i) {
-  return `
-    <div class="rk-row">
-      <div class="rk-name" title="${i.nome}">${i.nome}</div>
-      <div class="rk-nums">${i.cc1} CC1 · ${i.leads} leads${i.conversao !== null ? ' · conv. ' + i.conversao + '%' : ''}</div>
-    </div>`;
-}
-function rkList(items, cls, title) {
-  return `<div class="ranking-list ${cls}"><div class="rk-title">${title}</div>${
-    items.length ? items.map(rkRow).join('') : '<div style="color:var(--text-dim);font-size:12px">Sem dados suficientes</div>'
-  }</div>`;
-}
-function renderRankingCard(ranking) {
-  document.getElementById('ranking-campanhas-' + sufixo).innerHTML =
-    rkList(ranking.campanhas.melhores, 'best', 'Melhores') + rkList(ranking.campanhas.piores, 'worst', 'Piores');
-  document.getElementById('ranking-criativos-' + sufixo).innerHTML =
-    rkList(ranking.criativos.melhores, 'best', 'Melhores') + rkList(ranking.criativos.piores, 'worst', 'Piores');
-}
-renderRankingCard(D.ranking);
-
-// ===== Filtro por dia — Placar, Consolidado do time, Perdidos e Ranking
-// passam a refletir o dia escolhido em "Ver o dia" (Relatório por closer),
-// não só a própria tabela de Relatório. Pedido do time (13/09/2026): "quando
-// ajustar a data no relatório, todos os dados sejam vistos conforme aquele
-// período". Mapa de calor / FPQs recebidas / Metas do mês / Ritmo / Previsão
-// continuam de mês inteiro — Metas e Ritmo são projeções do MÊS por
-// natureza (não fazem sentido pra 1 dia); Previsão é uma lista viva de
-// negócios em aberto, não um evento datado; Mapa de calor e FPQs recebidas
-// ficam de fora por ora (podem entrar depois se fizer falta). =====
-const DIA_METRICAS = ['leads', 'cc1_realizada', 'fpq_realizada', 'cc2_realizada', 'cc3_realizada', 'contrato_enviado', 'contratos', 'contratos_franquia', 'contratos_partner', 'venda', 'caixa'];
-function diaPct(a, b) { return b ? Math.round(1000 * a / b) / 10 : null; }
-function diaSomaMetricas(iso) {
-  const out = {};
-  DIA_METRICAS.forEach(k => { out[k] = 0; });
-  D.closers.forEach(c => {
-    DIA_METRICAS.forEach(k => { out[k] += (c.diario[k] || {})[iso] || 0; });
-  });
-  // renderFunnel()/funnelStages() espera um objeto no mesmo formato de
-  // D.consolidado (com .conversao) — sem isso quebra lendo m.conversao.* undefined.
-  out.conversao = {
-    cc1_para_fpq: diaPct(out.fpq_realizada, out.cc1_realizada),
-    fpq_para_cc2: diaPct(out.cc2_realizada, out.fpq_realizada),
-    cc2_para_cc3: diaPct(out.cc3_realizada, out.cc2_realizada),
-  };
-  return out;
-}
-function diaPerdidos(iso) {
-  const lista = (D.perdidos.detalhe || []).filter(x => x.data === iso);
-  const qualificadora = lista.filter(x => x.pela_qualificadora).length;
-  const contar = arr => {
-    const m = {};
-    arr.forEach(x => { const k = x.motivo || 'Não informado'; m[k] = (m[k] || 0) + 1; });
-    return m;
-  };
-  const mQ = contar(lista.filter(x => x.pela_qualificadora));
-  const mE = contar(lista.filter(x => !x.pela_qualificadora));
-  const motivos = [...new Set(lista.map(x => x.motivo || 'Não informado'))];
-  return {
-    total: lista.length, pela_qualificadora: qualificadora, apos_repasse: lista.length - qualificadora,
-    por_motivo: motivos.map(m => ({ motivo: m, qualificadora: mQ[m] || 0, expansao: mE[m] || 0 })),
-  };
-}
-function diaRankingUtm(iso, col) {
-  const leads = (D.ranking.detalhe_leads || []).filter(x => x.data === iso);
-  const cc1 = (D.ranking.detalhe_cc1 || []).filter(x => x.data === iso);
-  const leadsCount = {}, cc1Count = {};
-  leads.forEach(x => { const v = x[col]; if (v) leadsCount[v] = (leadsCount[v] || 0) + 1; });
-  cc1.forEach(x => { const v = x[col]; if (v) cc1Count[v] = (cc1Count[v] || 0) + 1; });
-  const nomes = new Set([...Object.keys(leadsCount), ...Object.keys(cc1Count)]);
-  const itens = [...nomes].map(nome => {
-    const leadsN = leadsCount[nome] || 0, cc1N = cc1Count[nome] || 0;
-    return { nome, leads: leadsN, cc1: cc1N, conversao: leadsN ? Math.round(1000 * cc1N / leadsN) / 10 : null };
-  });
-  const melhores = itens.filter(i => i.cc1 > 0).sort((a, b) => (b.cc1 - a.cc1) || ((b.conversao || 0) - (a.conversao || 0))).slice(0, 5);
-  let piores = itens.filter(i => i.leads >= 3);
-  if (!piores.length) piores = itens.filter(i => i.leads >= 1);
-  piores = piores.sort((a, b) => ((a.conversao ?? 999) - (b.conversao ?? 999)) || (a.cc1 - b.cc1)).slice(0, 5);
-  return { melhores, piores };
-}
-function marcarBadgesDia(txt) {
-  ['dia-badge-placar', 'dia-badge-consolidado', 'dia-badge-perdidos', 'dia-badge-ranking',
-   'dia-badge-metas', 'dia-badge-agendadores', 'dia-badge-heatmap', 'dia-badge-fpq'].forEach(id => {
-    const el = document.getElementById(id + '-' + sufixo);
-    if (el) el.textContent = txt || '';
-  });
-}
-function aplicarFiltroDia(iso) {
-  const dia = diaSomaMetricas(iso);
-  renderScoreboard({
-    contratos_fechados: dia.contratos,
-    contratos_fechados_franquia: dia.contratos_franquia,
-    contratos_fechados_partner: dia.contratos_partner,
-    venda_realizada_total: dia.venda,
-    caixa_realizado_total: dia.caixa,
-  }, sufixo, true);
-  renderFunnel('funnel-consolidado-' + sufixo, dia);
-  renderPerdidosCard(diaPerdidos(iso));
-  renderRankingCard({ campanhas: diaRankingUtm(iso, 'utm_campanha'), criativos: diaRankingUtm(iso, 'utm_criativo') });
-  renderMetas(true, dia);
-  if (D.agendadores && D.agendadores.length) renderAgendadores(D.agendadores.map(a => agendadorDiaMetricas(a, iso)), true);
-  renderHeatmap(heatmapMatrizDia(iso));
-  fpqDiaFiltro = iso;
-  fpqRenderTable(fpqCloserFilter.value);
-  marcarBadgesDia('— dia ' + fmtDate(iso));
-}
-function limparFiltroDia() {
-  renderScoreboard(D.scoreboard, sufixo, !!D._faixa);
-  renderFunnel('funnel-consolidado-' + sufixo, D.consolidado);
-  renderPerdidosCard(D.perdidos);
-  renderRankingCard(D.ranking);
-  (D._faixa ? renderMetas(true, D.consolidado) : renderMetas(false));
-  if (D.agendadores && D.agendadores.length) renderAgendadores(D.agendadores, !!D._faixa);
-  renderHeatmap(D.heatmap_cc1.matriz);
-  fpqDiaFiltro = null;
-  fpqRenderTable(fpqCloserFilter.value);
-  marcarBadgesDia(window.SF_FAIXA ? '— ' + window.SF_FAIXA.rotulo : '');
-}
-
-// ===== Mapa de calor — horários de CC1 (dias no topo, horas na lateral, estilo agenda) =====
-function renderHeatmap(matriz) {
-  const { dias, horas } = D.heatmap_cc1;
-  const max = Math.max(1, ...matriz.flat());
-  const cols = dias.length;
-  const cellsHtml = [];
-  cellsHtml.push(`<div></div>`);
-  dias.forEach(dia => cellsHtml.push(`<div class="heatmap-day">${dia}</div>`));
-  horas.forEach((h, hIdx) => {
-    const horaLbl = String(h).padStart(2, '0') + 'h';
-    cellsHtml.push(`<div class="heatmap-hour">${horaLbl}</div>`);
-    dias.forEach((dia, i) => {
-      const v = matriz[i][hIdx];
-      const alpha = v === 0 ? 0 : 0.15 + 0.75 * (v / max);
-      const style = v === 0
-        ? `background: var(--card-hi);`
-        : `background: rgba(213,174,119,${alpha.toFixed(2)});`;
-      cellsHtml.push(`<div class="heatmap-cell${v === 0 ? ' empty' : ''}" style="${style}" title="${dia} ${horaLbl}">${v || ''}</div>`);
-    });
-  });
-  document.getElementById('heatmap-cc1-' + sufixo).innerHTML = `
-    <div class="heatmap-wrap">
-      <div class="heatmap-grid" style="grid-template-columns: 60px repeat(${cols}, 1fr);">
-        ${cellsHtml.join('')}
-      </div>
-    </div>`;
-}
-renderHeatmap(D.heatmap_cc1.matriz);
-function heatmapMatrizDia(iso) {
-  const { dias, horas, detalhe } = D.heatmap_cc1;
-  const m = dias.map(() => horas.map(() => 0));
-  const wd = (new Date(iso + 'T00:00:00').getDay() + 6) % 7; // 0 = segunda
-  if (wd > 4) return m; // mapa só cobre seg-sex
-  (detalhe || []).filter(x => x.data === iso).forEach(x => {
-    const hIdx = horas.indexOf(x.hora);
-    if (hIdx >= 0) m[wd][hIdx]++;
-  });
-  return m;
-}
-
-initRelatorioPorCloser(D, sufixo, titulo, aplicarFiltroDia, limparFiltroDia);
-
-renderPrevisaoTable(D, sufixo);
-const fpqTbody = document.querySelector('#fpq-table-' + sufixo + ' tbody');
-let fpqDiaFiltro = null; // setado por aplicarFiltroDia/limparFiltroDia
+const fpqTbody = document.querySelector('#fpq-table tbody');
 function fpqRenderTable(closerFiltro) {
-  let rows = closerFiltro ? D.fpqs_recebidas.filter(r => r.closer_nome === closerFiltro) : D.fpqs_recebidas;
-  if (fpqDiaFiltro) rows = rows.filter(r => r.data.slice(0, 10) === fpqDiaFiltro);
-  const semDadosTxt = fpqDiaFiltro ? 'Nenhuma FPQ recebida nesse dia' : 'Nenhuma FPQ recebida no mês';
+  const rows = closerFiltro ? D.fpqs_recebidas.filter(r => r.closer_nome === closerFiltro) : D.fpqs_recebidas;
   fpqTbody.innerHTML = rows.length ? rows.map(r => {
     const [dataPart, horaPart] = r.data.split(' ');
     return `
@@ -2099,579 +1151,97 @@ function fpqRenderTable(closerFiltro) {
       <td>${r.pessoa_nome || r.negocio_titulo || '—'}</td>
       <td>${r.deal_link ? `<a class="link" href="${r.deal_link}" target="_blank">ver</a>` : '—'}</td>
     </tr>`;
-  }).join('') : `<tr><td colspan="4" style="text-align:center;color:var(--text-dim)">${semDadosTxt}</td></tr>`;
+  }).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--text-dim)">Nenhuma FPQ recebida no mês</td></tr>';
 }
-const fpqCloserFilter = document.getElementById('fpq-closer-filter-' + sufixo);
+const fpqCloserFilter = document.getElementById('fpq-closer-filter');
 fpqCloserFilter.innerHTML = '<option value="">Todos</option>' +
   D.closers.map(c => `<option value="${c.nome}">${c.nome}</option>`).join('');
 fpqCloserFilter.addEventListener('change', () => fpqRenderTable(fpqCloserFilter.value));
 fpqRenderTable('');
 
-// ===== Time de agendamento (SDRs dedicados) =====
-function agendadorDiaMetricas(a, iso) {
-  const leads = (a.diario.leads_recebidos || {})[iso] || 0;
-  const ag = (a.diario.agendamentos || {})[iso] || 0;
-  const real = (a.diario.realizadas || {})[iso] || 0;
-  const aAcontecer = (a.diario.a_acontecer || {})[iso] || 0;
-  const noShow = (a.diario.no_show || {})[iso] || 0;
-  return {
-    nome: a.nome, leads_recebidos: leads, agendamentos: ag, realizadas: real, a_acontecer: aAcontecer, no_show: noShow,
-    pct_agendamento: leads ? Math.round(1000 * ag / leads) / 10 : null,
-    pct_realizada: ag ? Math.round(1000 * real / ag) / 10 : null,
-    pct_no_show: ag ? Math.round(1000 * noShow / ag) / 10 : null,
-    faltam_agendamentos: 0, faltam_realizadas: 0,
-  };
+const tbody = document.querySelector('#previsao-table tbody');
+tbody.innerHTML = D.previsao.map(r => `
+  <tr>
+    <td>${fmtDate(r.data_registro)}</td>
+    <td>${r.closer || '—'}</td>
+    <td>${r.lead || '—'}</td>
+    <td>${r.modelo || '—'}</td>
+    <td>${r.bandeira || '—'}</td>
+    <td>${confiancaBadge(r.confianca)}</td>
+    <td>${fmtMoney(r.venda)}</td>
+    <td>${fmtMoney(r.caixa)}</td>
+    <td>${fmtDate(r.data_fechamento_esperada)}</td>
+    <td>${r.deal_status === 'won' ? '<span class="badge won">Ganho</span>' : (r.status || '—')}</td>
+    <td>${fmtMoney(r.venda_realizada)}</td>
+    <td>${fmtMoney(r.caixa_realizado)}</td>
+    <td>${r.deal_link && r.deal_link.startsWith('http') ? `<a class="link" href="${r.deal_link}" target="_blank">abrir</a>` : '—'}</td>
+  </tr>
+`).join('');
+
+function previsaoSomar(rows) {
+  return rows.reduce((acc, r) => {
+    // Negócio já Ganho não conta mais como "previsto" (venda/caixa) — já virou
+    // passado, e já está somado do lado do realizado logo abaixo.
+    if (r.deal_status !== 'won') {
+      acc.venda += r.venda || 0;
+      acc.caixa += r.caixa || 0;
+    }
+    acc.venda_realizada += r.venda_realizada || 0;
+    acc.caixa_realizado += r.caixa_realizado || 0;
+    return acc;
+  }, { venda: 0, caixa: 0, venda_realizada: 0, caixa_realizado: 0 });
 }
-function renderAgendadores(lista, diaMode) {
-  if (!D.agendadores || !D.agendadores.length) return;
-  document.getElementById('card-agendadores-' + sufixo).style.display = '';
+function previsaoTotalRowHtml(label, rows) {
+  const t = previsaoSomar(rows);
+  return `
+    <tr class="relatorio-total">
+      <td colspan="6">${label} (${rows.length} negócio${rows.length === 1 ? '' : 's'})</td>
+      <td>${fmtMoney(t.venda)}</td>
+      <td>${fmtMoney(t.caixa)}</td>
+      <td></td>
+      <td></td>
+      <td>${fmtMoney(t.venda_realizada)}</td>
+      <td>${fmtMoney(t.caixa_realizado)}</td>
+      <td></td>
+    </tr>`;
+}
+const previsaoQuentes = D.previsao.filter(r => confiancaCategoria(r.confianca) === 'quente');
+const previsaoPartner = D.previsao.filter(r => r.tipo_contrato === 'partner');
+document.querySelector('#previsao-table tfoot').innerHTML = D.previsao.length ? (
+  previsaoTotalRowHtml('Total geral', D.previsao) +
+  previsaoTotalRowHtml('Total só Quentes', previsaoQuentes) +
+  previsaoTotalRowHtml('Total Partner (grátis)', previsaoPartner)
+) : '';
+
+// ===== Time de agendamento (SDRs dedicados) =====
+if (D.agendadores && D.agendadores.length) {
+  document.getElementById('card-agendadores').style.display = '';
   function pctCell(v, meta) {
     if (v === null || v === undefined) return '<td>—</td>';
-    if (diaMode) return `<td>${v}%</td>`; // meta é do MÊS — comparar com 1 dia só engana
     const cls = v >= meta ? 'ahead' : 'behind';
     const color = cls === 'ahead' ? 'var(--green)' : 'var(--orange)';
     return `<td style="color:${color};font-weight:700">${v}% <span style="color:var(--text-dim);font-weight:400">/ meta ${meta}%</span></td>`;
   }
-  document.querySelector('#agendadores-table-' + sufixo + ' tbody').innerHTML = lista.map(a => {
+  document.querySelector('#agendadores-table tbody').innerHTML = D.agendadores.map(a => {
     const faltas = [];
     if (a.faltam_agendamentos > 0) faltas.push(`${a.faltam_agendamentos} agendamento${a.faltam_agendamentos === 1 ? '' : 's'}`);
     if (a.faltam_realizadas > 0) faltas.push(`${a.faltam_realizadas} realizada${a.faltam_realizadas === 1 ? '' : 's'}`);
-    const faltaTxt = diaMode ? '—' : (faltas.length ? faltas.join(' · ') : '<span style="color:var(--green)">em dia</span>');
+    const faltaTxt = faltas.length ? faltas.join(' · ') : '<span style="color:var(--green)">em dia</span>';
     return `
     <tr>
       <td>${a.nome}</td>
       <td>${a.leads_recebidos}</td>
       <td>${a.agendamentos}</td>
-      ${pctCell(a.pct_agendamento, D.agendadores_meta && D.agendadores_meta.meta_agendamento_pct)}
-      <td>${a.a_acontecer}</td>
+      ${pctCell(a.pct_agendamento, D.agendadores_meta.meta_agendamento_pct)}
       <td>${a.realizadas}</td>
-      ${pctCell(a.pct_realizada, D.agendadores_meta && D.agendadores_meta.meta_realizada_pct)}
+      ${pctCell(a.pct_realizada, D.agendadores_meta.meta_realizada_pct)}
       <td>${a.no_show}</td>
       <td>${a.pct_no_show === null ? '—' : a.pct_no_show + '%'}</td>
       <td>${faltaTxt}</td>
     </tr>
   `;
   }).join('');
-
-  // Total do time — mesmas contas de cada linha, só que em cima da soma bruta
-  // (não a média dos %), igual o "Total da equipe" do Relatório por closer.
-  const t = { leads_recebidos: 0, agendamentos: 0, realizadas: 0, a_acontecer: 0, no_show: 0, faltam_agendamentos: 0, faltam_realizadas: 0 };
-  lista.forEach(a => {
-    t.leads_recebidos += a.leads_recebidos; t.agendamentos += a.agendamentos;
-    t.realizadas += a.realizadas; t.a_acontecer += a.a_acontecer || 0; t.no_show += a.no_show;
-    t.faltam_agendamentos += a.faltam_agendamentos || 0; t.faltam_realizadas += a.faltam_realizadas || 0;
-  });
-  t.pct_agendamento = t.leads_recebidos ? Math.round(1000 * t.agendamentos / t.leads_recebidos) / 10 : null;
-  t.pct_realizada = t.agendamentos ? Math.round(1000 * t.realizadas / t.agendamentos) / 10 : null;
-  t.pct_no_show = t.agendamentos ? Math.round(1000 * t.no_show / t.agendamentos) / 10 : null;
-  const faltasTotal = [];
-  if (t.faltam_agendamentos > 0) faltasTotal.push(`${t.faltam_agendamentos} agendamento${t.faltam_agendamentos === 1 ? '' : 's'}`);
-  if (t.faltam_realizadas > 0) faltasTotal.push(`${t.faltam_realizadas} realizada${t.faltam_realizadas === 1 ? '' : 's'}`);
-  const faltaTotalTxt = diaMode ? '—' : (faltasTotal.length ? faltasTotal.join(' · ') : '<span style="color:var(--green)">em dia</span>');
-  document.querySelector('#agendadores-table-' + sufixo + ' tfoot').innerHTML = `
-    <tr class="relatorio-total">
-      <td>Total</td>
-      <td>${t.leads_recebidos}</td>
-      <td>${t.agendamentos}</td>
-      ${pctCell(t.pct_agendamento, D.agendadores_meta && D.agendadores_meta.meta_agendamento_pct)}
-      <td>${t.a_acontecer}</td>
-      <td>${t.realizadas}</td>
-      ${pctCell(t.pct_realizada, D.agendadores_meta && D.agendadores_meta.meta_realizada_pct)}
-      <td>${t.no_show}</td>
-      <td>${t.pct_no_show === null ? '—' : t.pct_no_show + '%'}</td>
-      <td>${faltaTotalTxt}</td>
-    </tr>`;
 }
-renderAgendadores(D.agendadores, !!D._faixa);
-}
-// ===== Monta cada seção de funil (painel unificado tem D.funis com 4 itens;
-// uma página single-funil, como outbound.html/rebarba.html, tem só 1 — o
-// cabeçalho colorido só aparece quando há mais de um funil na página) =====
-const _funisMulti = D.funis.length > 1;
-// ===== Placar Treinamento de Dezembro (27/11/2026) — meta: cada closer traz 5
-// parceiros; conta negócio com a etiqueta "Treinamento Dez" (ver
-// _placar_treinamento_dez em build_dashboard.py). Só no painel unificado. =====
-(function renderTreinamentoDez() {
-  const T = D.treinamento_dez;
-  if (!T || !_funisMulti) return;
-  const esc = v => String(v ?? '').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-  const pctTot = Math.min(100, Math.round(100 * T.total / (T.meta_total || 1)));
-  const itens = T.closers.map(c => {
-    const temMeta = c.tem_meta !== false;
-    const dots = temMeta ? Array.from({length: T.meta_por_closer}, (_, i) =>
-      `<div class="trein-dot ${i < c.ganhos ? 'won' : (i < c.total ? 'on' : '')}"></div>`).join('') : '';
-    const lista = c.negocios.length
-      ? c.negocios.map(n => `• ${esc(n.titulo)}${n.status === 'won' ? ' ✓' : ''}${n.desde === T.hoje ? ' <b style="color:var(--accent)">novo</b>' : ''}`).join('<br>')
-      : 'Nenhum parceiro confirmado ainda';
-    const num = temMeta
-      // 0/5 não é "erro" (red) — é só quem ainda não começou; red reservado pra
-      // estado realmente negativo em outro lugar do painel (pedido de UX,
-      // 10/12/2026: cor vermelha demais deixava a leitura mais estressante
-      // sem motivo logo no início do mês/treinamento).
-      ? `<span class="trein-num" style="color:${c.total >= T.meta_por_closer ? 'var(--green)' : (c.total ? 'var(--accent)' : 'var(--text-dim)')}">${c.total}<span> / ${T.meta_por_closer}</span></span>`
-      : `<span class="trein-num" style="color:var(--accent)">${c.total} <span style="font-size:11px;color:var(--text-dim)">bônus</span></span>`;
-    return `<div class="trein-item">
-      <div class="trein-head">
-        <img src="${esc(c.foto || '')}" alt="" onerror="this.style.visibility='hidden'">
-        <span class="trein-nome">${esc(c.nome)}</span>
-        ${num}
-      </div>
-      <div class="trein-dots">${dots}</div>
-      <div class="trein-list">${lista}</div>
-    </div>`;
-  }).join('');
-  const bonusLine = T.bonus_total ? `<div style="color:var(--text-dim);font-size:13px">+${T.bonus_total} bônus (fora da meta oficial)</div>` : '';
-  document.getElementById('treinamento-container').innerHTML = `
-<section class="funil-section">
-  <div class="funil-section-header" style="border-left-color:var(--accent)">
-    <span class="funil-dot" style="background:var(--accent)"></span>
-    <span class="funil-titulo">Treinamento de Dezembro</span>
-    <span class="funil-badge">meta: ${T.meta_por_closer} parceiros por closer</span>
-  </div>
-  <div class="card">
-    <h2>Parceiros confirmados <span class="hint">— negócios com a etiqueta "Treinamento Dez" no Pipedrive, em qualquer funil (perdidos não contam). Verde = já Ganho.</span></h2>
-    <div class="trein-total">
-      <div class="val">${T.total} <span style="font-size:16px;color:var(--text-dim);font-weight:400">/ ${T.meta_total}</span></div>
-      <div class="progress-track"><div class="progress-fill" style="width:${pctTot}%"></div></div>
-      <div style="color:var(--text-dim);font-size:13px">${pctTot}% da meta do time</div>
-      ${bonusLine}
-    </div>
-    <div class="trein-grid">${itens}</div>
-  </div>
-</section>`;
-})();
-if (_funisMulti) {
-  // D.funis[0] é o Inbound — seu scoreboard/previsao já somam TODOS os funis
-  // (ver scoreboard_pipeline_ids/previsao_todos_funis em build_dashboard.py),
-  // então servem direto pro bloco "Visão geral" do topo, sem recalcular nada.
-  document.getElementById('geral-container').innerHTML = geralBlockHtml();
-  const _dadosGeral = D.funis[0].dados;
-  renderScoreboard(_dadosGeral.scoreboard, 'geral', !!_dadosGeral._faixa);
-  renderPrevisaoTable(_dadosGeral, 'geral');
-  // "Leads iniciados" do funil usa leads_total_funil (tudo que entrou nos 4
-  // funis, sem precisar de dono ainda) — diferente do consolidado_geral.leads
-  // (soma por closer, usado pelo "Total da equipe" do Relatório por closer
-  // geral logo abaixo, que não pode mudar ou o total passa a não bater com
-  // a soma das linhas de cima). Cópia rasa só pra essa renderização.
-  renderFunnel('funnel-consolidado-geral', { ..._dadosGeral.consolidado_geral, leads: _dadosGeral.consolidado_geral.leads_total_funil }, true);
-  initRelatorioPorCloser({
-    closers: _dadosGeral.closers_geral,
-    consolidado: _dadosGeral.consolidado_geral,
-    relatorio_metrics: _dadosGeral.relatorio_metrics_geral,
-    periodo_inicio: _dadosGeral.periodo_inicio,
-    periodo_fim: _dadosGeral.periodo_fim,
-  }, 'geral', 'Visão Geral');
-  const fpqGeralTbody = document.querySelector('#fpq-table-geral tbody');
-  function fpqGeralRenderTable(closerFiltro) {
-    const rows = closerFiltro
-      ? _dadosGeral.fpqs_recebidas_geral.filter(r => r.closer_nome === closerFiltro)
-      : _dadosGeral.fpqs_recebidas_geral;
-    fpqGeralTbody.innerHTML = rows.length ? rows.map(r => {
-      const [dataPart, horaPart] = r.data.split(' ');
-      return `
-      <tr>
-        <td>${fmtDate(dataPart)}${horaPart ? ' ' + horaPart : ''}</td>
-        <td>${r.closer_nome || '—'}</td>
-        <td>${r.funil}</td>
-        <td>${r.pessoa_nome || r.negocio_titulo || '—'}</td>
-        <td>${r.deal_link ? `<a class="link" href="${r.deal_link}" target="_blank">ver</a>` : '—'}</td>
-      </tr>`;
-    }).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--text-dim)">Nenhuma FPQ recebida no mês</td></tr>';
-  }
-  const fpqGeralCloserFilter = document.getElementById('fpq-closer-filter-geral');
-  fpqGeralCloserFilter.innerHTML = '<option value="">Todos</option>' +
-    _dadosGeral.closers_geral.map(c => `<option value="${c.nome}">${c.nome}</option>`).join('');
-  fpqGeralCloserFilter.addEventListener('change', () => fpqGeralRenderTable(fpqGeralCloserFilter.value));
-  fpqGeralRenderTable('');
-}
-document.getElementById('funis-container').innerHTML = D.funis.map(f => funilBlockHtml(f, _funisMulti)).join('');
-D.funis.forEach(f => montarFunil(f.dados, f.sufixo, f.titulo));
-
-
-}
-</script>
-<script>
-// Recorta a foto do painel de vendas (D) para um período [ini, fim] dentro do mês.
-// Usa só o que a foto traz dia a dia: diários por closer e agendador, ganhos,
-// FPQs, perdidos, campanhas, mapa de calor e ritmo diário.
-window.SFfiltrar = function (D0, ini, fim) {
-  const D = JSON.parse(JSON.stringify(D0));
-  const mi = D.periodo_inicio, mf = D.periodo_fim;
-  if (ini < mi) ini = mi;
-  if (fim > mf) fim = mf;
-  const em = (s) => { if (!s) return false; const d = String(s).slice(0, 10); return d >= ini && d <= fim; };
-  const soma = (o) => Object.keys(o || {}).reduce((t, k) => t + (em(k) ? (Number(o[k]) || 0) : 0), 0);
-  const corta = (o) => { const r = {}; Object.keys(o || {}).forEach((k) => { if (em(k)) r[k] = o[k]; }); return r; };
-  const pct = (a, b) => b ? Math.round(1000 * a / b) / 10 : null;
-  const FOTO = new Set(['contrato_enviado']);
-  const KEYS = ['cc1_realizada', 'cc1_futura', 'fpq_realizada', 'cc2_realizada', 'cc2_futura', 'cc3_realizada', 'cc3_futura', 'contrato_enviado', 'leads', 'contratos', 'contratos_franquia', 'contratos_partner', 'no_show'];
-  function closer(c) {
-    const dia = {};
-    Object.keys(c.diario || {}).forEach((k) => { dia[k] = corta(c.diario[k]); });
-    Object.keys(c.diario || {}).forEach((k) => { if (k in c && typeof c[k] === 'number' && !FOTO.has(k)) c[k] = soma(c.diario[k]); });
-    c.diario = dia;
-    c.conversao = {cc1_para_fpq: pct(c.fpq_realizada, c.cc1_realizada), fpq_para_cc2: pct(c.cc2_realizada, c.fpq_realizada), cc2_para_cc3: pct(c.cc3_realizada, c.cc2_realizada)};
-    if ('pct_no_show' in c) c.pct_no_show = pct(c.no_show, c.cc1_realizada + c.no_show);
-    return c;
-  }
-  function consol(base, lista) {
-    const o = Object.assign({}, base);
-    KEYS.forEach((k) => { if (k in o && !FOTO.has(k)) o[k] = lista.reduce((t, c) => t + (Number(c[k]) || 0), 0); });
-    o.conversao = {cc1_para_fpq: pct(o.fpq_realizada, o.cc1_realizada), fpq_para_cc2: pct(o.cc2_realizada, o.fpq_realizada), cc2_para_cc3: pct(o.cc3_realizada, o.cc2_realizada)};
-    if ('pct_no_show' in o) o.pct_no_show = pct(o.no_show, o.cc1_realizada + o.no_show);
-    return o;
-  }
-  function ranking(det, col) {
-    const leads = (det.detalhe_leads || []), cc1 = (det.detalhe_cc1 || []);
-    const lc = {}, cc = {};
-    leads.forEach((x) => { const v = x[col]; if (v) lc[v] = (lc[v] || 0) + 1; });
-    cc1.forEach((x) => { const v = x[col]; if (v) cc[v] = (cc[v] || 0) + 1; });
-    const itens = [...new Set([...Object.keys(lc), ...Object.keys(cc)])].map((nome) => {
-      const l = lc[nome] || 0, c = cc[nome] || 0;
-      return {nome, leads: l, cc1: c, conversao: l ? Math.round(1000 * c / l) / 10 : null};
-    });
-    const melhores = itens.filter((i) => i.cc1 > 0).sort((a, b) => (b.cc1 - a.cc1) || ((b.conversao || 0) - (a.conversao || 0))).slice(0, 5);
-    let piores = itens.filter((i) => i.leads >= 3);
-    if (!piores.length) piores = itens.filter((i) => i.leads >= 1);
-    piores = piores.sort((a, b) => ((a.conversao ?? 999) - (b.conversao ?? 999)) || (a.cc1 - b.cc1)).slice(0, 5);
-    return {melhores, piores};
-  }
-  function diaAnterior(iso) { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); }
-  let leadsTodos = 0;
-  D.funis.forEach((f) => {
-    const d = f.dados;
-    d.closers = (d.closers || []).map(closer);
-    if (d.closers_geral) d.closers_geral = d.closers_geral.map(closer);
-    // ritmo diário: corta os dias e refaz o ideal só para o período
-    const antes = diaAnterior(ini);
-    Object.keys(d.pace || {}).forEach((k) => {
-      const p = d.pace[k];
-      p.daily = corta(p.daily);
-      if (p.meta && p.ideal_cumulative) {
-        const base = p.ideal_cumulative[antes] || 0, ic = {};
-        Object.keys(p.ideal_cumulative).forEach((dd) => { if (em(dd)) ic[dd] = Math.round(10 * (p.ideal_cumulative[dd] - base)) / 10; });
-        p.ideal_cumulative = ic;
-        p.meta = Math.round(10 * (p.ideal_cumulative[fim] ?? 0)) / 10;
-      }
-    });
-    if (d.pace && d.pace.leads && 'meta_leads' in d && d.meta_leads !== null) d.meta_leads = d.pace.leads.meta;
-    if (d.pace && d.pace.contratos && 'meta_contratos' in d && d.meta_contratos !== null) d.meta_contratos = d.pace.contratos.meta;
-    const leadsPace = d.pace && d.pace.leads ? soma(d.pace.leads.daily) : 0;
-    leadsTodos += leadsPace;
-    if (d.consolidado) {
-      const c = consol(d.consolidado, d.closers);
-      if ('leads' in c && d.pace && d.pace.leads) c.leads = leadsPace;
-      if ('leads_atribuidos_closers' in c) c.leads_atribuidos_closers = d.closers.reduce((t, x) => t + (x.leads || 0), 0);
-      if ('leads_funil' in c) c.leads_funil = (d.ranking.detalhe_leads || []).filter((x) => em(x.data)).length;
-      delete c.leads_qualificados; delete c.cc1_agendado; // só existem para o mês inteiro
-      d.consolidado = c;
-    }
-    if (d.consolidado_geral && d.closers_geral) d.consolidado_geral = consol(d.consolidado_geral, d.closers_geral);
-    d.ganhos = (d.ganhos || []).filter((g) => em(g.won_time));
-    d.fpqs_recebidas = (d.fpqs_recebidas || []).filter((r) => em(r.data));
-    if (d.fpqs_recebidas_geral) d.fpqs_recebidas_geral = d.fpqs_recebidas_geral.filter((r) => em(r.data));
-    // perdidos
-    const lista = ((d.perdidos && d.perdidos.detalhe) || []).filter((x) => em(x.data));
-    const mQ = {}, mE = {};
-    lista.forEach((x) => { const k = x.motivo || 'Não informado'; if (x.pela_qualificadora) mQ[k] = (mQ[k] || 0) + 1; else mE[k] = (mE[k] || 0) + 1; });
-    const motivos = [...new Set(lista.map((x) => x.motivo || 'Não informado'))];
-    const q = lista.filter((x) => x.pela_qualificadora).length;
-    d.perdidos = {total: lista.length, pela_qualificadora: q, apos_repasse: lista.length - q, detalhe: lista,
-      por_motivo: motivos.map((m) => ({motivo: m, total: (mQ[m] || 0) + (mE[m] || 0), qualificadora: mQ[m] || 0, expansao: mE[m] || 0})).sort((a, b) => b.total - a.total)};
-    // campanhas e criativos
-    const r = d.ranking || {};
-    r.detalhe_leads = (r.detalhe_leads || []).filter((x) => em(x.data));
-    r.detalhe_cc1 = (r.detalhe_cc1 || []).filter((x) => em(x.data));
-    r.campanhas = ranking(r, 'utm_campanha');
-    r.criativos = ranking(r, 'utm_criativo');
-    // mapa de calor
-    if (d.heatmap_cc1) {
-      const h = d.heatmap_cc1;
-      h.detalhe = (h.detalhe || []).filter((x) => em(x.data));
-      const m = h.dias.map(() => h.horas.map(() => 0));
-      h.detalhe.forEach((x) => {
-        const wd = (new Date(x.data + 'T12:00:00Z').getUTCDay() + 6) % 7, hi = h.horas.indexOf(x.hora);
-        if (wd <= 4 && hi >= 0) m[wd][hi]++;
-      });
-      h.matriz = m;
-    }
-    // time de agendamento
-    if (d.agendadores) d.agendadores = d.agendadores.map((a) => {
-      const di = {}; Object.keys(a.diario || {}).forEach((k) => { di[k] = corta(a.diario[k]); });
-      const s = (k) => soma((a.diario || {})[k]);
-      const leads = s('leads_recebidos'), ag = s('agendamentos'), real = s('realizadas'), fut = s('a_acontecer'), ns = s('no_show');
-      return Object.assign({}, a, {leads_recebidos: leads, agendamentos: ag, realizadas: real, a_acontecer: fut, no_show: ns,
-        pct_agendamento: pct(ag, leads), pct_realizada: pct(real, ag), pct_no_show: pct(ns, ag), faltam_agendamentos: 0, faltam_realizadas: 0, diario: di});
-    });
-    // placar: realizado do período (no Inbound, todos os funis)
-    const fonte = d.closers_geral && d.closers_geral.length ? d.closers_geral : d.closers;
-    const sm = (k) => fonte.reduce((t, c) => t + soma(((c.diario || {})[k]) ? Object.fromEntries(Object.entries(c.diario[k])) : {}), 0);
-    if (d.scoreboard) Object.assign(d.scoreboard, {
-      contratos_fechados: sm('contratos'), contratos_fechados_franquia: sm('contratos_franquia'), contratos_fechados_partner: sm('contratos_partner'),
-      venda_realizada_total: sm('venda'), caixa_realizado_total: sm('caixa')});
-    d.periodo_inicio = ini; d.periodo_fim = fim;
-    d._faixa = true;
-  });
-  D.funis.forEach((f) => { if (f.dados.consolidado_geral && 'leads_total_funil' in f.dados.consolidado_geral) f.dados.consolidado_geral.leads_total_funil = leadsTodos; });
-  D.periodo_inicio = ini; D.periodo_fim = fim; D._faixa = true;
-  return D;
-};
-
-</script>
-<script>
-// Ritmo da meta dos SDRs (16/12/2026, pedido do Maurício): um quadro por SDR no topo
-// da visão geral, refeito a cada atualização do robô, com quanto falta por dia útil
-// e se ele está à frente ou atrás do ritmo da meta do mês.
-// Meta (Circular 002, config.py): agendar 30% dos leads recebidos e realizar 65% dos
-// agendamentos. Como os leads chegam ao longo do mês, a meta do mês usa os leads
-// projetados: leads até hoje / dias úteis passados x dias úteis do mês.
-// "Ritmo de hoje" = 30% dos leads recebidos até agora (o mesmo "Faltam" da tabela).
-window.SFritmoSDR = function (wrap, D0) {
-  if (!wrap || !D0 || !D0.ritmo) return null;
-  const f = (D0.funis || []).find((x) => x.dados && Array.isArray(x.dados.agendadores) && x.dados.agendadores.length);
-  if (!f) return null;
-  const gerado = String(D0.gerado_em || '');
-  // Só no mês em andamento: em mês fechado não há "por dia" a fazer.
-  const hoje = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
-  if (!gerado || hoje > D0.periodo_fim || hoje < D0.periodo_inicio) return null;
-  const meta = f.dados.agendadores_meta || {};
-  const pAg = (meta.meta_agendamento_pct || 30) / 100, pRe = (meta.meta_realizada_pct || 65) / 100;
-  const tot = D0.ritmo.dias_uteis_total || 0, pas = D0.ritmo.dias_uteis_passados || 0;
-  if (!tot || !pas) return null;
-  // Dias úteis que ainda dá para trabalhar, contando hoje (o dia de hoje está em "passados").
-  const resta = Math.max(1, tot - pas + 1);
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  const plural = (n, s, p) => n + ' ' + (n === 1 ? s : p);
-
-  function conta(feito, metaMes, esperado) {
-    const falta = Math.max(0, metaMes - feito);
-    const dif = Math.round(feito - esperado);
-    return {feito, meta: metaMes, esperado, falta, porDia: Math.ceil(falta / resta), dif};
-  }
-  function chip(dif, nome) {
-    if (dif >= 0) return '<span class="rs-chip rs-ok">' + (dif > 0 ? plural(dif, nome + ' à frente', nome + 's à frente') : 'No ritmo') + '</span>';
-    return '<span class="rs-chip rs-atras">' + plural(-dif, nome, nome + 's') + ' atrás do ritmo</span>';
-  }
-  function barra(c) {
-    const max = Math.max(c.meta, c.feito, 1);
-    const w = Math.min(100, 100 * c.feito / max), m = Math.min(100, 100 * c.esperado / max);
-    const cor = c.feito >= c.esperado ? 'var(--green)' : 'var(--orange)';
-    return '<div class="rs-barra"><div class="rs-feito" style="width:' + w.toFixed(1) + '%;background:' + cor + '"></div>' +
-      '<div class="rs-marca" style="left:' + m.toFixed(1) + '%" title="Onde deveria estar hoje"></div></div>';
-  }
-
-  const blocos = f.dados.agendadores.map((a) => {
-    const leads = a.leads_recebidos || 0;
-    const proj = leads / pas * tot;
-    const metaAg = Math.round(pAg * proj), metaRe = Math.round(pRe * metaAg);
-    const ag = conta(a.agendamentos || 0, metaAg, pAg * leads);
-    const re = conta(a.realizadas || 0, metaRe, pRe * pAg * leads);
-    const fim = ag.falta === 0
-      ? '<div class="rs-grande rs-verde">Meta de agendamentos batida</div>'
-      : '<div class="rs-grande">' + ag.porDia + '<span> agendamentos por dia</span></div>' +
-        '<div class="rs-sub">para bater a meta do mês: faltam ' + ag.falta + ' em ' + plural(resta, 'dia útil', 'dias úteis') + ', contando hoje</div>';
-    return '<div class="rs-sdr">' +
-      '<div class="rs-topo"><b>' + esc(a.nome) + '</b>' + chip(ag.dif, 'agendamento') + '</div>' +
-      fim +
-      barra(ag) +
-      '<div class="rs-legenda">' + ag.feito + ' de ' + ag.meta + ' agendamentos · a marca é onde deveria estar hoje (' + Math.round(ag.esperado) + ')</div>' +
-      '<div class="rs-linha2"><span>Realizadas: ' + re.feito + ' de ' + re.meta + '</span>' +
-        (re.falta ? '<span>' + re.porDia + ' por dia</span>' : '<span class="rs-verde">batida</span>') + chip(re.dif, 'realizada') + '</div>' +
-      '</div>';
-  });
-
-  const hora = gerado.length >= 16 ? gerado.slice(8, 10) + '/' + gerado.slice(5, 7) + ' às ' + gerado.slice(11, 16) : '';
-  const card = document.createElement('div');
-  card.className = 'card';
-  card.id = 'card-ritmo-sdr';
-  card.innerHTML = '<h2>Ritmo da meta dos SDRs <span class="hint">— meta: agendar ' + Math.round(pAg * 100) + '% dos leads do mês e realizar ' +
-    Math.round(pRe * 100) + '% dos agendamentos. Dia ' + pas + ' de ' + tot + ' dias úteis.</span></h2>' +
-    (hora ? '<div class="rs-atual">Atualizado em ' + hora + '</div>' : '') +
-    '<div class="rs-grade">' + blocos.join('') + '</div>' +
-    '<details class="rs-como"><summary>Como a conta é feita</summary><p>A meta do mês usa os leads projetados: leads recebidos até agora, divididos pelos dias úteis já passados, vezes os dias úteis do mês. ' +
-    'A marca na barra é onde o SDR deveria estar hoje (' + Math.round(pAg * 100) + '% dos leads que ele já recebeu). "Por dia" divide o que falta pelos dias úteis que sobram, contando hoje.</p></details>';
-  return card;
-};
-
-</script>
-<script id="painel-v2">
-// Painel v2 (14/12/2026): menu "Ver" para abrir uma parte de cada vez, período no
-// topo (hoje, ontem, esta semana, semana passada ou datas) que recorta a página
-// inteira, tabela dos SDRs na visão geral, títulos do relatório sem "(c/ valor)"
-// e "(grátis)", e exportar só o que está na tela.
-(function () {
-  const wrap = document.querySelector('.wrap');
-  if (!wrap || typeof window.sfRender !== 'function' || !window.SF_D0) return;
-  const SHELL = wrap.innerHTML;
-  // Meses até outubro/2026 guardavam um funil por página, sem a lista "funis":
-  // monta essa lista para desenharem no layout atual.
-  if (window.SF_D0 && !Array.isArray(window.SF_D0.funis)) {
-    const v = window.SF_D0, t = v.pagina_titulo || '';
-    const suf = /outbound/i.test(t) ? 'outbound' : /rebarba/i.test(t) ? 'rebarba' : 'inbound';
-    const cor = {inbound: '#a855f7', outbound: '#f97316', rebarba: '#22c55e'}[suf];
-    window.SF_D0 = Object.assign({}, v, {funis: [{sufixo: suf, cor, titulo: suf.toUpperCase(), badge: '', dados: v}]});
-  }
-  const D0 = window.SF_D0;
-
-  // ---------- Ver ----------
-  const selPag = document.querySelector('#sel-pag');
-  const cap = (s) => String(s || '').charAt(0) + String(s || '').slice(1).toLowerCase();
-  const partes = [['geral', 'Visão geral']].concat((D0.funis || []).map((f) => [f.sufixo, cap(f.titulo)])).concat([['tudo', 'Tudo na mesma página']]);
-  if (selPag) selPag.replaceChildren(...partes.map(([v, l]) => new Option(l, v)));
-  let atual = (D0.funis || []).length > 1 ? 'geral' : 'tudo';
-  if ((D0.funis || []).length <= 1 && selPag) { // página de um funil só: não há partes para escolher
-    selPag.hidden = true;
-    const lb = document.querySelector('label[for="sel-pag"]'); if (lb) lb.hidden = true;
-  }
-  function aplicarPag() {
-    wrap.querySelectorAll('[data-pag]').forEach((el) => { el.hidden = atual !== 'tudo' && !el.getAttribute('data-pag').split(' ').includes(atual); });
-    if (selPag) selPag.value = atual;
-  }
-  if (selPag) selPag.addEventListener('change', () => { atual = selPag.value; aplicarPag(); window.scrollTo(0, 0); });
-
-  // ---------- Período ----------
-  const dt = (s) => new Date(s + 'T12:00:00Z');
-  const iso = (d) => d.toISOString().slice(0, 10);
-  const add = (s, n) => { const d = dt(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
-  const hoje = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
-  const ddmm = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
-  const valida = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
-  function faixaDe(v) {
-    const h = hoje(), seg = add(h, -((dt(h).getUTCDay() + 6) % 7));
-    if (v === 'hoje') return {ini: h, fim: h, nome: 'Hoje'};
-    if (v === 'ontem') { const o = add(h, -1); return {ini: o, fim: o, nome: 'Ontem'}; }
-    if (v === 'esta') return {ini: seg, fim: h, nome: 'Esta semana'};
-    if (v === 'passada') return {ini: add(seg, -7), fim: add(seg, -1), nome: 'Semana passada'};
-    return null;
-  }
-  const rotulo = (f) => { const r = f.ini === f.fim ? ddmm(f.ini) : ddmm(f.ini) + ' a ' + ddmm(f.fim); return f.nome ? f.nome + ' (' + r + ')' : r; };
-  const sel = document.querySelector('#sel-faixa'), box = document.querySelector('#faixa-datas');
-  const ei = document.querySelector('#faixa-ini'), ef = document.querySelector('#faixa-fim'), ok = document.querySelector('#faixa-ok');
-  const aviso = document.querySelector('#faixa-aviso');
-  // Mês fechado: hoje e semanas recentes ficam fora dele, então só sobram mês inteiro e datas.
-  if (sel) ['hoje', 'ontem', 'esta', 'passada'].forEach((v) => {
-    const f = faixaDe(v), o = sel.querySelector('option[value="' + v + '"]');
-    if (o && (f.fim < D0.periodo_inicio || f.ini > D0.periodo_fim)) o.remove();
-  });
-  if (ei) { ei.min = D0.periodo_inicio; ei.max = D0.periodo_fim; }
-  if (ef) { ef.min = D0.periodo_inicio; ef.max = D0.periodo_fim; }
-  function datasDigitadas() {
-    const a = ei.value, b = ef.value;
-    const bom = valida(a) && valida(b) && a <= b;
-    ei.className = bom || !a ? '' : 'sf-ruim'; ef.className = bom || !b ? '' : 'sf-ruim';
-    return bom ? {ini: a, fim: b, nome: ''} : null;
-  }
-  function aplicarFaixa(f) {
-    window.SF_FAIXA = f ? {ini: f.ini, fim: f.fim, rotulo: rotulo(f)} : null;
-    render();
-  }
-  if (sel) sel.addEventListener('change', () => {
-    const v = sel.value;
-    if (box) box.hidden = v !== 'pers';
-    if (v === 'pers') {
-      if (!ei.value && !ef.value) { const f = faixaDe('passada'); ei.value = f.ini < D0.periodo_inicio ? D0.periodo_inicio : f.ini; ef.value = f.fim < D0.periodo_inicio ? D0.periodo_inicio : f.fim; }
-      const f = datasDigitadas(); if (f) aplicarFaixa(f);
-      return;
-    }
-    aplicarFaixa(v === 'mes' ? null : faixaDe(v));
-  });
-  if (ok) ok.addEventListener('click', () => { const f = datasDigitadas(); if (f) aplicarFaixa(f); else (ei.value ? ef : ei).focus(); });
-  [ei, ef].forEach((x) => x && x.addEventListener('change', datasDigitadas));
-
-  // ---------- Desenho ----------
-  function limparRotulos(D) {
-    (D.funis || []).forEach((f) => ['relatorio_metrics', 'relatorio_metrics_geral'].forEach((k) => {
-      if (Array.isArray(f.dados && f.dados[k])) f.dados[k].forEach((m) => { if (typeof m[1] === 'string') m[1] = m[1].replace(/\s*\((c\/ valor|grátis)\)/, ''); });
-    }));
-    ['relatorio_metrics', 'relatorio_metrics_geral'].forEach((k) => {
-      if (Array.isArray(D[k])) D[k].forEach((m) => { if (typeof m[1] === 'string') m[1] = m[1].replace(/\s*\((c\/ valor|grátis)\)/, ''); });
-    });
-  }
-  function copiaParaGeral(orig, novoId) {
-    const c = orig.cloneNode(true);
-    c.id = novoId;
-    c.removeAttribute('data-pag');
-    c.querySelectorAll('[id]').forEach((x) => { x.id = x.id.replace(/-inbound$/, '-geral'); });
-    const h2 = c.querySelector('h2');
-    if (h2 && h2.firstChild && h2.firstChild.nodeType === 3) h2.firstChild.textContent = h2.firstChild.textContent.replace(/\s*$/, '') + ' (Inbound) ';
-    return c;
-  }
-  const graficosGeral = [];
-  function redesenharGraficos(box) {
-    if (!window.Chart) return;
-    box.querySelectorAll('canvas').forEach((cv) => {
-      const orig = document.getElementById(cv.id.replace(/-geral$/, '-inbound'));
-      const ch = orig && window.Chart.getChart(orig);
-      if (!ch) return;
-      const novo = document.createElement('canvas');
-      novo.id = cv.id;
-      cv.replaceWith(novo);
-      try {
-        graficosGeral.push(new window.Chart(novo, { type: ch.config.type, data: ch.config.data, options: ch.config.options, plugins: ch.config.plugins }));
-      } catch (e) { console.error(e); }
-    });
-  }
-  function render() {
-    const F = window.SF_FAIXA;
-    let D = JSON.parse(JSON.stringify(D0));
-    limparRotulos(D);
-    const fora = !!F && (F.fim < D.periodo_inicio || F.ini > D.periodo_fim);
-    if (F && !fora && window.SFfiltrar) { try { D = window.SFfiltrar(D, F.ini, F.fim); } catch (e) { console.error(e); } }
-    graficosGeral.splice(0).forEach((g) => { try { g.destroy(); } catch (e) {} });
-    wrap.innerHTML = SHELL;
-    try { window.sfRender(D); } catch (e) { console.error(e); }
-    const geral = wrap.querySelector('#geral-container'), funis = wrap.querySelector('#funis-container');
-    if (fora) {
-      const msg = '<div class="card" data-pag="' + partes.map((p) => p[0]).join(' ') + '"><h2>Período fora deste mês</h2><p style="color:var(--text-dim)">Esta página mostra ' + D.mes_label + '. Para outros meses, use o Histórico ou o Período personalizado no topo.</p></div>';
-      if (geral) geral.innerHTML = msg;
-      if (funis) funis.innerHTML = '';
-    }
-    if (F && !fora) wrap.querySelectorAll('.dia-badge').forEach((x) => { x.textContent = '— ' + F.rotulo; });
-    if (geral) geral.setAttribute('data-pag', 'geral');
-    const secs = wrap.querySelectorAll('#funis-container > section');
-    if (!fora) (D.funis || []).forEach((f, i) => { if (secs[i]) secs[i].setAttribute('data-pag', f.sufixo); });
-    // Time de agendamento (SDRs) também na visão geral, logo abaixo do Placar
-    const agIn = wrap.querySelector('#card-agendadores-inbound'), plG = wrap.querySelector('#card-placar-geral');
-    if (!fora && agIn && plG) {
-      const ag = agIn.cloneNode(true);
-      ag.id = 'card-agendadores-geral';
-      ag.querySelectorAll('[id]').forEach((x) => { x.id = x.id.replace(/-inbound$/, '-geral'); });
-      const h2 = ag.querySelector('h2');
-      if (h2 && h2.firstChild && h2.firstChild.nodeType === 3) h2.firstChild.textContent = 'Time de agendamento (SDRs) ';
-      plG.after(ag);
-    }
-    // Ritmo da meta dos SDRs (mês inteiro, não muda com o período escolhido), logo abaixo do Placar
-    if (!fora && plG && window.SFritmoSDR) {
-      try { const rs = window.SFritmoSDR(wrap, D0); if (rs) plG.after(rs); } catch (e) { console.error(e); }
-    }
-    // Ritmo por indicador e Mapa de calor do Inbound também na visão geral (16/12/2026):
-    // cópia dos quadros do funil Inbound, com os gráficos redesenhados na cópia.
-    if (!fora && plG) {
-      const ondeRitmo = wrap.querySelector('#card-agendadores-geral') || plG;
-      const ritIn = wrap.querySelector('#card-ritmo-inbound');
-      if (ritIn) {
-        const rc = copiaParaGeral(ritIn, 'card-ritmo-geral');
-        ondeRitmo.after(rc);
-        redesenharGraficos(rc);
-      }
-      const hmIn = wrap.querySelector('#heatmap-cc1-inbound');
-      const hmCard = hmIn && hmIn.closest('.card');
-      const geralBox = wrap.querySelector('#geral-container');
-      if (hmCard && geralBox) {
-        const hc = copiaParaGeral(hmCard, 'card-heatmap-geral');
-        hc.style.removeProperty('flex');
-        geralBox.appendChild(hc);
-      }
-    }
-    const st = wrap.querySelector('#subtitle');
-    if (st && F) st.textContent += ' · vendo ' + F.rotulo;
-    if (aviso) aviso.textContent = F ? 'Mostrando ' + F.rotulo + '. Metas aparecem proporcionais ao período; leads qualificados e agendados só no mês inteiro.' : '';
-    aplicarPag();
-  }
-  window.SFrender = render;
-  window.addEventListener('beforeprint', () => { if (window.__sfBeforePrint) window.__sfBeforePrint(); graficosGeral.forEach((g) => g.resize()); });
-  render();
-})();
 
 </script>
 </body>
