@@ -161,6 +161,8 @@
         const rc = copiaParaGeral(ritIn, 'card-ritmo-geral');
         ondeRitmo.after(rc);
         redesenharGraficos(rc);
+        // Metas da Expansão 2027: com o quadro aberto, os gráficos seguem a Meta 1, 2 ou 3 escolhida.
+        if (window.__SFmetas && window.__SFmetas.ritmo) { try { window.__SFmetas.ritmo(); } catch (e) { console.error(e); } }
       }
       const hmIn = wrap.querySelector('#heatmap-cc1-inbound');
       const hmCard = hmIn && hmIn.closest('.card');
