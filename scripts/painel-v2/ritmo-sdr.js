@@ -12,10 +12,11 @@ window.SFritmoSDR = function (wrap, D0) {
   const gerado = String(D0.gerado_em || '');
   // Só no mês em andamento: em mês fechado não há "por dia" a fazer.
   const hoje = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
-  if (!gerado || hoje > D0.periodo_fim || hoje < D0.periodo_inicio) return null;
+  if (!gerado || hoje > D0.periodo_fim) return null;
+  const futuro = hoje < D0.periodo_inicio; // prévia de um mês que ainda não começou: mostra o dia 1
   const meta = f.dados.agendadores_meta || {};
   const pAg = (meta.meta_agendamento_pct || 30) / 100, pRe = (meta.meta_realizada_pct || 65) / 100;
-  const tot = D0.ritmo.dias_uteis_total || 0, pas = D0.ritmo.dias_uteis_passados || 0;
+  const tot = D0.ritmo.dias_uteis_total || 0, pas = futuro ? 1 : (D0.ritmo.dias_uteis_passados || 0);
   if (!tot || !pas) return null;
   // Dias úteis que ainda dá para trabalhar, contando hoje (o dia de hoje está em "passados").
   const resta = Math.max(1, tot - pas + 1);
