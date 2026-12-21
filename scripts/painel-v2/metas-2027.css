@@ -1,0 +1,27 @@
+.mt-card summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mt-card summary::-webkit-details-marker{display:none}
+.mt-card summary h2{margin:0}
+.mt-card .mt-seta{color:var(--accent);font-size:13px;margin-left:auto}
+.mt-card[open] .mt-seta-abrir,.mt-card:not([open]) .mt-seta-fechar{display:none}
+.mt-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 4px;font-size:12px;color:var(--text-dim)}
+.mt-ctl select{background:var(--card-hi);border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;font-family:inherit}
+.mt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
+.mt-item{background:var(--card-hi);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.mt-lbl{font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em}
+.mt-val{font-size:30px;font-weight:700;margin-top:6px}
+.mt-val small{font-size:14px;color:var(--text-dim);font-weight:600}
+.mt-bar{position:relative;height:10px;background:#1c1c1c;border-radius:999px;margin:16px 0 22px}
+.mt-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;max-width:100%}
+.mt-mk{position:absolute;top:-4px;width:2px;height:18px;background:var(--text)}
+.mt-mk span{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--text-dim);white-space:nowrap}
+.mt-mk.mt-piso{background:var(--orange)}
+.mt-mk.mt-piso span{top:-15px;color:var(--orange)}
+.mt-s{font-size:12px;color:var(--text-dim);line-height:1.6}
+.mt-s b{color:var(--text)}
+.mt-tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.mt-ok{color:var(--green);background:rgba(34,197,94,.12)} .mt-warn{color:var(--orange);background:rgba(249,115,22,.12)} .mt-bad{color:var(--red);background:rgba(242,90,90,.12)}
+.mt-tb{width:100%;border-collapse:collapse;font-size:12px;margin-top:16px}
+.mt-tb th,.mt-tb td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right}
+.mt-tb th:first-child,.mt-tb td:first-child{text-align:left}
+.mt-tb th{color:var(--text-dim);font-weight:600;font-size:11px}
+.mt-msg{font-size:13px;color:var(--text-dim);margin-top:14px;line-height:1.5}
