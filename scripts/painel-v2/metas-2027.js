@@ -20,6 +20,7 @@ window.SFmetas2027 = function (wrap, D0) {
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const hoje = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
   const emAndamento = hoje >= D0.periodo_inicio && hoje <= D0.periodo_fim;
+  const futuro = hoje < D0.periodo_inicio, aberto = emAndamento || futuro; // futuro: prévia de um mês que ainda não começou
 
   const card = document.createElement('details');
   card.className = 'card mt-card';
@@ -57,7 +58,7 @@ window.SFmetas2027 = function (wrap, D0) {
     const bloco = (de, ate) => ({m1: soma(de, ate, 'm1'), m2: soma(de, ate, 'm2'), m3: soma(de, ate, 'm3'), real: real(de, ate)});
     const triIni = (triPag - 1) * 3 + 1;
     return {temMetas: Object.keys(metas).length > 0, fr, pa,
-      mes: bloco(nMes, nMes), tri: Object.assign(bloco(triIni, triIni + 2), {mesesRestantes: triIni + 2 - nMes + (emAndamento ? 1 : 0)}),
+      mes: bloco(nMes, nMes), tri: Object.assign(bloco(triIni, triIni + 2), {mesesRestantes: triIni + 2 - nMes + (aberto ? 1 : 0)}),
       ano: Object.assign(bloco(1, 12), {ateAgora: {m1: soma(1, nMes, 'm1'), m2: soma(1, nMes, 'm2'), m3: soma(1, nMes, 'm3')}}),
       parceirosAno: pa.filter((p) => (p.mes || '').startsWith(ano)).length, jobsAno: pa.filter((p) => p.job && (p.job_mes || '').startsWith(ano)).length};
   }
@@ -66,7 +67,7 @@ window.SFmetas2027 = function (wrap, D0) {
   function quadro(rot, b, extra) {
     const alvo = b[st.ref], piso = b.m1 == null ? null : Math.ceil(b.m1 * PISO), top = Math.max(b.m3 || 0, b.m2 || 0, b.m1 || 0, b.real, 1);
     const c = classe(b.real, alvo, piso);
-    const tag = alvo == null ? '' : b.real >= alvo ? '<span class="mt-tag mt-ok">meta batida</span>' : piso != null && b.real >= piso ? '<span class="mt-tag mt-warn">acima do piso</span>' : '<span class="mt-tag mt-bad">abaixo do piso</span>';
+    const tag = alvo == null ? '' : futuro && !b.real ? '<span class="mt-tag" style="color:var(--text-dim);background:var(--card)">ainda não começou</span>' : b.real >= alvo ? '<span class="mt-tag mt-ok">meta batida</span>' : piso != null && b.real >= piso ? '<span class="mt-tag mt-warn">acima do piso</span>' : '<span class="mt-tag mt-bad">abaixo do piso</span>';
     const pos = (v) => Math.min(99.5, v / top * 100).toFixed(1) + '%';
     const cor = {ok: 'var(--green)', warn: 'var(--orange)', bad: 'var(--red)', '': 'var(--accent)'}[c];
     const mk = (v, n, cls) => v == null ? '' : '<div class="mt-mk ' + (cls || '') + '" style="left:' + pos(v) + '"><span>' + n + ' ' + nf(v) + '</span></div>';
@@ -83,7 +84,7 @@ window.SFmetas2027 = function (wrap, D0) {
     const resta = Math.max(1, tot - pas + 1);
     const fMes = Math.max(0, (C.mes[ref] || 0) - C.mes.real), fTri = Math.max(0, (C.tri[ref] || 0) - C.tri.real);
     const pisoTri = C.tri.m1 == null ? null : Math.ceil(C.tri.m1 * PISO);
-    const extraMes = emAndamento && tot ? 'Dia ' + pas + ' de ' + tot + ' dias úteis · faltam <b>' + nf(fMes) + '</b> (<b>' + nf(Math.ceil(fMes / resta)) + ' por dia útil</b>) para a ' + nomeRef
+    const extraMes = aberto && tot ? (futuro ? 'Mês ainda não começou · ' + tot + ' dias úteis' : 'Dia ' + pas + ' de ' + tot + ' dias úteis') + ' · faltam <b>' + nf(fMes) + '</b> (<b>' + nf(Math.ceil(fMes / resta)) + ' por dia útil</b>) para a ' + nomeRef
       : 'Mês fechado · diferença para a ' + nomeRef + ': <b>' + nf(C.mes.real - (C.mes[ref] || 0)) + '</b>';
     const extraTri = 'Faltam <b>' + nf(pisoTri == null ? null : Math.max(0, pisoTri - C.tri.real)) + '</b> para o piso e <b>' + nf(fTri) + '</b> para a ' + nomeRef +
       (C.tri.mesesRestantes > 0 ? ' · ritmo necessário: <b>' + nf(Math.ceil(fTri / C.tri.mesesRestantes)) + ' por mês</b>' : '');
@@ -102,7 +103,7 @@ window.SFmetas2027 = function (wrap, D0) {
     // (30% dos leads agendados x 65% realizados). Realizado = todos os funis da Fiscal no mês.
     const cg = ((D0.funis || [])[0] || {}).dados ? (D0.funis[0].dados.consolidado_geral || {}) : (D0.consolidado_geral || {});
     const alvoMes = C.mes[ref];
-    const fracao = emAndamento && tot ? Math.min(1, pas / tot) : 1;
+    const fracao = futuro ? 0 : emAndamento && tot ? Math.min(1, pas / tot) : 1;
     const ind = [
       ['Leads (negócios no funil)', POR_FRANQUIA.cc1 / LEAD_CC1, cg.leads_total_funil != null ? cg.leads_total_funil : cg.leads],
       ['CC1 realizada', POR_FRANQUIA.cc1, cg.cc1_realizada],
@@ -112,7 +113,7 @@ window.SFmetas2027 = function (wrap, D0) {
     ].map(([n, k, real]) => {
       const meta = alvoMes == null ? null : Math.ceil(alvoMes * k), ideal = meta == null ? null : Math.round(meta * fracao);
       const r = Number(real) || 0, dif = ideal == null ? null : r - ideal;
-      const dia = meta == null || !emAndamento ? null : Math.ceil(Math.max(0, meta - r) / resta);
+      const dia = meta == null || !aberto ? null : Math.ceil(Math.max(0, meta - r) / resta);
       const c = dif == null ? '' : dif >= 0 ? 'var(--green)' : r >= ideal * 0.8 ? 'var(--orange)' : 'var(--red)';
       return '<tr><td>' + esc(n) + '</td><td>' + nf(meta) + '</td><td>' + nf(ideal) + '</td><td style="color:' + c + ';font-weight:700">' + nf(r) + '</td><td style="color:' + c + '">' + (dif == null ? '—' : (dif >= 0 ? '+' : '') + nf(dif)) + '</td><td>' + (dia == null ? '—' : nf(dia)) + '</td></tr>';
     }).join('');
