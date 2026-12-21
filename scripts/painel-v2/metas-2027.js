@@ -36,7 +36,7 @@ window.SFmetas2027 = function (wrap, D0) {
     const D = J.ganhos || {}, R = J.regras || {}, marcas = J.marcas || {}, metas = J.metas || {};
     const min = Number(R.franquia_min) || 10000, desde = R.parceria_desde || '0000';
     const fr = (D.ganhos || []).filter((g) => g.ganho && g.ganho.startsWith(ano) && g.valor >= min && !/parceria/i.test(g.titulo))
-      .map((g) => ({mes: g.ganho.slice(0, 7), closer: nomeCloser(D, g.closer_id), valor: Number(g.valor) || 0}));
+      .map((g) => ({mes: g.ganho.slice(0, 7), dia: g.ganho.slice(0, 10), closer: nomeCloser(D, g.closer_id), valor: Number(g.valor) || 0}));
     const pa = [], vistos = new Set();
     (D.ganhos || []).forEach((g) => {
       if (g.pipeline_id !== D.pipeline_parceiros || g.ganho < desde || g.valor >= min) return;
@@ -129,6 +129,7 @@ window.SFmetas2027 = function (wrap, D0) {
     const s = corpo.querySelector('.mt-ref');
     s.value = ref;
     s.addEventListener('change', () => { st.ref = s.value; desenhar(); });
+    try { aplicarRitmo(); } catch (e) { console.error(e); }
   }
   async function carregar() {
     if (st.dados || st.erro) return desenhar();
@@ -145,6 +146,63 @@ window.SFmetas2027 = function (wrap, D0) {
     await st.carregando;
     desenhar();
   }
+  // Gráficos "Ritmo por indicador" da visão geral pela meta escolhida no quadro (Meta 1, 2 ou 3):
+  // todos os funis da Fiscal (soma dos closers), mês inteiro, linha ideal pelos dias úteis do mês.
+  // Só depois que o quadro abriu com a senha; antes disso ficam os gráficos do Inbound.
+  function aplicarRitmo() {
+    const box = wrap.querySelector('#card-ritmo-geral'), grade = box && box.querySelector('.pace-grid');
+    if (!box || !grade || !st.dados || !window.Chart) return;
+    const C = calcular(st.dados), alvo = C.mes[st.ref];
+    if (alvo == null) return;
+    const f0 = (D0.funis[0] || {}).dados || {}, base = ((f0.pace || {}).leads || {});
+    const datas = [];
+    for (let d = new Date(D0.periodo_inicio + 'T12:00:00'); ; d.setDate(d.getDate() + 1)) {
+      const iso = d.toISOString().slice(0, 10); if (iso > D0.periodo_fim) break; datas.push(iso);
+    }
+    // fração ideal por dia = curva de dias úteis do robô (já desconta feriados); sem ela, dias de semana
+    const uteis = datas.filter((x) => { const w = new Date(x + 'T12:00:00').getDay(); return w > 0 && w < 6; });
+    const fr = base.meta && base.ideal_cumulative && Object.keys(base.ideal_cumulative).length
+      ? datas.map((x) => (base.ideal_cumulative[x] || 0) / base.meta)
+      : datas.map((x) => uteis.filter((u) => u <= x).length / Math.max(1, uteis.length));
+    const somaDiario = (k) => { const o = {}; (f0.closers_geral || f0.closers || []).forEach((c) => Object.entries((c.diario || {})[k] || {}).forEach(([d, v]) => { o[d] = (o[d] || 0) + (Number(v) || 0); })); return o; };
+    const frDia = {}; C.fr.forEach((x) => { if (x.mes === mesPag) frDia[x.dia] = (frDia[x.dia] || 0) + 1; });
+    const ind = [
+      ['leads', 'Negócios iniciados', POR_FRANQUIA.cc1 / LEAD_CC1, somaDiario('leads'), '#a855f7'],
+      ['cc1', 'CC1 realizada', POR_FRANQUIA.cc1, somaDiario('cc1_realizada'), '#22c55e'],
+      ['fpq', 'FPQ recebida', POR_FRANQUIA.fpq, somaDiario('fpq_realizada'), '#eab308'],
+      ['cc2', 'CC2 realizada', POR_FRANQUIA.cc2, somaDiario('cc2_realizada'), '#3b82f6'],
+      ['franquias', 'Franquias pagas', 1, frDia, '#d5ae77'],
+    ];
+    const iHoje = futuro ? -1 : datas.indexOf(hoje) >= 0 ? datas.indexOf(hoje) : datas.length - 1;
+    const rotulos = datas.map((x) => x.slice(8, 10) + '/' + x.slice(5, 7));
+    const nomeRef = 'Meta ' + st.ref.slice(1);
+    const h2 = box.querySelector('h2');
+    if (h2 && h2.firstChild && h2.firstChild.nodeType === 3) h2.firstChild.textContent = 'Ritmo por indicador — ' + nomeRef + ' (todos os funis da Fiscal) ';
+    (st.graficos || []).forEach((g) => { try { g.destroy(); } catch (e) {} });
+    st.graficos = [];
+    grade.innerHTML = ind.map(([k, rot, fator, diario]) => {
+      const meta = Math.ceil(alvo * fator);
+      let ac = 0; const real = datas.map((x, i) => { ac += diario[x] || 0; return i <= iHoje ? ac : null; });
+      const rHoje = iHoje >= 0 ? real[iHoje] : 0, iHoje2 = Math.max(0, iHoje), idHoje = iHoje >= 0 ? Math.round(meta * fr[iHoje2]) : 0;
+      const dif = rHoje - idHoje;
+      const tag = Math.abs(dif) < 0.5 ? '<span class="diff-tag">no ritmo</span>' : '<span class="diff-tag ' + (dif > 0 ? 'ahead' : 'behind') + '">' + nf(Math.abs(dif)) + (dif > 0 ? ' acima' : ' abaixo') + ' do ritmo</span>';
+      return '<div class="pace-card"><div class="pace-head"><div class="pace-title">' + esc(rot) + (k === 'franquias' ? '' : '<span class="pace-tag">' + nomeRef + '</span>') + '</div><div class="pace-nums"><b>' + nf(rHoje) + '</b> / ' + nf(meta) + '</div></div>' +
+        '<div class="pace-legend"><span>Realizado hoje <b>' + nf(rHoje) + '</b></span><span>Ideal hoje <b>' + nf(idHoje) + '</b></span>' + tag + '</div>' +
+        '<div class="pace-chart"><canvas id="mt-rit-' + k + '"></canvas></div></div>';
+    }).join('') + '<p class="mt-nota" style="grid-column:1/-1">Metas dos indicadores de trás para frente a partir da ' + nomeRef + ' de franquias pagas, pelas conversões reais de ago a dez/2026. Troque a meta no quadro "Metas da Expansão".</p>';
+    ind.forEach(([k, , fator, diario, cor]) => {
+      const meta = Math.ceil(alvo * fator);
+      let ac = 0; const real = datas.map((x, i) => { ac += diario[x] || 0; return i <= iHoje ? ac : null; });
+      const cv = grade.querySelector('#mt-rit-' + k);
+      if (!cv) return;
+      st.graficos.push(new window.Chart(cv, {type: 'line', data: {labels: rotulos, datasets: [
+        {label: 'Realizado', data: real, borderColor: cor, backgroundColor: cor + '33', tension: .3, pointRadius: 0, fill: true},
+        {label: 'Ideal', data: fr.map((v) => Math.round(meta * v * 10) / 10), borderColor: '#a3a3a3', borderDash: [5, 4], pointRadius: 0, tension: 0, fill: false}]},
+        options: {responsive: true, maintainAspectRatio: false, animation: false, layout: {padding: {top: 16, bottom: 4}}, plugins: {legend: {display: false}},
+          scales: {x: {ticks: {color: '#a3a3a3', maxTicksLimit: 6, font: {size: 10}}, grid: {display: false}}, y: {beginAtZero: true, ticks: {color: '#a3a3a3', precision: 0, font: {size: 10}}, grid: {color: '#363636'}}}}}));
+    });
+  }
+  st.ritmo = aplicarRitmo;
   card.addEventListener('toggle', () => { st.aberto = card.open; if (card.open) carregar(); });
   if (card.open) carregar();
   return card;
