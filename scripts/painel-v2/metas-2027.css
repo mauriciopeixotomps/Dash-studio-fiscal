@@ -25,3 +25,5 @@
 .mt-tb th:first-child,.mt-tb td:first-child{text-align:left}
 .mt-tb th{color:var(--text-dim);font-weight:600;font-size:11px}
 .mt-msg{font-size:13px;color:var(--text-dim);margin-top:14px;line-height:1.5}
+.mt-h3{font-size:14px;margin:22px 0 0;color:var(--text)}
+.mt-nota{font-size:11px;color:var(--text-dim);margin-top:8px;line-height:1.5}

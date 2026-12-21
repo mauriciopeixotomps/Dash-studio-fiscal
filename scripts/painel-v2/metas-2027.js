@@ -10,6 +10,8 @@ window.SFmetas2027 = function (wrap, D0) {
   if (D0.periodo_inicio < '2027-01-01') return null;
   if (!Array.isArray(D0.funis) || D0.funis.length < 2) return null; // só no painel unificado
   const API = '/api/restrito/', PISO = 1.10;
+  // Conversões reais ago-dez/2026 por franquia paga e meta dos SDRs (leads -> CC1 realizada).
+  const POR_FRANQUIA = {cc1: 288 / 21, fpq: 114 / 21, cc2: 73 / 21}, LEAD_CC1 = 0.30 * 0.65;
   const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
   const mesPag = D0.periodo_inicio.slice(0, 7), ano = mesPag.slice(0, 4), nMes = Number(mesPag.slice(5, 7));
   const triPag = Math.ceil(nMes / 3);
@@ -95,10 +97,32 @@ window.SFmetas2027 = function (wrap, D0) {
       return {n, mes: f.filter((x) => x.mes === mesPag).length, tri: f.filter((x) => x.mes >= triIni && x.mes <= triFim).length, ano: f.length,
         parc: p.length, jobs: p.filter((x) => x.job).length, venda: f.reduce((t, x) => t + x.valor, 0)};
     }).filter((r) => r.ano || r.parc).sort((a, b) => b.ano - a.ano || b.mes - a.mes);
+    // Ritmo por indicador para a meta escolhida: de trás para frente, pelas conversões reais
+    // de ago a dez/2026 (288 CC1 -> 114 FPQ -> 73 CC2 -> 21 franquias pagas) e pela meta dos SDRs
+    // (30% dos leads agendados x 65% realizados). Realizado = todos os funis da Fiscal no mês.
+    const cg = ((D0.funis || [])[0] || {}).dados ? (D0.funis[0].dados.consolidado_geral || {}) : (D0.consolidado_geral || {});
+    const alvoMes = C.mes[ref];
+    const fracao = emAndamento && tot ? Math.min(1, pas / tot) : 1;
+    const ind = [
+      ['Leads (negócios no funil)', POR_FRANQUIA.cc1 / LEAD_CC1, cg.leads_total_funil != null ? cg.leads_total_funil : cg.leads],
+      ['CC1 realizada', POR_FRANQUIA.cc1, cg.cc1_realizada],
+      ['FPQ recebida', POR_FRANQUIA.fpq, cg.fpq_realizada],
+      ['CC2 realizada', POR_FRANQUIA.cc2, cg.cc2_realizada],
+      ['Franquias pagas', 1, C.mes.real],
+    ].map(([n, k, real]) => {
+      const meta = alvoMes == null ? null : Math.ceil(alvoMes * k), ideal = meta == null ? null : Math.round(meta * fracao);
+      const r = Number(real) || 0, dif = ideal == null ? null : r - ideal;
+      const dia = meta == null || !emAndamento ? null : Math.ceil(Math.max(0, meta - r) / resta);
+      const c = dif == null ? '' : dif >= 0 ? 'var(--green)' : r >= ideal * 0.8 ? 'var(--orange)' : 'var(--red)';
+      return '<tr><td>' + esc(n) + '</td><td>' + nf(meta) + '</td><td>' + nf(ideal) + '</td><td style="color:' + c + ';font-weight:700">' + nf(r) + '</td><td style="color:' + c + '">' + (dif == null ? '—' : (dif >= 0 ? '+' : '') + nf(dif)) + '</td><td>' + (dia == null ? '—' : nf(dia)) + '</td></tr>';
+    }).join('');
+    const ritmo = '<h3 class="mt-h3">Ritmo por indicador para a ' + nomeRef + '</h3>' +
+      '<table class="mt-tb"><thead><tr><th>Indicador (todos os funis da Fiscal)</th><th>Meta do mês</th><th>Ideal até hoje</th><th>Realizado</th><th>Diferença</th><th>Por dia útil até o fim</th></tr></thead><tbody>' + ind + '</tbody></table>' +
+      '<p class="mt-nota">Metas dos indicadores calculadas de trás para frente: cada franquia paga precisou, de ago a dez/2026, de ~14 CC1, ~5 FPQ e ~3,5 CC2. Leads supõem os SDRs na meta (30% agendados e 65% realizados).</p>';
     corpo.innerHTML = '<div class="mt-ctl">Meta de referência <select class="mt-ref"><option value="m1">Meta 1</option><option value="m2">Meta 2</option><option value="m3">Meta 3</option></select>' +
       '<span>· piso de segurança = Meta 1 + 10% · mês inteiro, não muda com o período do topo · reposição de saídas não entra</span></div>' +
       '<div class="mt-grid">' + quadro(MESES[nMes - 1] + ' · mês', C.mes, extraMes) + quadro(triPag + 'º trimestre', C.tri, extraTri) + quadro('Ano ' + ano, C.ano, extraAno) + '</div>' +
-      '<table class="mt-tb"><thead><tr><th>Closer</th><th>No mês</th><th>No trimestre</th><th>No ano</th><th>Parceiros no ano</th><th>1º job</th><th>Venda no ano</th></tr></thead><tbody>' +
+      ritmo + '<table class="mt-tb"><thead><tr><th>Closer</th><th>No mês</th><th>No trimestre</th><th>No ano</th><th>Parceiros no ano</th><th>1º job</th><th>Venda no ano</th></tr></thead><tbody>' +
       (linhas.length ? linhas.map((r) => '<tr><td>' + esc(r.n) + '</td><td>' + nf(r.mes) + '</td><td>' + nf(r.tri) + '</td><td>' + nf(r.ano) + '</td><td>' + nf(r.parc) + '</td><td>' + nf(r.jobs) + '</td><td>R$ ' + nf(r.venda) + '</td></tr>').join('')
         : '<tr><td colspan="7" style="color:var(--text-dim)">Nenhum ganho em ' + ano + ' ainda.</td></tr>') + '</tbody></table>';
     const s = corpo.querySelector('.mt-ref');
