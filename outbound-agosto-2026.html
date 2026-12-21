@@ -2679,8 +2679,17 @@ window.SFmetas2027 = function (wrap, D0) {
   // todos os funis da Fiscal (soma dos closers), mês inteiro, linha ideal pelos dias úteis do mês.
   // Só depois que o quadro abriu com a senha; antes disso ficam os gráficos do Inbound.
   function aplicarRitmo() {
-    const box = wrap.querySelector('#card-ritmo-geral'), grade = box && box.querySelector('.pace-grid');
-    if (!box || !grade || !st.dados || !window.Chart) return;
+    // Quadro novo, além dos que já existem: não mexe no Ritmo por indicador (Inbound) nem em nada mais.
+    if (!st.dados || !window.Chart) return;
+    let box = wrap.querySelector('#card-ritmo-meta');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'card'; box.id = 'card-ritmo-meta'; box.setAttribute('data-pag', 'geral');
+      box.innerHTML = '<h2>Ritmo por indicador pela meta <span class="hint">— todos os funis da Fiscal, mês inteiro, contra a meta escolhida no quadro "Metas da Expansão"</span></h2><div class="pace-grid"></div>';
+      const depois = wrap.querySelector('#card-ritmo-geral') || card;
+      depois.after(box);
+    }
+    const grade = box.querySelector('.pace-grid');
     const C = calcular(st.dados), alvo = C.mes[st.ref];
     if (alvo == null) return;
     const f0 = (D0.funis[0] || {}).dados || {}, base = ((f0.pace || {}).leads || {});
@@ -2706,7 +2715,7 @@ window.SFmetas2027 = function (wrap, D0) {
     const rotulos = datas.map((x) => x.slice(8, 10) + '/' + x.slice(5, 7));
     const nomeRef = 'Meta ' + st.ref.slice(1);
     const h2 = box.querySelector('h2');
-    if (h2 && h2.firstChild && h2.firstChild.nodeType === 3) h2.firstChild.textContent = 'Ritmo por indicador — ' + nomeRef + ' (todos os funis da Fiscal) ';
+    if (h2 && h2.firstChild && h2.firstChild.nodeType === 3) h2.firstChild.textContent = 'Ritmo por indicador — ' + nomeRef + ' ';
     (st.graficos || []).forEach((g) => { try { g.destroy(); } catch (e) {} });
     st.graficos = [];
     grade.innerHTML = ind.map(([k, rot, fator, diario]) => {
