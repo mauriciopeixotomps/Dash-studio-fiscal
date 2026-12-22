@@ -1,45 +1,45 @@
 {
-  "atualizado_em": "22/12/2026 08:01",
+  "atualizado_em": "22/12/2026 13:02",
   "autor": "Claude, a partir dos dados do painel",
-  "analise": "Placar de dezembro no 15º de 23 dias úteis (dados de 21/12, 20h02): 2 franquias pagas (Sandra De Lazari, R$ 43,6 mil, e Andreza Sirtuli, R$ 35,8 mil), com R$ 79,4 mil de venda e R$ 59,4 mil de caixa em franquias; há ainda 12 Partners, que não contam como franquia paga, e 1 contrato ganho sem tipo definido (Aleandro Pinto). O mês não bate a meta de 15: a previsão tem 6 franquias para dezembro e, mesmo com todas fechando, o mês terminaria com 8, 7 abaixo da meta. Dessas 6, 3 estão com data vencida, 2 estão sem probabilidade (Luiz Henrique Pitombo, R$ 50 mil, 22/12, e Enival Silva, R$ 38,25 mil, 29/12) e só Guilherme Carvalho (R$ 93,25 mil, 50%, 28/12) tem data, valor e probabilidade válidos, mas está com confiança FRIO e aguardando investidor. O volume do Inbound não é o problema: 775 leads projetam 1.188,3 no mês, 6,7% acima da média de 1.114 de setembro a novembro, e as 36 CC1 projetam 55,2, 19,1% acima da média de 46,3. A quebra está no fim do funil: só 1 CC3 realizada (ritmo de 1,5 contra média de 3,7) e 2 franquias pagas no Inbound (ritmo de 3,1 contra média de 4,0).",
+  "analise": "Placar de dezembro no 16º de 23 dias úteis (dados de 22/12, 12h34): 2 franquias pagas (Sandra De Lazari, R$ 43,6 mil, e Andreza Sirtuli, R$ 35,8 mil), com R$ 79,4 mil de venda e R$ 59,4 mil de caixa em franquias; os 13 Partners são grátis e não entram na conta, e 1 contrato ganho segue sem tipo (Aleandro Pinto, valor zero). O mês não bate a meta de 15: a previsão tem 6 franquias para dezembro e, mesmo com todas fechando, o mês terminaria com 8; a previsão provável, só com negócios consistentes, é de 3 franquias, porque apenas Guilherme Carvalho (R$ 93,25 mil, 50%, 28/12, confiança FRIO) tem data, valor e probabilidade válidos. O volume do Inbound não é o problema: 794 leads projetam 1.141 no mês, 2,5% acima da média de 1.114 de setembro a novembro, e as 36 CC1 projetam 51,8, 11,7% acima da média de 46,3. A quebra está no fim do funil: 2 CC3 realizadas (ritmo de 2,9 contra média de 3,7) e 2 franquias pagas no Inbound (ritmo de 2,9 contra média de 4,0), com no-show do Inbound subindo para 47,1%, contra 44,6% em novembro.",
   "destaques": [
-    "Placar: 2 franquias pagas, R$ 79,4 mil de venda e R$ 59,4 mil de caixa, contra meta de 15 franquias; Andreza Sirtuli tem R$ 15,8 mil de caixa para R$ 35,8 mil de venda.",
-    "Inbound: 775 leads, ritmo de 1.188,3 no mês (6,7% acima da média de 1.114); 51 leads qualificados, ritmo de 78,2 (2,7% abaixo da média de 80,3).",
-    "Reuniões Inbound: 36 CC1 realizadas e 6 futuras; 15 FPQ, ritmo de 23,0 (32,7% acima da média de 17,3); 8 CC2, ritmo de 12,3 (15% acima da média de 10,7).",
-    "No-show do Inbound em 44,6% (29 faltas), igual a novembro; somando os canais são 40 faltas, 25 delas nas agendas de Luciana Issler (14) e Fred Garcia (11).",
-    "Agendamento abaixo da meta de 30%: Jonatans Junior em 10,3% (41 de 398 leads) e Nicolas Fraga em 6,5% (9 de 138).",
+    "Placar: 2 franquias pagas de 15 da meta, R$ 79,4 mil de venda e R$ 59,4 mil de caixa; Andreza Sirtuli tem R$ 15,8 mil de caixa para R$ 35,8 mil de venda.",
+    "Inbound: 794 leads, ritmo de 1.141 no mês (2,5% acima da média de 1.114); 55 leads qualificados, ritmo de 79,1 (1,6% abaixo da média de 80,3).",
+    "Reuniões Inbound: 36 CC1 realizadas e 4 futuras; 15 FPQ, ritmo de 21,6 (24,4% acima da média de 17,3); 8 CC2, ritmo de 11,5 (7,8% acima da média de 10,7); 2 CC3, ritmo de 2,9 (21,6% abaixo da média de 3,7).",
+    "No-show do Inbound em 47,1% (32 faltas), acima dos 44,6% de novembro; somando os canais são 43 faltas, 26 delas nas agendas de Luciana Issler (14) e Fred Garcia (12).",
+    "Agendamento abaixo da meta de 30%: Jonatans Junior em 10,3% (43 de 416 leads) e Nicolas Fraga em 7,8% (11 de 141).",
     "Previsão: 6 negócios abertos com data vencida (3 franquias e 3 Partners), 2 franquias sem probabilidade (R$ 88,25 mil somados) e 1 sem valor (Sergio de Paula); dos R$ 73,4 mil ponderados para dezembro, 63,5% estão em Guilherme Carvalho."
   ],
   "acoes": [
     {
-      "acao": "Corrigir o cadastro de 3 contratos ganhos: definir o tipo de Aleandro Pinto (sem tipo, valor zero); confirmar Andreza Sirtuli, contada como franquia de R$ 35,8 mil, mas com modelo PARTNER na previsão; e revisar os R$ 800 lançados em Sonia Cristina Santos, que é Partner",
+      "acao": "Corrigir o cadastro de 3 contratos ganhos: definir o tipo de Aleandro Pinto (sem tipo, valor zero, ganho em 21/12); confirmar Andreza Sirtuli, contada como franquia de R$ 35,8 mil, mas com modelo PARTNER na previsão; e revisar os R$ 800 lançados em Sonia Cristina Santos, que é Partner",
       "responsavel": "Leonardo Ribeiro, Jonatans Junior e João Pedro Severo",
-      "prazo": "22/12"
+      "prazo": "23/12"
     },
     {
-      "acao": "Preencher a probabilidade das 2 franquias sem probabilidade na previsão: Luiz Henrique Pitombo (PLATINUM, R$ 50 mil, fechamento 22/12) e Enival Silva (TAX, R$ 38,25 mil, fechamento 29/12)",
+      "acao": "Preencher a probabilidade das 2 franquias sem probabilidade na previsão: Luiz Henrique Pitombo (PLATINUM, R$ 50 mil, fechamento passou para 30/12) e Enival Silva (TAX, R$ 38,25 mil, fechamento 29/12)",
       "responsavel": "Leonardo Ribeiro",
-      "prazo": "22/12"
+      "prazo": "23/12"
     },
     {
       "acao": "Atualizar a previsão das 3 franquias com data vencida: Iule Miranda (R$ 38,25 mil, 40%, 30/11), Sergio de Paula (sem valor, 70%, 30/11) e Cyro Neto (R$ 38,25 mil, 30%, 10/12), com nova data, valor e probabilidade, ou marcar como perdidas",
       "responsavel": "Luciana Issler e Fred Garcia",
-      "prazo": "22/12"
+      "prazo": "23/12"
     },
     {
-      "acao": "Registrar no CRM próximo passo e data de Guilherme Carvalho (CORPORATE, R$ 93,25 mil, fechamento 28/12, aguardando investidor) e alinhar a confiança FRIO com a probabilidade de 50%",
+      "acao": "Registrar no CRM próximo passo e data de Guilherme Carvalho (CORPORATE, R$ 93,25 mil, fechamento 28/12) e alinhar a confiança FRIO com a probabilidade de 50%",
       "responsavel": "Luciana Issler",
-      "prazo": "22/12"
+      "prazo": "23/12"
     },
     {
-      "acao": "Registrar o resultado dos 3 Partners com data vencida: Adoilson Pereira (probabilidade 0, 11/12), Bernardo Bordignon e Brício Alves Santos Neto (14/12)",
+      "acao": "Registrar o resultado dos 3 Partners com data vencida: Adoilson Pereira (probabilidade 0, 11/12), Bernardo Bordignon (90%, 14/12) e Brício Alves Santos Neto (70%, 14/12)",
       "responsavel": "João Pedro Severo",
-      "prazo": "22/12"
+      "prazo": "23/12"
     },
     {
-      "acao": "Atualizar no CRM a situação dos 8 contratos enviados no mês (6 de João Pedro Severo, 1 de Leonardo Ribeiro, 1 de Luciana Issler), com tipo (franquia ou Partner) e valor",
-      "responsavel": "João Pedro Severo, Leonardo Ribeiro e Luciana Issler",
-      "prazo": "22/12"
+      "acao": "Atualizar no CRM a situação dos 7 contratos enviados no mês (6 de João Pedro Severo, 1 de Leonardo Ribeiro), com tipo (franquia ou Partner) e valor",
+      "responsavel": "João Pedro Severo e Leonardo Ribeiro",
+      "prazo": "23/12"
     },
     {
       "acao": "Revisar os 2 negócios postergados para janeiro: Cristiane (R$ 38,25 mil, 70%, 06/01) e Roseanne Thaisy (sem valor, 5%, 13/01), com valor preenchido ou perda registrada",
@@ -47,14 +47,14 @@
       "prazo": "23/12"
     },
     {
-      "acao": "Confirmar presença das 9 CC1 futuras (6 Inbound, 2 Outbound, 1 Rebarba) na véspera de cada reunião, dado o no-show de 44,6% no Inbound e 42,9% no Outbound",
+      "acao": "Confirmar presença das 6 CC1 futuras (4 Inbound, 1 Outbound, 1 Rebarba) na véspera de cada reunião, dado o no-show de 47,1% no Inbound e 40,9% no Outbound",
       "responsavel": "Jonatans Junior e closers",
       "prazo": "contínuo em dezembro"
     }
   ],
   "decisoes_yuri": [
-    "Meta de dezembro: manter 15 franquias ou ajustar ao teto da previsão (8, somando as 2 pagas e as 6 previstas), sabendo que a média do Inbound de setembro a novembro foi de 4,0 franquias por mês e restam 8 dias úteis na contagem do painel, que inclui 25/12.",
-    "Capacidade de agendamento: reforçar o time ou manter a estrutura atual, em que Jonatans Junior agendou 10,3% de 398 leads e Nicolas Fraga, 6,5% de 138 (meta de 30%), com 1.188,3 leads Inbound projetados para dezembro.",
-    "Mídia: cortar as 5 piores campanhas do ranking (79 leads somados, nenhuma CC1) e concentrar verba em [LISTA LAL E-BOOK] [2] (103 leads, 8 CC1) e [ADVOGADOS] (235 leads, 5 CC1), ou manter a distribuição atual."
+    "Meta de dezembro: manter 15 franquias ou ajustar ao teto da previsão (8, somando as 2 pagas e as 6 previstas), sabendo que a previsão provável é de 3, a média do Inbound de setembro a novembro foi de 4,0 franquias por mês e restam 7 dias úteis na contagem do painel, que inclui 25/12.",
+    "Capacidade de agendamento: reforçar o time ou manter a estrutura atual, em que Jonatans Junior agendou 10,3% de 416 leads e Nicolas Fraga, 7,8% de 141 (meta de 30%), com 1.141 leads Inbound projetados para dezembro.",
+    "Mídia: cortar as 5 piores campanhas do ranking (68 leads somados, nenhuma CC1) e concentrar verba em [LISTA LAL E-BOOK] [2] (106 leads, 8 CC1) e [ADVOGADOS] (240 leads, 5 CC1), ou manter a distribuição atual."
   ]
 }
