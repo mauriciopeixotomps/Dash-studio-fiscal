@@ -1,25 +1,25 @@
 {
-  "atualizado_em": "28/12/2026 13:05",
+  "atualizado_em": "28/12/2026 18:01",
   "autor": "Claude, a partir dos dados do painel",
-  "analise": "Placar de dezembro no 20º de 23 dias úteis (dados de 28/12, 12h33): 3 franquias pagas, com R$ 129,4 mil de venda e R$ 109,4 mil de caixa em franquias; os 13 Partners são grátis e ficam fora da conta. O mês não bate a meta de 15: a previsão tem 7 franquias para dezembro e, mesmo com todas fechando, o mês terminaria com 10; a previsão provável, só com negócios consistentes, é de 4, porque apenas Guilherme Carvalho (CORPORATE, R$ 93,25 mil, 50%, fechamento hoje, 28/12, confiança FRIO) tem data, valor e probabilidade válidos. O topo do Inbound segue acima da média: 1.018 leads projetam 1.171 no mês, 5,1% acima da média de 1.114 de setembro a novembro, enquanto as 3 franquias pagas do Inbound projetam 3,5, contra média de 4,0. A quebra está no meio e no fim do funil: 56 leads qualificados (ritmo de 64,4, 19,8% abaixo da média de 80,3), 36 CC1 (ritmo de 41,4, 10,6% abaixo da média de 46,3), 2 CC3 (ritmo de 2,3 contra média de 3,7) sem nenhuma CC3 futura, e no-show do Inbound em 49,3%, acima dos 44,6% de novembro.",
+  "analise": "Placar de dezembro no 20º de 23 dias úteis (dados de 28/12, 17h33): 3 franquias pagas, com R$ 129,4 mil de venda e R$ 109,4 mil de caixa em franquias; os 13 Partners são grátis e ficam fora da conta. O mês não bate a meta de 15: a previsão tem 7 franquias para dezembro e, mesmo com todas fechando, o mês terminaria com 10; a previsão provável, só com negócios consistentes, é de 4, porque apenas Guilherme Carvalho (CORPORATE, R$ 93,25 mil, 50%, fechamento em 28/12, confiança FRIO) tem data, valor e probabilidade válidos. O topo do Inbound segue acima da média: 1.031 leads projetam 1.186 no mês, 6,4% acima da média de 1.114 de setembro a novembro, enquanto as 3 franquias pagas do Inbound projetam 3,5, contra média de 4,0. A quebra está no meio e no fim do funil: 56 leads qualificados (ritmo de 64,4, 19,8% abaixo da média de 80,3), 36 CC1 (ritmo de 41,4, 10,6% abaixo da média de 46,3), 2 CC3 (ritmo de 2,3 contra média de 3,7) sem nenhuma CC3 futura, e no-show do Inbound em 49,3%, acima dos 44,6% de novembro.",
   "destaques": [
     "Placar: 3 franquias pagas de 15 da meta, R$ 129,4 mil de venda e R$ 109,4 mil de caixa em franquias, com 3 dias úteis restantes.",
-    "Inbound: 1.018 leads, ritmo de 1.171 no mês (5,1% acima da média de 1.114); 56 leads qualificados, ritmo de 64,4 (19,8% abaixo da média de 80,3).",
+    "Inbound: 1.031 leads, ritmo de 1.186 no mês (6,4% acima da média de 1.114); 56 leads qualificados, ritmo de 64,4 (19,8% abaixo da média de 80,3).",
     "Reuniões Inbound: 36 CC1 realizadas e 1 futura, ritmo de 41,4 (10,6% abaixo da média de 46,3); 16 FPQ, ritmo de 18,4 (6,2% acima da média de 17,3); 9 CC2, ritmo de 10,4 (3,0% abaixo da média de 10,7); 2 CC3, ritmo de 2,3 (37,3% abaixo da média de 3,7), sem CC3 futura.",
     "No-show do Inbound em 49,3% (35 faltas), acima dos 44,6% de novembro; somando os canais são 47 faltas, 30 delas nas agendas de Luciana Issler (17) e Fred Garcia (13).",
-    "Agendamento abaixo da meta de 30%: Jonatans Junior em 8,3% (44 de 528 leads) e Nicolas Fraga em 4,7% (12 de 258).",
+    "Agendamento abaixo da meta de 30%: Jonatans Junior em 8,2% (44 de 536 leads) e Nicolas Fraga em 4,5% (12 de 266).",
     "Previsão: 7 negócios abertos com data vencida (4 franquias e 3 Partners), 2 franquias sem probabilidade (R$ 88,25 mil somados) e 1 sem valor (Sergio de Paula); dos R$ 101,2 mil ponderados de dezembro, 73,5% estão em 2 negócios: Guilherme Carvalho (46,1%) e GS Educação (27,5%)."
   ],
   "acoes": [
     {
-      "acao": "Registrar no CRM o resultado ou o próximo passo de Guilherme Carvalho (CORPORATE, R$ 93,25 mil, 50%, fechamento hoje, 28/12) e alinhar a confiança FRIO com a probabilidade de 50%; é o único negócio consistente da previsão e 46,1% do valor ponderado de dezembro",
+      "acao": "Registrar no CRM o resultado ou o próximo passo de Guilherme Carvalho (CORPORATE, R$ 93,25 mil, 50%, fechamento em 28/12) e alinhar a confiança FRIO com a probabilidade de 50%; é o único negócio consistente da previsão e 46,1% do valor ponderado de dezembro",
       "responsavel": "Luciana Issler",
-      "prazo": "28/12"
+      "prazo": "29/12"
     },
     {
       "acao": "Preencher a probabilidade das 2 franquias sem probabilidade na previsão: Enival Silva (TAX, R$ 38,25 mil, fechamento 29/12) e Luiz Henrique Pitombo (PLATINUM, R$ 50 mil, fechamento 30/12)",
       "responsavel": "Leonardo Ribeiro",
-      "prazo": "28/12"
+      "prazo": "29/12"
     },
     {
       "acao": "Atualizar a previsão das 3 franquias com data vencida: Iule Miranda (R$ 38,25 mil, 40%, 30/11), Sergio de Paula (sem valor, 70%, 30/11) e Cyro Neto (R$ 38,25 mil, 30%, 10/12), com nova data, valor e probabilidade, ou marcar como perdidas",
@@ -59,7 +59,7 @@
   ],
   "decisoes_yuri": [
     "Meta de dezembro: manter 15 franquias ou ajustar ao teto da previsão (10, somando as 3 pagas e as 7 previstas), sabendo que a previsão provável é de 4, a média do Inbound de setembro a novembro foi de 4,0 franquias por mês e restam 3 dias úteis.",
-    "Capacidade de agendamento: reforçar o time ou manter a estrutura atual, em que Jonatans Junior agendou 8,3% de 528 leads e Nicolas Fraga, 4,7% de 258 (meta de 30%), com 1.171 leads Inbound projetados para dezembro e leads qualificados 19,8% abaixo da média.",
-    "Mídia: cortar as 5 piores campanhas do ranking (125 leads somados, nenhuma CC1) e concentrar verba em [LISTA LAL E-BOOK] [2] (139 leads, 7 CC1) e [ADVOGADOS] (328 leads, 5 CC1), ou manter a distribuição atual."
+    "Capacidade de agendamento: reforçar o time ou manter a estrutura atual, em que Jonatans Junior agendou 8,2% de 536 leads e Nicolas Fraga, 4,5% de 266 (meta de 30%), com 1.186 leads Inbound projetados para dezembro e leads qualificados 19,8% abaixo da média.",
+    "Mídia: cortar as 5 piores campanhas do ranking (100 leads somados, nenhuma CC1) e concentrar verba em [LISTA LAL E-BOOK] [2] (141 leads, 7 CC1) e [ADVOGADOS] (336 leads, 5 CC1), ou manter a distribuição atual."
   ]
 }
