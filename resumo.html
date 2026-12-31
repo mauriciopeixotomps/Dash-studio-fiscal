@@ -67,6 +67,63 @@
     .tile .sub, .hint, .dim, th, .subtitle, .meta-line, .etapa .lbl { color: #555; }
     textarea { border: none; background: #fff; color: #111; }
   }
+/* ritmo-mes:inicio */
+/* Ritmo do mês com marco no dia 20 (30/12/2026) */
+#ritmo-mes { --accent-dark: #927245; margin-bottom: 16px; }
+#ritmo-mes .rm-cab { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 18px; margin-bottom: 10px; }
+#ritmo-mes .funil-titulo { font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text); }
+#ritmo-mes .rm-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+#ritmo-mes .rm-visao { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+#ritmo-mes .rm-visao button { background: transparent; color: var(--text-dim); border: 0; padding: 7px 16px; font: inherit; font-size: 13px; cursor: pointer; }
+#ritmo-mes .rm-visao button.on { background: var(--accent); color: #1c1c1c; font-weight: 700; }
+#ritmo-mes .rm-sub { font-size: 12px; color: var(--text-dim); margin: -4px 0 14px; }
+#ritmo-mes .card { margin-bottom: 16px; }
+#ritmo-mes .rm-grade3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+#ritmo-mes .rm-grade4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+#ritmo-mes .rm-grade2 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); max-width: 640px; }
+#ritmo-mes .rm-cel { background: var(--card-hi); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+#ritmo-mes .rm-rot { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; color: var(--text-dim); margin-bottom: 4px; }
+#ritmo-mes .rm-num { font-size: 26px; font-weight: 800; color: var(--accent); line-height: 1.15; margin-bottom: 8px; white-space: nowrap; }
+#ritmo-mes .rm-num span { font-size: 14px; font-weight: 500; color: var(--text-dim); }
+#ritmo-mes .rm-chip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+#ritmo-mes .rm-ok { color: var(--green); background: rgba(34,197,94,.12); }
+#ritmo-mes .rm-atras { color: var(--orange); background: rgba(249,115,22,.14); }
+#ritmo-mes .rm-neutro { color: var(--text-dim); background: rgba(255,255,255,.06); }
+#ritmo-mes .rm-barra { position: relative; height: 10px; background: var(--card); border-radius: 5px; }
+#ritmo-mes .rm-feito { height: 100%; border-radius: 5px; }
+#ritmo-mes .rm-marca { position: absolute; top: -4px; width: 3px; height: 18px; background: var(--text); border-radius: 2px; transform: translateX(-1px); }
+#ritmo-mes .rm-falta { font-size: 12px; color: var(--text-dim); margin-top: 8px; }
+#ritmo-mes .rm-verde { color: var(--green); }
+#ritmo-mes .rm-laranja { color: var(--orange); }
+#ritmo-mes .rm-dim { color: var(--text-dim); font-size: 12px; font-weight: 400; }
+#ritmo-mes .rm-tempo { margin: 4px 0 16px; }
+#ritmo-mes .rm-tempo-barra { position: relative; height: 8px; background: var(--card-hi); border-radius: 4px; margin-top: 22px; }
+#ritmo-mes .rm-tempo-feito { height: 100%; background: var(--accent-dark); border-radius: 4px; }
+#ritmo-mes .rm-tempo-marco { position: absolute; top: -6px; width: 2px; height: 20px; background: var(--accent); }
+#ritmo-mes .rm-tempo-marco span { position: absolute; top: -18px; left: -18px; font-size: 11px; color: var(--accent); white-space: nowrap; }
+#ritmo-mes .rm-tempo-leg { font-size: 12px; color: var(--text-dim); margin-top: 8px; }
+#ritmo-mes .rm-marco-box { margin-top: 14px; padding: 10px 14px; border-left: 3px solid var(--accent); background: rgba(213,174,119,.08); border-radius: 6px; font-size: 13px; }
+#ritmo-mes .rm-pessoa { padding: 14px 0; border-top: 1px solid var(--border); }
+#ritmo-mes .rm-pessoa:first-of-type { border-top: 0; padding-top: 4px; }
+#ritmo-mes .rm-quem { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 15px; flex-wrap: wrap; }
+#ritmo-mes .rm-quem img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+#ritmo-mes .rm-det { margin-top: 10px; font-size: 13px; }
+#ritmo-mes .rm-det summary, #ritmo-mes .rm-como summary { cursor: pointer; color: var(--text-dim); }
+#ritmo-mes .rm-prev { margin: 8px 0 0; padding-left: 18px; }
+#ritmo-mes .rm-prev li { margin: 4px 0; }
+#ritmo-mes .rm-prev a { color: var(--accent); }
+#ritmo-mes .rm-vazio { color: var(--text-dim); margin: 8px 0 0; }
+#ritmo-mes .rm-tag { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.07); color: var(--text-dim); white-space: nowrap; }
+#ritmo-mes .rm-ok2 { background: rgba(34,197,94,.12); color: var(--green); }
+#ritmo-mes .rm-venc { background: rgba(249,115,22,.14); color: var(--orange); }
+#ritmo-mes .rm-semanas summary { cursor: pointer; list-style: none; }
+#ritmo-mes .rm-semanas summary h2 { margin: 0; }
+#ritmo-mes .rm-tab { width: 100%; table-layout: auto; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+#ritmo-mes .rm-tab th { text-align: left; font-size: 11px; color: var(--text-dim); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+#ritmo-mes .rm-tab td { padding: 7px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+#ritmo-mes .rm-tab tr.rm-agora td { background: rgba(213,174,119,.07); }
+#ritmo-mes .rm-como { font-size: 12px; color: var(--text-dim); margin: 4px 0 20px; }
+/* ritmo-mes:fim */
 </style>
 </head>
 <body>
@@ -86,11 +143,280 @@
   <div id="app"><div class="loading">Carregando dados do Pipedrive…</div></div>
 </div>
 
+<script id="ritmo-mes-js">
+// Ritmo do mês com marco no dia 20 (30/12/2026, pedido do Maurício): quadro do Resumo
+// executivo (só com a senha do resumo), logo abaixo do Placar, que mostra, por SDR e por closer, o que foi feito, o ritmo esperado e o que
+// falta, no mês, na semana e no dia. Ideia dele: ter o resultado garantido até mais ou
+// menos o dia 20 e usar o resto do mês como rebarba e para plantar o mês seguinte.
+// - Colheita (contratos de franquia, caixa, propostas): 75% da meta até o último dia útil
+//   até o dia 20, e os outros 25% nos dias úteis seguintes.
+// - Plantio (agendamentos e realizadas dos SDRs, CC1 dos closers): ritmo igual o mês todo,
+//   porque depois do dia 20 o time segue plantando para o mês seguinte.
+// Tudo sai dos números diários que o robô já grava na página (D.funis[].dados), sem leitura
+// nova do Pipedrive. As metas por pessoa ficam em CFG abaixo (proposta, a confirmar).
+window.SFritmoMes = function (D0) {
+  if (!D0 || !Array.isArray(D0.funis) || !D0.funis.length || !D0.periodo_inicio) return null;
+  const CFG = Object.assign({
+    dia_marco: 20,
+    pct_marco: 0.75,
+    // Contratos de franquia por mês (divisão do Maurício para 2027: 3 por closer de inbound,
+    // 1 a 2 para o outbound e para a rebarba; aqui o piso de 1).
+    contratos: {'Fred Garcia': 3, 'Luciana Issler': 3, 'Leonardo Ribeiro': 3, 'João Pedro Severo': 1, 'Jonatans Junior': 1},
+    caixa_por_contrato: 17500,          // caixa mínimo de 1 UP (Circular 002/2026)
+    cc1_por_contrato: 288 / 21,          // conversão real ago-dez/2026 (mesma do quadro de metas 2027)
+    proposta_por_contrato: 73 / 21       // proposta = CC2 realizada (etapa 600 PROPOSTA)
+  }, window.SF_RITMO_CFG || {});
+
+  const todos = (k) => { const vistos = new Set(), out = [];
+    D0.funis.forEach((f) => ((f.dados && f.dados[k]) || []).forEach((x) => { const id = x.deal_id; if (id != null && vistos.has(id)) return; if (id != null) vistos.add(id); out.push(x); }));
+    return out; };
+  const fCl = D0.funis.find((f) => f.dados && Array.isArray(f.dados.closers_geral) && f.dados.closers_geral.length) ||
+    D0.funis.find((f) => f.dados && Array.isArray(f.dados.closers) && f.dados.closers.length);
+  const closers = fCl ? (fCl.dados.closers_geral && fCl.dados.closers_geral.length ? fCl.dados.closers_geral : fCl.dados.closers) : [];
+  const fAg = D0.funis.find((f) => f.dados && Array.isArray(f.dados.agendadores) && f.dados.agendadores.length);
+  const sdrs = fAg ? fAg.dados.agendadores : [];
+  const metaAg = fAg && fAg.dados.agendadores_meta || {};
+  const pAg = (metaAg.meta_agendamento_pct || 30) / 100, pRe = (metaAg.meta_realizada_pct || 65) / 100;
+  const previsao = todos('previsao'), ganhos = todos('ganhos');
+  if (!closers.length && !sdrs.length) return null;
+
+  // ---------- calendário ----------
+  const dt = (s) => new Date(s + 'T12:00:00Z');
+  const iso = (d) => d.toISOString().slice(0, 10);
+  const add = (s, n) => { const d = dt(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+  const util = (s) => { const w = dt(s).getUTCDay(); return w > 0 && w < 6; };
+  const ini = D0.periodo_inicio, fim = D0.periodo_fim;
+  const dias = []; for (let s = ini; s <= fim; s = add(s, 1)) dias.push(s);
+  const uteis = dias.filter(util), nT = uteis.length || 1;
+  const marcoData = ini.slice(0, 8) + String(CFG.dia_marco).padStart(2, '0');
+  const nM = Math.max(1, uteis.filter((s) => s <= marcoData).length);
+  const gerado = String(D0.gerado_em || '');
+  const hojeReal = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+  let hoje = gerado.slice(0, 10) || fim;
+  if (hoje > fim) hoje = fim;
+  const fechado = gerado.slice(0, 10) > fim || hojeReal > fim, previa = hoje < ini;
+  const kAte = (s) => uteis.filter((u) => u <= s).length;
+  const k = previa ? 0 : kAte(hoje);
+  // "Onde deveria estar agora": com o mês em andamento, o dia útil de hoje conta pela metade.
+  const kAgora = fechado || previa || !util(hoje) ? k : k - 0.5;
+  const colheita = (n) => n <= nM ? CFG.pct_marco * n / nM : CFG.pct_marco + (1 - CFG.pct_marco) * (n - nM) / Math.max(1, nT - nM);
+  const plantio = (n) => n / nT;
+  const seg = add(hoje, -((dt(hoje).getUTCDay() + 6) % 7));
+  const semIni = seg < ini ? ini : seg, semFim = add(seg, 6) > fim ? fim : add(seg, 6);
+  const kSemIni = kAte(add(semIni, -1)), kSemFim = kAte(semFim);
+  const restaMarco = Math.max(0, nM - k + (util(hoje) && hoje <= marcoData ? 1 : 0));
+  const restaMes = Math.max(0, nT - k + (util(hoje) ? 1 : 0));
+
+  // ---------- formatos ----------
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const ddmm = (s) => s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '';
+  const nf = (v, c) => Number(v || 0).toLocaleString('pt-BR', {maximumFractionDigits: c || 0, minimumFractionDigits: 0});
+  const rs = (v) => { v = Number(v) || 0; return Math.abs(v) >= 1000 ? 'R$ ' + nf(v / 1000, v % 1000 && Math.abs(v) < 100000 ? 1 : 0) + ' mil' : 'R$ ' + nf(v); };
+  const soma = (d, a, b) => { let t = 0; if (!d) return 0; Object.keys(d).forEach((s) => { if (s >= a && s <= b) t += Number(d[s]) || 0; }); return t; };
+  const primeiro = (nome) => String(nome || '').split(' ')[0];
+
+  // ---------- conta de um indicador ----------
+  // d: mapa dia -> valor; meta: meta do mês; curva: colheita ou plantio
+  function conta(d, meta, curva, visao) {
+    const f = curva === 'colheita' ? colheita : plantio;
+    const marco = curva === 'colheita' ? meta * CFG.pct_marco : meta * nM / nT;
+    const r = {meta, temMeta: meta > 0, curva};
+    r.feitoMes = soma(d, ini, hoje);
+    r.feitoMarco = soma(d, ini, marcoData);
+    r.marco = marco;
+    if (visao === 'semana') {
+      r.alvo = meta * (f(kSemFim) - f(kSemIni));
+      r.esperado = meta * (f(kAgora) - f(kSemIni));
+      r.feito = soma(d, semIni, hoje);
+    } else if (visao === 'hoje') {
+      r.alvo = util(hoje) ? meta * (f(k) - f(k - 1)) : 0;
+      r.esperado = fechado ? r.alvo : meta * (f(kAgora) - f(k - 1));
+      r.feito = soma(d, hoje, hoje);
+    } else {
+      r.alvo = meta;
+      r.esperado = meta * f(kAgora);
+      r.feito = r.feitoMes;
+    }
+    r.esperadoMes = meta * f(kAgora);
+    r.difMes = r.feitoMes - r.esperadoMes;
+    if (fechado) {
+      r.faltaTxt = 'ficou faltando';
+      r.falta = Math.max(0, meta - r.feitoMes);
+      r.porDia = 0;
+    } else if (hoje <= marcoData) {
+      r.faltaTxt = 'até o dia ' + CFG.dia_marco;
+      r.falta = Math.max(0, marco - r.feitoMes);
+      r.porDia = restaMarco ? r.falta / restaMarco : r.falta;
+    } else {
+      r.faltaTxt = 'no mês';
+      r.falta = Math.max(0, meta - r.feitoMes);
+      r.porDia = restaMes ? r.falta / restaMes : r.falta;
+    }
+    return r;
+  }
+
+  const estado = window.__SFritmoMes || (window.__SFritmoMes = {visao: 'mes'});
+  const sec = document.createElement('section');
+  sec.id = 'ritmo-mes';
+  sec.setAttribute('data-pag', 'ritmo');
+
+  const tolerancia = (r, dinheiro) => dinheiro ? r.esperado * 0.03 : 0.5;
+  const noRitmo = (r, dinheiro) => r.feito - r.esperado >= -tolerancia(r, dinheiro);
+  function chip(r, dinheiro) {
+    if (!r.temMeta) return '<span class="rm-chip rm-neutro">sem meta</span>';
+    if (r.alvo <= 0 && r.feito <= 0) return '<span class="rm-chip rm-neutro">sem meta hoje</span>';
+    const dif = r.feito - r.esperado;
+    if (noRitmo(r, dinheiro)) {
+      if (r.alvo > 0 && r.feito >= r.alvo) return '<span class="rm-chip rm-ok">Bateu</span>';
+      return '<span class="rm-chip rm-ok">' + (!dinheiro && dif >= 1 ? Math.floor(dif) + ' à frente' : 'No ritmo') + '</span>';
+    }
+    return '<span class="rm-chip rm-atras">' + (dinheiro ? rs(-dif) : Math.max(1, Math.round(-dif))) + ' atrás</span>';
+  }
+  function barra(r, dinheiro) {
+    const max = Math.max(r.alvo, r.feito, 0.0001);
+    const w = Math.min(100, 100 * r.feito / max), m = Math.min(100, 100 * r.esperado / max);
+    const cor = !r.temMeta ? 'var(--accent-dark)' : noRitmo(r, dinheiro) ? 'var(--green)' : 'var(--orange)';
+    return '<div class="rm-barra"><div class="rm-feito" style="width:' + w.toFixed(1) + '%;background:' + cor + '"></div>' +
+      (r.temMeta && r.alvo > 0 ? '<div class="rm-marca" style="left:' + m.toFixed(1) + '%" title="Onde deveria estar agora"></div>' : '') + '</div>';
+  }
+  function celula(rotulo, r, dinheiro) {
+    const v = (x) => dinheiro ? rs(x) : nf(x, x % 1 && x < 10 ? 1 : 0);
+    const alvo = r.temMeta && r.alvo > 0 ? '<span> / ' + v(Math.round(r.alvo * (dinheiro ? 1 : 10)) / (dinheiro ? 1 : 10)) + '</span>' : '';
+    const falta = r.temMeta && estado.visao === 'mes' ? (r.falta > 0
+      ? r.faltaTxt === 'ficou faltando' ? '<div class="rm-falta">Ficou faltando ' + v(dinheiro ? r.falta : Math.ceil(r.falta - 0.05)) + '</div>'
+      : '<div class="rm-falta">Falta ' + v(dinheiro ? r.falta : Math.ceil(r.falta - 0.05)) + ' ' + r.faltaTxt + (r.porDia && (dinheiro || r.falta >= 1) ? ' · ' + (dinheiro ? rs(r.porDia) : nf(r.porDia, r.porDia < 10 ? 1 : 0)) + ' por dia útil' : '') + '</div>'
+      : '<div class="rm-falta rm-verde">Meta ' + (r.faltaTxt !== 'até o dia ' + CFG.dia_marco ? 'do mês batida' : 'do dia ' + CFG.dia_marco + ' batida') + '</div>') : '';
+    return '<div class="rm-cel"><div class="rm-rot">' + rotulo + ' ' + chip(r, dinheiro) + '</div>' +
+      '<div class="rm-num">' + v(r.feito) + alvo + '</div>' + barra(r, dinheiro) + falta + '</div>';
+  }
+
+  // ---------- dados por pessoa ----------
+  function linhasClosers(visao) {
+    return closers.map((c) => {
+      const d = c.diario || {}, ct = Number(CFG.contratos[c.nome]) || 0;
+      return {
+        nome: c.nome, foto: c.foto, metaCt: ct,
+        ct: conta(d.contratos_franquia, ct, 'colheita', visao),
+        cx: conta(d.caixa, ct * CFG.caixa_por_contrato, 'colheita', visao),
+        pr: conta(d.cc2_realizada, Math.round(ct * CFG.proposta_por_contrato), 'colheita', visao),
+        cc1: conta(d.cc1_realizada, Math.round(ct * CFG.cc1_por_contrato), 'plantio', visao),
+        ce: soma(d.contrato_enviado, ini, hoje),
+        prev: previsao.filter((p) => p.closer === c.nome && p.deal_status === 'open')
+      };
+    });
+  }
+  function linhasSdr(visao) {
+    const pas = Math.max(1, k);
+    return sdrs.map((a) => {
+      const d = a.diario || {};
+      const leads = soma(d.leads_recebidos, ini, hoje) || a.leads_recebidos || 0;
+      const proj = fechado ? leads : leads / pas * nT;
+      const mAg = Math.round(pAg * proj), mRe = Math.round(pRe * mAg);
+      return {nome: a.nome, leads, ag: conta(d.agendamentos, mAg, 'plantio', visao), re: conta(d.realizadas, mRe, 'plantio', visao)};
+    });
+  }
+
+  function linkDeal(p) {
+    const nome = esc(p.lead || p.titulo || p.pessoa_nome || ('negócio ' + p.deal_id));
+    return p.deal_link && /^https:\/\/[a-z0-9-]+\.pipedrive\.com\/deal\/\d+$/.test(p.deal_link) ? '<a href="' + p.deal_link + '" target="_blank" rel="noopener">' + nome + '</a>' : nome;
+  }
+  function listaPrev(prev) {
+    if (!prev.length) return '<p class="rm-vazio">Nenhum negócio aberto na previsão.</p>';
+    const ord = prev.slice().sort((a, b) => String(a.data_fechamento_esperada || '9').localeCompare(String(b.data_fechamento_esperada || '9')));
+    return '<ul class="rm-prev">' + ord.map((p) => {
+      const dfe = p.data_fechamento_esperada || '';
+      const tag = !dfe ? '' : dfe < hoje ? '<span class="rm-tag rm-venc">data vencida</span>' : dfe <= marcoData ? '<span class="rm-tag rm-ok2">até o dia ' + CFG.dia_marco + '</span>' : dfe <= fim ? '<span class="rm-tag">depois do dia ' + CFG.dia_marco + '</span>' : '<span class="rm-tag">próximo mês</span>';
+      return '<li>' + linkDeal(p) + ' <span class="rm-dim">' + (dfe ? ddmm(dfe) : 'sem data') + (p.venda ? ' · ' + rs(p.venda) : '') + (p.confianca ? ' · ' + esc(String(p.confianca).toLowerCase()) : '') + '</span> ' + tag + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  // ---------- time ----------
+  function blocoTime(L) {
+    const metaCt = L.reduce((t, x) => t + x.metaCt, 0);
+    const somaMapa = (key) => { const m = {}; closers.forEach((c) => { const d = (c.diario || {})[key] || {}; Object.keys(d).forEach((s) => { m[s] = (m[s] || 0) + (Number(d[s]) || 0); }); }); return m; };
+    const ct = conta(somaMapa('contratos_franquia'), metaCt, 'colheita', estado.visao);
+    const cx = conta(somaMapa('caixa'), metaCt * CFG.caixa_por_contrato, 'colheita', estado.visao);
+    const abertos = previsao.filter((p) => p.deal_status === 'open' && p.data_fechamento_esperada && p.data_fechamento_esperada >= hoje && p.data_fechamento_esperada <= (hoje <= marcoData ? marcoData : fim));
+    const vencidos = previsao.filter((p) => p.deal_status === 'open' && p.data_fechamento_esperada && p.data_fechamento_esperada < hoje && p.data_fechamento_esperada >= add(ini, -45));
+    const marcoCt = Math.round(metaCt * CFG.pct_marco * 10) / 10;
+    const pctMes = (n) => (100 * n / nT).toFixed(1);
+    const linhaTempo = '<div class="rm-tempo"><div class="rm-tempo-barra"><div class="rm-tempo-feito" style="width:' + pctMes(k) + '%"></div>' +
+      '<div class="rm-tempo-marco" style="left:' + pctMes(nM) + '%"><span>dia ' + CFG.dia_marco + '</span></div></div>' +
+      '<div class="rm-tempo-leg">Dia útil ' + k + ' de ' + nT + (hoje <= marcoData && !fechado ? ' · faltam ' + restaMarco + ' dias úteis até o dia ' + CFG.dia_marco : fechado ? ' · mês fechado' : ' · reta final: rebarba e plantio do mês seguinte') + '</div></div>';
+    const resumoMarco = '<div class="rm-marco-box"><b>Até o dia ' + CFG.dia_marco + ':</b> ' + nf(ct.feitoMarco) + ' de ' + nf(marcoCt, 1) + ' contratos de franquia (' + Math.round(CFG.pct_marco * 100) + '% da meta de ' + metaCt + ') e ' + rs(cx.feitoMarco) + ' de ' + rs(cx.marco) + ' de caixa' +
+      (hoje <= marcoData && !fechado ? ' até agora.' : '.') + '</div>';
+    return '<div class="card" id="card-rm-time"><h2>Time <span class="hint">— contratos de franquia e caixa de todos os funis</span></h2>' + linhaTempo +
+      '<div class="rm-grade3">' + celula('Contratos de franquia', ct) + celula('Caixa gerado', cx, true) +
+      (fechado ? '<div class="rm-cel"><div class="rm-rot">Contratos até o dia ' + CFG.dia_marco + '</div><div class="rm-num">' + nf(ct.feitoMarco) + '<span> de ' + nf(ct.feitoMes) + ' no mês</span></div><div class="rm-falta">' + rs(cx.feitoMarco) + ' de caixa até o dia ' + CFG.dia_marco + '</div></div>' :
+      '<div class="rm-cel"><div class="rm-rot">Previsão ' + (hoje <= marcoData && !fechado ? 'até o dia ' + CFG.dia_marco : 'até o fim do mês') + '</div><div class="rm-num">' + abertos.length + '<span> negócio' + (abertos.length === 1 ? '' : 's') + '</span></div>' +
+      '<div class="rm-falta">' + rs(abertos.reduce((t, p) => t + (Number(p.venda) || 0), 0)) + ' em venda prevista' + (vencidos.length ? ' · <span class="rm-laranja">' + vencidos.length + ' com data vencida</span>' : '') + '</div></div>') + '</div>' +
+      resumoMarco + '</div>';
+  }
+
+  function blocoClosers(L) {
+    const linhas = L.map((x) => '<div class="rm-pessoa">' +
+      '<div class="rm-quem">' + (x.foto && /^https:\/\//.test(x.foto) ? '<img src="' + esc(x.foto) + '" alt="">' : '') + '<b>' + esc(x.nome) + '</b>' +
+      '<span class="rm-dim">' + (x.metaCt ? x.metaCt + ' contrato' + (x.metaCt > 1 ? 's' : '') + '/mês' : 'sem meta') + '</span></div>' +
+      '<div class="rm-grade4">' + celula('Contratos', x.ct) + celula('Caixa', x.cx, true) + celula('Propostas (CC2)', x.pr) + celula('CC1 realizadas', x.cc1) + '</div>' +
+      '<details class="rm-det"><summary>Previsão de fechamento (' + x.prev.length + ') · contratos enviados no mês: ' + x.ce + '</summary>' + listaPrev(x.prev) + '</details></div>').join('');
+    return '<div class="card" id="card-rm-closers"><h2>Closers</h2>' + linhas + '</div>';
+  }
+
+  function blocoSdr(S) {
+    if (!S.length) return '';
+    const linhas = S.map((x) => '<div class="rm-pessoa"><div class="rm-quem"><b>' + esc(x.nome) + '</b><span class="rm-dim">' + nf(x.leads) + ' leads recebidos no mês</span></div>' +
+      '<div class="rm-grade4 rm-grade2">' + celula('Agendamentos', x.ag) + celula('Realizadas', x.re) + '</div></div>').join('');
+    return '<div class="card" id="card-rm-sdr"><h2>SDRs <span class="hint">— meta: agendar ' + Math.round(pAg * 100) + '% dos leads e realizar ' + Math.round(pRe * 100) + '% dos agendamentos, no mesmo ritmo o mês todo</span></h2>' + linhas + '</div>';
+  }
+
+  function blocoSemanas() {
+    const semanas = []; let s = ini;
+    while (s <= fim) { const e0 = add(s, 6 - ((dt(s).getUTCDay() + 6) % 7)), e = e0 > fim ? fim : e0; semanas.push([s, e]); s = add(e, 1); }
+    const metaCt = closers.reduce((t, c) => t + (Number(CFG.contratos[c.nome]) || 0), 0);
+    const tot = (key, src) => { const m = {}; src.forEach((c) => { const d = (c.diario || {})[key] || {}; Object.keys(d).forEach((x) => { m[x] = (m[x] || 0) + (Number(d[x]) || 0); }); }); return m; };
+    const mapas = {ct: tot('contratos_franquia', closers), cx: tot('caixa', closers), pr: tot('cc2_realizada', closers), cc1: tot('cc1_realizada', closers), ag: tot('agendamentos', sdrs)};
+    const metaAgT = linhasSdr('mes').reduce((t, x) => t + x.ag.meta, 0);
+    const metas = {ct: [metaCt, colheita], cx: [metaCt * CFG.caixa_por_contrato, colheita], pr: [closers.reduce((t, c) => t + Math.round((Number(CFG.contratos[c.nome]) || 0) * CFG.proposta_por_contrato), 0), colheita],
+      cc1: [closers.reduce((t, c) => t + Math.round((Number(CFG.contratos[c.nome]) || 0) * CFG.cc1_por_contrato), 0), plantio], ag: [metaAgT, plantio]};
+    const cel = (key, a, b, dinheiro) => {
+      const [m, f] = metas[key], alvo = m * (f(kAte(b)) - f(kAte(add(a, -1)))), feito = a > hoje ? null : soma(mapas[key], a, b);
+      const v = (x) => dinheiro ? rs(x) : nf(x, x % 1 && x < 10 ? 1 : 0);
+      const cls = feito == null ? 'rm-dim' : feito >= alvo - 0.25 ? 'rm-verde' : b < hoje ? 'rm-laranja' : '';
+      return '<td class="' + cls + '">' + (feito == null ? '—' : v(feito)) + ' <span class="rm-dim">/ ' + v(dinheiro ? alvo : Math.round(alvo * 10) / 10) + '</span></td>';
+    };
+    const corpo = semanas.map(([a, b]) => '<tr' + (hoje >= a && hoje <= b ? ' class="rm-agora"' : '') + '><td>' + ddmm(a) + ' a ' + ddmm(b) + (b >= marcoData && a <= marcoData ? ' <span class="rm-tag">dia ' + CFG.dia_marco + '</span>' : '') + '</td>' +
+      cel('ct', a, b) + cel('cx', a, b, true) + cel('pr', a, b) + cel('cc1', a, b) + cel('ag', a, b) + '</tr>').join('');
+    return '<details class="card rm-semanas" id="card-rm-semanas"' + (estado.semAberto ? ' open' : '') + '><summary><h2>Semana a semana do time <span class="hint">— feito / meta da semana</span></h2></summary>' +
+      '<table class="rm-tab"><thead><tr><th>Semana</th><th>Contratos</th><th>Caixa</th><th>Propostas</th><th>CC1</th><th>Agendamentos</th></tr></thead><tbody>' + corpo + '</tbody></table></details>';
+  }
+
+  function desenhar() {
+    const v = estado.visao;
+    const L = linhasClosers(v), S = linhasSdr(v);
+    const rot = {mes: 'Mês', semana: 'Semana', hoje: 'Hoje'};
+    const quando = v === 'semana' ? 'semana de ' + ddmm(semIni) + ' a ' + ddmm(semFim) : v === 'hoje' ? (fechado ? 'último dia do mês' : 'hoje, ' + ddmm(hoje)) : D0.mes_label || '';
+    const hora = gerado.length >= 16 ? 'Atualizado em ' + ddmm(gerado.slice(0, 10)) + ' às ' + gerado.slice(11, 16) : '';
+    sec.innerHTML = '<div class="funil-section-header rm-cab"><span class="funil-titulo">Ritmo do mês · fechar até o dia ' + CFG.dia_marco + '</span>' +
+      '<div class="rm-visao" role="group" aria-label="Ver por">' + ['mes', 'semana', 'hoje'].map((x) => '<button type="button" data-v="' + x + '"' + (x === v ? ' class="on"' : '') + '>' + rot[x] + '</button>').join('') + '</div></div>' +
+      '<div class="rm-sub">' + esc(quando) + (hora ? ' · ' + hora : '') + (previa ? ' · o mês ainda não começou' : '') + '</div>' +
+      blocoTime(L) + blocoClosers(L) + blocoSdr(S) + blocoSemanas() +
+      '<details class="rm-como"><summary>Como a conta é feita</summary><p>Contratos de franquia, caixa e propostas seguem o marco: ' + Math.round(CFG.pct_marco * 100) + '% da meta até o dia ' + CFG.dia_marco +
+      ' (dia útil ' + nM + ' de ' + nT + ') e o resto até o fim do mês. CC1, agendamentos e realizadas seguem ritmo igual o mês todo, porque depois do dia ' + CFG.dia_marco + ' o time continua plantando o mês seguinte. ' +
+      'A marca na barra é onde a pessoa deveria estar agora. Metas por closer: contratos de franquia do mês; caixa = ' + rs(CFG.caixa_por_contrato) + ' por contrato (caixa mínimo da UP); propostas e CC1 pela conversão real de ago a dez/2026 (' + nf(CFG.proposta_por_contrato, 1) + ' CC2 e ' + nf(CFG.cc1_por_contrato, 1) + ' CC1 por contrato). ' +
+      'SDRs: ' + Math.round(pAg * 100) + '% dos leads projetados para o mês e ' + Math.round(pRe * 100) + '% de realização. Contratos Partner não entram na conta de contratos.</p></details>';
+    sec.querySelectorAll('.rm-visao button').forEach((b) => b.addEventListener('click', () => { estado.visao = b.getAttribute('data-v'); desenhar(); }));
+    const sm = sec.querySelector('#card-rm-semanas'); if (sm) sm.addEventListener('toggle', () => { estado.semAberto = sm.open; });
+  }
+  desenhar();
+  return sec;
+};
+</script>
 <script>
 // =====================================================================
 // Resumo executivo — lê os dados (const D) do painel do mês, gerado pelo
 // robô, e monta a visão de reunião. Este arquivo NÃO é sobrescrito pelo
 // robô: tudo é calculado aqui no navegador, a partir do painel do mês.
+// Quadro "Ritmo do mês · fechar até o dia 20" (30/12/2026): ver script ritmo-mes-js acima.
 // Regras aplicadas (ver insights do 23/11/2026):
 //  - pessoas sem nenhuma atividade no mês não aparecem (ex.: Jailson);
 //  - Partner (grátis) separado de franquia paga em todo lugar;
@@ -662,7 +988,8 @@ async function carregarRegistro() {
 (async function main() {
   const app = document.getElementById('app');
   try {
-    const atual = normalizar(await carregar('index.html'));
+    const atualCru = await carregar('index.html');
+    const atual = normalizar(atualCru);
     const hist = atual.historico.length ? atual.historico : [{url: 'index.html', label: atual.mesLabel}];
     const params = new URLSearchParams(location.search);
     const pedido = params.get('mes');
@@ -671,7 +998,8 @@ async function carregarRegistro() {
     sel.innerHTML = hist.map((x, i) => `<option value="${esc(x.url === 'index.html' ? 'atual' : x.url.replace('.html', ''))}" ${i === idx ? 'selected' : ''}>${esc(x.label.replace(' (atual)', ''))}</option>`).join('');
     sel.onchange = () => { location.search = '?mes=' + sel.value; };
 
-    const M = idx === 0 ? atual : normalizar(await carregar(hist[idx].url));
+    const Mcru = idx === 0 ? atualCru : await carregar(hist[idx].url);
+    const M = idx === 0 ? atual : normalizar(Mcru);
     document.getElementById('link-painel').href = hist[idx].url;
     const prevUrls = hist.slice(idx + 1, idx + 4).map(x => x.url);
     const prev = (await Promise.all(prevUrls.map(u => carregar(u).then(normalizar).catch(() => null)))).filter(Boolean);
@@ -683,6 +1011,10 @@ async function carregarRegistro() {
     document.getElementById('subtitulo').textContent = `Dados do Pipedrive atualizados em ${g.slice(8, 10)}/${g.slice(5, 7)} às ${g.slice(11, 16)}` + (mesAberto(M) ? ` · ${M.ritmo.dias_uteis_passados}/${M.ritmo.dias_uteis_total} dias úteis` : ' · mês fechado');
     document.title = 'Resumo — ' + M.mesLabel + ' · Studio Fiscal';
     render(M, prev, insights);
+    // Ritmo do mês com marco no dia 20 (30/12/2026): logo abaixo do Placar.
+    if (window.SFritmoMes) {
+      try { const rm = window.SFritmoMes(Mcru); const pl = app.querySelector('.card'); if (rm) { if (pl) pl.after(rm); else app.prepend(rm); } } catch (e) { console.error(e); }
+    }
   } catch (e) {
     app.innerHTML = `<div class="card bad">Não consegui ler os dados do painel: ${esc(e.message)}</div>`;
     console.error(e);
