@@ -1,13 +1,13 @@
 {
-  "atualizado_em": "31/12/2026 13:05",
+  "atualizado_em": "31/12/2026 18:01",
   "autor": "Claude, a partir dos dados do painel",
-  "analise": "Placar de dezembro com os 23 dias úteis encerrados (dados de 31/12, 12h32): 3 franquias pagas, R$ 129,4 mil de venda e R$ 109,4 mil de caixa em franquias; os 13 Partners são grátis e ficam fora da conta. O mês não bate a meta de 15: as 7 franquias ainda previstas para dezembro estão todas com data vencida (2 delas também sem probabilidade), então a previsão provável fica nas 3 já pagas e, mesmo com todas fechando hoje, o mês terminaria em 10. O topo do Inbound não é o problema: 1.154 leads, 3,6% acima da média de 1.114 de setembro a novembro, e as 3 franquias pagas do Inbound ficam abaixo da média de 4,0. A quebra está no meio do funil: 56 leads qualificados (30,3% abaixo da média de 80,3), 36 CC1 (22,3% abaixo da média de 46,3) e 2 CC3 (contra média de 3,7), com no-show do Inbound em 49,3%, acima dos 44,6% de novembro. O agendamento dos SDRs ficou em 7,3% (Jonatans Junior) e 3,7% (Nicolas Fraga), contra meta de 30%.",
+  "analise": "Placar de dezembro com os 23 dias úteis encerrados (dados de 31/12, 17h32): 3 franquias pagas, R$ 129,4 mil de venda e R$ 109,4 mil de caixa em franquias; os 13 Partners são grátis e ficam fora da conta. O mês não bate a meta de 15: as 7 franquias ainda previstas para dezembro estão todas com data vencida (2 delas também sem probabilidade), então a previsão provável fica nas 3 já pagas e, mesmo com todas fechando hoje, o mês terminaria em 10. O topo do Inbound não é o problema: 1.163 leads, 4,4% acima da média de 1.114 de setembro a novembro, e as 3 franquias pagas do Inbound ficam abaixo da média de 4,0. A quebra está no meio do funil: 56 leads qualificados (30,3% abaixo da média de 80,3), 36 CC1 (22,3% abaixo da média de 46,3) e 2 CC3 (contra média de 3,7), com no-show do Inbound em 49,3%, acima dos 44,6% de novembro. O agendamento dos SDRs ficou em 7,2% (Jonatans Junior) e 3,6% (Nicolas Fraga), contra meta de 30%.",
   "destaques": [
     "Placar final: 3 franquias pagas de 15 da meta, R$ 129,4 mil de venda e R$ 109,4 mil de caixa em franquias, com 23 de 23 dias úteis passados.",
-    "Inbound: 1.154 leads no mês (3,6% acima da média de 1.114); 56 leads qualificados (30,3% abaixo da média de 80,3).",
+    "Inbound: 1.163 leads no mês (4,4% acima da média de 1.114); 56 leads qualificados (30,3% abaixo da média de 80,3).",
     "Reuniões Inbound: 36 CC1 (22,3% abaixo da média de 46,3), 16 FPQ (7,7% abaixo de 17,3), 9 CC2 (15,6% abaixo de 10,7) e 2 CC3 (45,5% abaixo de 3,7), sem CC3 futura.",
     "No-show do Inbound em 49,3% (35 faltas), acima dos 44,6% de novembro; somando os canais são 47 faltas, 30 delas nas agendas de Luciana Issler (17) e Fred Garcia (13).",
-    "Agendamento abaixo da meta de 30%: Jonatans Junior em 7,3% (44 de 603 leads) e Nicolas Fraga em 3,7% (12 de 324).",
+    "Agendamento abaixo da meta de 30%: Jonatans Junior em 7,2% (44 de 607 leads) e Nicolas Fraga em 3,6% (12 de 330).",
     "Previsão: 10 negócios abertos com data vencida (7 franquias e 3 Partners), 2 franquias sem probabilidade (R$ 88,25 mil somados) e 1 sem valor (Sergio de Paula); dos R$ 101,2 mil ponderados de dezembro, 73,5% estão em 2 negócios: Guilherme Carvalho (46,1%) e GS Educação (27,5%)."
   ],
   "acoes": [
@@ -59,7 +59,7 @@
   ],
   "decisoes_yuri": [
     "Previsão de janeiro: levar as 7 franquias de dezembro, todas com data vencida, para a previsão de janeiro só depois de revisadas (nova data, valor e probabilidade) ou carregá-las como estão, sabendo que a média do Inbound de setembro a novembro foi de 4,0 franquias por mês, contra meta de 15.",
-    "Capacidade de agendamento: reforçar o time ou manter a estrutura atual, em que Jonatans Junior agendou 7,3% de 603 leads e Nicolas Fraga, 3,7% de 324 (meta de 30%), com 1.154 leads Inbound em dezembro e leads qualificados 30,3% abaixo da média.",
-    "Mídia: cortar as 5 piores campanhas do ranking (111 leads somados, nenhuma CC1) e concentrar verba em [LISTA LAL E-BOOK] [2] (155 leads, 7 CC1) e [ADVOGADOS] (381 leads, 5 CC1), ou manter a distribuição atual."
+    "Capacidade de agendamento: reforçar o time ou manter a estrutura atual, em que Jonatans Junior agendou 7,2% de 607 leads e Nicolas Fraga, 3,6% de 330 (meta de 30%), com 1.163 leads Inbound em dezembro e leads qualificados 30,3% abaixo da média.",
+    "Mídia: cortar as 5 piores campanhas do ranking (127 leads somados, nenhuma CC1) e concentrar verba em [LISTA LAL E-BOOK] [2] (155 leads, 7 CC1) e [ADVOGADOS] (383 leads, 5 CC1), ou manter a distribuição atual."
   ]
 }
