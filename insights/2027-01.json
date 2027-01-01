@@ -1,0 +1,60 @@
+{
+  "atualizado_em": "01/01/2027 08:01",
+  "autor": "Claude, a partir dos dados do painel",
+  "analise": "Placar de janeiro com 1 de 21 dias úteis passados (dados de 01/01, 07h57): nenhuma franquia paga, R$ 0 de venda e R$ 0 de caixa, contra meta de 15 franquias; os 3 Partners previstos são grátis e ficam fora da conta. Pelo CRM de hoje o mês não bate: das 11 franquias previstas (R$ 405,75 mil de venda), só 2 estão consistentes (Cristiane e GS Educação/Ruhan Filipe, R$ 50,6 mil ponderados), enquanto 7 têm data vencida, 3 estão sem probabilidade e 2 sem valor. Mesmo com as 11 fechando, faltariam 4 para a meta, e a média de outubro a dezembro foi de 4,3 franquias pagas por mês. A quebra começa na previsão: 49,0% dos R$ 151,8 mil ponderados estão em 2 negócios já vencidos, Guilherme Carvalho (30,7%) e GS Educação/Lauro (18,3%). No Inbound, a agenda tem 16 CC1 marcadas, 43,6% da média de 36,7 CC1 realizadas por mês no trimestre, e o no-show de dezembro fechou em 49,3%, o maior dos três meses.",
+  "destaques": [
+    "Placar: 0 franquias pagas de 15 da meta, R$ 0 de venda e R$ 0 de caixa, com 1 de 21 dias úteis passados.",
+    "Previsão: 11 franquias previstas (R$ 405,75 mil de venda e R$ 72,5 mil de caixa), mas só 2 consistentes, com R$ 50,6 mil dos R$ 151,8 mil ponderados.",
+    "Qualidade do CRM: 10 negócios abertos com data vencida (7 franquias e 3 Partners), 3 franquias sem probabilidade (R$ 123,25 mil somados) e 2 franquias sem valor (Sergio de Paula e Roseanne Thaisy).",
+    "Concentração: Guilherme Carvalho (30,7%) e GS Educação/Lauro (18,3%) somam 49,0% do valor ponderado, ambos com data vencida.",
+    "Inbound: 16 CC1 e 2 CC2 agendadas; no trimestre a média foi de 36,7 CC1 realizadas e 1.121 leads por mês, com no-show de 47,2%, 44,6% e 49,3% de outubro a dezembro.",
+    "Canais: Rebarba responde por 2 das 11 franquias previstas (R$ 74,5 mil); Outbound, em rampa, tem 2 CC1 agendadas, 3 contratos enviados e 3 Partners previstos."
+  ],
+  "acoes": [
+    {
+      "acao": "Registrar no CRM o ganho, a perda ou a nova data de Guilherme Carvalho (CORPORATE, R$ 93,25 mil, 50%, FRIO), com fechamento de 28/12 vencido; é 30,7% do valor ponderado de janeiro",
+      "responsavel": "Luciana Issler",
+      "prazo": "04/01"
+    },
+    {
+      "acao": "Atualizar a data de GS Educação (Lauro Rogerio Cavalcanti Diniz, TAX, R$ 34,75 mil, 80%), com fechamento vencido desde 18/09, ou marcar como perdido; é 18,3% do valor ponderado",
+      "responsavel": "Jonatans Junior",
+      "prazo": "04/01"
+    },
+    {
+      "acao": "Preencher probabilidade e nova data, ou registrar ganho ou perda, das 3 franquias sem probabilidade: Enival Silva (TAX, R$ 38,25 mil, vencida em 29/12), Luiz Henrique Pitombo (PLATINUM, R$ 50 mil, vencida em 30/12) e Olavo - Fenalaw (TAX, R$ 35 mil, 06/01)",
+      "responsavel": "Leonardo Ribeiro",
+      "prazo": "04/01"
+    },
+    {
+      "acao": "Atualizar as 3 franquias vencidas desde novembro e início de dezembro: Iule Miranda (R$ 38,25 mil, 40%, 30/11), Sergio de Paula (sem valor, 70%, 30/11) e Cyro Neto (R$ 38,25 mil, 30%, 10/12), com nova data, valor e probabilidade, ou marcar como perdidas",
+      "responsavel": "Luciana Issler e Fred Garcia",
+      "prazo": "04/01"
+    },
+    {
+      "acao": "Preencher o valor de Roseanne Thaisy (TAX, 5%, 13/01) ou registrar a perda",
+      "responsavel": "Leonardo Ribeiro",
+      "prazo": "04/01"
+    },
+    {
+      "acao": "Registrar o resultado dos 3 Partners com data vencida: Adoilson Pereira (probabilidade 0, 11/12), Bernardo Bordignon (90%, 14/12) e Brício Alves Santos Neto (70%, 14/12)",
+      "responsavel": "João Pedro Severo",
+      "prazo": "04/01"
+    },
+    {
+      "acao": "Atualizar no CRM a situação dos 10 negócios em contrato enviado (6 de João Pedro Severo, 2 de Leonardo Ribeiro, 2 de Luciana Issler), com tipo (franquia ou Partner) e valor",
+      "responsavel": "João Pedro Severo, Leonardo Ribeiro e Luciana Issler",
+      "prazo": "04/01"
+    },
+    {
+      "acao": "Confirmar na véspera a presença das 18 CC1 agendadas (6 de Leonardo Ribeiro, 6 de Luciana Issler, 4 de Fred Garcia, 2 de João Pedro Severo), dado o no-show de 49,3% no Inbound em dezembro",
+      "responsavel": "Leonardo Ribeiro, Luciana Issler, Fred Garcia e João Pedro Severo",
+      "prazo": "véspera de cada reunião"
+    }
+  ],
+  "decisoes_yuri": [
+    "Meta de janeiro: manter a meta de 15 franquias como referência da semana ou trabalhar com a previsão revisada até 04/01, sabendo que hoje só 2 das 11 franquias previstas estão consistentes e que a média de outubro a dezembro foi de 4,3 franquias pagas por mês.",
+    "Capacidade de agendamento: reforçar o time de SDR ou manter a estrutura atual, em que Jonatans Junior agendou 7,2% de 607 leads e Nicolas Fraga 3,6% de 329 em dezembro (meta de 30%), com a agenda Inbound de janeiro em 16 CC1, 43,6% da média mensal do trimestre.",
+    "No-show: criar uma rotina fixa de confirmação de reuniões com responsável definido ou deixar a confirmação com cada closer, com o no-show do Inbound em 47,2%, 44,6% e 49,3% de outubro a dezembro."
+  ]
+}
